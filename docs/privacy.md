@@ -135,6 +135,12 @@ This page describes what openSkydive sends, to whom, and what it keeps on your c
   bridge is started with `OPENSKYDIVE_BRAIN=qwen4-local`. It sends the request, window text and screenshots to the
   model server at `OPENSKYDIVE_API_BASE`, and only an address on this computer is accepted. Cloud voice, when it is on,
   still sends what you say to its provider.
+- **MiniCPM-o 5.5 on this computer** (experimental) is off by default, and there is no switch for it in the app: a bridge
+  is started with `OPENSKYDIVE_BRAIN=minicpm-live`. It sends the request, window text and screenshots to the model server
+  at `OPENSKYDIVE_MINICPM_URL` (`ws://127.0.0.1:8066/v1/realtime` when unset). Only an address on this computer is
+  accepted, no key is sent and no proxy is used. With this model, the bridge's local voice
+  (`voice_provider` `asr-chat`) sends what you say to the same server, sound and words, in place of the chat server.
+  Every other cloud voice, when it is on, still sends what you say to its provider.
 - **A long window with Streaming, the Qwen brain or local Qwen4**: an element list over 12,000 characters goes in parts.
   The model gets the first part, and any later part when it asks for it, each with a new screenshot of the window. So text
   far down a long window can reach the same provider too.
@@ -231,6 +237,18 @@ It displays the requested name and leaves existing files and folders untouched. 
 On Windows, the ZIP command reads the selected file in Downloads. It checks the active Explorer window
 and selection again before saving the ZIP beside the original. The archive contains the file name and contents.
 Guide and Dry run leave the selection unread. A service that syncs Downloads can copy the ZIP elsewhere.
+
+On Windows, an explicit request such as “Use Notepad to create Desktop/demo.txt containing hello world”
+asks first to check that single file locally. Declining stops the task. In Act mode outside Private mode,
+the check requires the standard Desktop under your home folder. It stops before the editor runs if the
+file already exists or the location cannot be checked. Afterward it checks the new file, looking once more
+if needed. Only a request specifying literal text asks to read and compare it (UTF-8, with or without BOM).
+The check does not list the folder, log or upload the bytes it reads, or retry Save. The original request
+and editor window are still subject to the usual model settings. Guide and Dry run skip this check.
+
+On Windows, a request naming several Desktop files and a new Desktop folder can run locally. After confirmation,
+openSkydive checks the named files, creates the folder, moves the files without overwriting and checks their identities.
+It does not read their contents. If interrupted, files already moved stay in the new folder. Desktop sync can copy the changes.
 
 On Windows, the rename command reads the active Explorer selection twice. It opens the selected
 download to verify its identity and requests permission to rename it. Guide and Dry run skip these checks.
@@ -420,7 +438,9 @@ openSkydive's own files are in its application data, a folder named `dev.thinkfl
 - **The release check** (`.github/workflows/release-check.yml`) is for maintainers and runs on GitHub's machines. It sends the
   demo pages' made-up contents to OpenRouter with the maintainers' key. The app never starts it.
   Its artifact has each run's task name, result, times, model call counts, step titles, kinds of action, questions, final
-  answer and what the demo page recorded. Anyone who can read the repository's Actions can download it for 14 days.
+  answer and what the demo page recorded. It also has the files of the scripted Background mode check: the bridge's log
+  and events, the driver's answers to each step, and the names of the running apps on GitHub's machine. Anyone who can
+  read the repository's Actions can download it for 14 days.
 - `release-installed` installs the tagged build on GitHub runners. It sends Calculator and a local test form to
   OpenRouter through the installed app. It uses a temporary settings folder with the microphone and task history off.
   The Mac runner grants the installed helper Accessibility and Screen Recording for the test. The app log and local

@@ -33,7 +33,7 @@ _RISKY = re.compile(
 # The same in the languages a request or an app's own labels are most often in, since the model may write
 # a title in the request's language and a button's label is in the app's (desktop 12-16: a Spanish form
 # task's "Envía el formulario" ran unasked). Spanish, French, German, Portuguese, Italian, Russian, Ukrainian, Dutch,
-# Polish, Turkish, and Hindi below (its own patterns: Devanagari needs different word boundaries). Read in
+# Polish, Turkish, Indonesian, and Hindi below (its own patterns: Devanagari needs different word boundaries). Read in
 # the title, the code and an element's label (see risky_element). German "zahlen" alone is not here: it is
 # also the noun "numbers" ("Zahlen eingeben"); "bezahlen" is. "leeren" before a noun is "empty" ("einen leeren
 # Ordner öffnen") and does not count in a title. Polish "prześlij" is not here: it also means "upload".
@@ -47,6 +47,9 @@ _RISKY = re.compile(
 # words do not ("verzendkosten", shipping costs).
 # Turkish "paylaş" (share), "temizle" (clean, clear a search), "gönderi" (a post) and "yayın" (a
 # broadcast) are not here; "iptal" (cancel) alone is not either, only "aboneliği iptal et" below.
+# Indonesian "bagikan" (share), "bersihkan" (clean, clear a search), "unggah" (upload), "pesan" alone
+# (a message, as well as "order"), "pengiriman" (a parcel's shipping status) and "langganan" alone (the
+# subscription, a status) are not here; "pesan sekarang", "buat pesanan" and "batalkan langganan" ask below.
 _RISKY_ELSEWHERE = re.compile(
     r"\b(?:env[ií](?:ar|a|e|o|as|ad|en)|mand(?:ar|a|e)|pag(?:ar|a|ue|o)|elimin(?:ar|a|e)|borr(?:ar|a|e)"
     r"|compr(?:ar|a|e)|transferir|transfiere|public(?:ar|a|ue)"
@@ -86,7 +89,10 @@ _RISKY_ELSEWHERE = re.compile(
     r"|wyślij|wysłać|usuń|usunąć|opróżni(?:j|ć)|odinstal(?:uj|ować)|zapła(?:ć|cić)|płacę|kup(?:ić|uję)?"
     r"|zamów(?:ić)?|zamawiam|opublik(?:uj|ować)"
     r"|gönder(?:mek)?|sil(?:mek|insin)?|kaldır(?:mak)?|öde(?:mek)?|ödeme|yayınla(?:mak)?|yayımla(?:mak)?"
-    r"|aktar(?:mak)?|havale|boşalt(?:mak)?)\b",
+    r"|aktar(?:mak)?|havale|boşalt(?:mak)?"
+    r"|kirim|mengirim|kirimkan|hapus|menghapus|penghapusan|buang|membuang|bayar|membayar"
+    r"|beli|membeli|pembelian|terbitkan|menerbitkan|mentransfer|berlangganan|uninstal"
+    r"|kosongkan|mengosongkan)\b",
     re.IGNORECASE,
 )
 # Phrases of words that are harmless alone, read in the title, the code and at the start of a label or after a
@@ -119,7 +125,10 @@ _CHECKOUT = re.compile(
     r"|anul(?:uj|ować)\s+(?:(?:tę|moją)\s+)?subskrypcję|zrezygn(?:uj|ować)\s+z\s+subskrypcji"
     r"|отмен(?:ить|и|ите)\s+подписку"
     r"|satın\s+al(?:mak)?|sipariş\s+ver(?:mek)?|aboneliği\s+iptal\s+et(?:mek)?|abone\s+ol(?:mak)?"
-    r"|abonelikten\s+çık(?:mak)?)\b",
+    r"|abonelikten\s+çık(?:mak)?"
+    r"|(?:buat|membuat)\s+(?:pesanan|publikasi)|pesan\s+sekarang|batalkan\s+langganan"
+    r"|berhenti\s+berlangganan|ajukan\s+(?:permohonan|aplikasi|klaim)|copot\s+pemasangan"
+    r"|(?:lakukan|selesaikan)\s+pembayaran|mulai\s+publikasi)\b",
     re.IGNORECASE,
 )
 # The first word of one of these phrases, for _may_be_risky.
@@ -135,10 +144,11 @@ _CHECKOUT_STARTS = frozenset((
     "cancelar", "cancela", "cancele", "anular", "anula", "anule", "cancel", "cancels", "cancelling", "canceling", "gooi",
     "disdici", "disdire", "annuler", "annulez", "abo", "abonnement", "mitgliedschaft", "annuleer", "zeg", "anuluj",
     "anulować", "zrezygnuj", "zrezygnować", "отменить", "отмени", "отмените", "satın", "sipariş", "aboneliği", "abone", "abonelikten",
+    "buat", "membuat", "pesan", "batalkan", "berhenti", "ajukan", "copot", "lakukan", "selesaikan", "mulai",
 ))
 # A password in other languages, read in the title and the code only, like the English word.
 _PASSWORD_ELSEWHERE = re.compile(
-    r"\b(?:passwort|kennwort|contraseña|mot\s+de\s+passe|senha|пароль|wachtwoord|hasło|şifre)\b"
+    r"\b(?:passwort|kennwort|contraseña|mot\s+de\s+passe|senha|пароль|wachtwoord|hasło|şifre|kata\s+sandi)\b"
     "|密码|密碼|パスワード|비밀번호",
     re.IGNORECASE,
 )
@@ -179,7 +189,7 @@ _COVERS_A_FILE = re.compile(
 # these are read only in an element's label.
 _CONFIRM = re.compile(
     r"\b(?:confirm(?:s|ing|ation)?|confirm(?:ar|a|e|er|ez)|valid(?:er|ez)|bestätig(?:en|e)|conferm(?:are|a)"
-    r"|подтверд(?:ить|и|ите)|підтверд(?:ити|и|іть)|bevestig(?:en|knop)?|bevestiging|akkoord|onay(?:la(?:mak)?)?)\b",
+    r"|подтверд(?:ить|и|ите)|підтверд(?:ити|и|іть)|bevestig(?:en|knop)?|bevestiging|akkoord|onay(?:la(?:mak)?)?|konfirmasi)\b",
     re.IGNORECASE,
 )
 _CONFIRM_CJK = re.compile("确认|確認|确定|確定|확인")
