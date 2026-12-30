@@ -46,7 +46,8 @@ _RISKY = re.compile(
 # not here either. A Dutch compound ending in "knop" (button) counts ("Verwijderknop"), but other joined
 # words do not ("verzendkosten", shipping costs).
 # Turkish "paylaş" (share), "temizle" (clean, clear a search), "gönderi" (a post) and "yayın" (a
-# broadcast) are not here; "iptal" (cancel) alone is not either, only "aboneliği iptal et" below.
+# broadcast) are not here, nor are "iptal" (cancel) and "aktar" (also in "dışa aktar", export) alone, only
+# "aboneliği iptal et" and "para aktar" below.
 # Indonesian "bagikan" (share), "bersihkan" (clean, clear a search), "unggah" (upload), "pesan" alone
 # (a message, as well as "order"), "pengiriman" (a parcel's shipping status) and "langganan" alone (the
 # subscription, a status) are not here; "pesan sekarang", "buat pesanan" and "batalkan langganan" ask below.
@@ -89,7 +90,7 @@ _RISKY_ELSEWHERE = re.compile(
     r"|wyślij|wysłać|usuń|usunąć|opróżni(?:j|ć)|odinstal(?:uj|ować)|zapła(?:ć|cić)|płacę|kup(?:ić|uję)?"
     r"|zamów(?:ić)?|zamawiam|opublik(?:uj|ować)"
     r"|gönder(?:mek)?|sil(?:mek|insin)?|kaldır(?:mak)?|öde(?:mek)?|ödeme|yayınla(?:mak)?|yayımla(?:mak)?"
-    r"|aktar(?:mak)?|havale|boşalt(?:mak)?"
+    r"|havale|boşalt(?:mak)?"
     r"|kirim|mengirim|kirimkan|hapus|menghapus|penghapusan|buang|membuang|bayar|membayar"
     r"|beli|membeli|pembelian|terbitkan|menerbitkan|mentransfer|berlangganan|uninstal"
     r"|kosongkan|mengosongkan)\b",
@@ -124,11 +125,15 @@ _CHECKOUT = re.compile(
     r"|zeg\s+(?:(?:het|je|mijn|uw)\s+)?(?:abonnement|lidmaatschap)\s+op"
     r"|anul(?:uj|ować)\s+(?:(?:tę|moją)\s+)?subskrypcję|zrezygn(?:uj|ować)\s+z\s+subskrypcji"
     r"|отмен(?:ить|и|ите)\s+подписку"
-    r"|satın\s+al(?:mak)?|sipariş\s+ver(?:mek)?|aboneliği\s+iptal\s+et(?:mek)?|abone\s+ol(?:mak)?"
-    r"|abonelikten\s+çık(?:mak)?"
     r"|(?:buat|membuat)\s+(?:pesanan|publikasi)|pesan\s+sekarang|batalkan\s+langganan"
     r"|berhenti\s+berlangganan|ajukan\s+(?:permohonan|aplikasi|klaim)|copot\s+pemasangan"
     r"|(?:lakukan|selesaikan)\s+pembayaran|mulai\s+publikasi)\b",
+    re.IGNORECASE,
+)
+# The same in Turkish, where the verb comes last ("Şimdi satın al", buy now), so a short label counts wherever its phrase is.
+_CHECKOUT_TURKISH = re.compile(
+    r"\b(?:satın\s+al(?:mak)?|sipariş\s+ver(?:mek)?|aboneliği\s+iptal\s+et(?:mek)?|abone\s+ol(?:mak)?"
+    r"|abonelikten\s+çık(?:mak)?|para(?:yı)?\s+aktar(?:mak)?)\b",
     re.IGNORECASE,
 )
 # The first word of one of these phrases, for _may_be_risky.
@@ -143,7 +148,8 @@ _CHECKOUT_STARTS = frozenset((
     "ordina", "vide", "vacía", "leeg", "prullenbak", "prullenmand", "maak", "annulla", "annullare", "darse", "darme",
     "cancelar", "cancela", "cancele", "anular", "anula", "anule", "cancel", "cancels", "cancelling", "canceling", "gooi",
     "disdici", "disdire", "annuler", "annulez", "abo", "abonnement", "mitgliedschaft", "annuleer", "zeg", "anuluj",
-    "anulować", "zrezygnuj", "zrezygnować", "отменить", "отмени", "отмените", "satın", "sipariş", "aboneliği", "abone", "abonelikten",
+    "anulować", "zrezygnuj", "zrezygnować", "отменить", "отмени", "отмените",
+    "satın", "sipariş", "aboneliği", "abone", "abonelikten", "para", "parayı",
     "buat", "membuat", "pesan", "batalkan", "berhenti", "ajukan", "copot", "lakukan", "selesaikan", "mulai",
 ))
 # A password in other languages, read in the title and the code only, like the English word.
@@ -314,7 +320,7 @@ def _risky_label_word(word: str) -> bool:
 def _may_be_risky(label: str) -> bool:
     """Whether risky_element could ask about this label: each word of a line's name is one of the label's
     runs of letters (the role, the states and what follows a comma are cut at characters that are not
-    letters), so one of them is a risky word, or starts a phrase of _CHECKOUT or a Hindi phrase or
+    letters), so one of them is a risky word, or starts a phrase of _CHECKOUT, _CHECKOUT_TURKISH or Hindi, or a Hindi
     compound (जमा करें, भेज दो: no single word of theirs is risky), or a CJK word is in it."""
     return bool(_RISKY_CJK.search(label) or _OVERWRITES.search(label) or _COVERS.search(label)
                 or _CONFIRM_CJK.search(label) or _PRICE.search(label)) or any(
@@ -327,9 +333,13 @@ def _spellings(text: str) -> tuple[str, ...]:
     return (text,) if unicodedata.is_normalized("NFC", text) else (text, unicodedata.normalize("NFC", text))
 
 
+_VERB_LAST = (_RISKY_HINDI_PHRASE, _RISKY_HINDI_COMPOUND, _CHECKOUT_TURKISH)
+
+
 def _starts_a_phrase(name: str) -> bool:
-    """Whether a label, or what follows a comma in it ("Yes, place order"), starts with a phrase of _CHECKOUT."""
-    return any(_CHECKOUT.match(" ".join(_LETTERS.findall(part))) for part in (name, *name.split(",")))
+    """Whether a label, or what follows a comma in it ("Yes, place order"), starts with a phrase of _CHECKOUT or _CHECKOUT_TURKISH."""
+    return any(phrases.match(" ".join(_LETTERS.findall(part)))
+               for part in (name, *name.split(",")) for phrases in (_CHECKOUT, _CHECKOUT_TURKISH))
 
 
 def risky_element(label: str) -> bool:
@@ -361,8 +371,7 @@ def risky_element(label: str) -> bool:
         if words and (_risky_label_word(words[0]) or _starts_a_phrase(name)
                       or _RISKY_HINDI_PHRASE.match(" ".join(words))
                       or _RISKY_HINDI_COMPOUND.match(" ".join(words))
-                      or (len(words) <= 4 and (_RISKY_HINDI_PHRASE.search(" ".join(words))
-                                               or _RISKY_HINDI_COMPOUND.search(" ".join(words))))
+                      or (len(words) <= 4 and any(phrases.search(" ".join(words)) for phrases in _VERB_LAST))
                       or _CONFIRM_HINDI_PHRASE.match(" ".join(words))
                       or (len(words) <= 2 and any(map(_risky_label_word, words)))
                       or (len(words) <= 4 and any(_risky_label_word(w) and not _POST.fullmatch(w) for w in words))):
@@ -370,8 +379,8 @@ def risky_element(label: str) -> bool:
     return False
 
 
-_IN_TEXT = (_RISKY, _RISKY_ELSEWHERE, _CHECKOUT, _OVERWRITES, _COVERS_A_FILE, _PASSWORD_ELSEWHERE, _RISKY_CJK, _RISKY_HINDI, _RISKY_HINDI_PHRASE,
-            _RISKY_HINDI_COMPOUND, _PASSWORD_HINDI)
+_IN_TEXT = (_RISKY, _RISKY_ELSEWHERE, _CHECKOUT, _OVERWRITES, _COVERS_A_FILE, _PASSWORD_ELSEWHERE, _RISKY_CJK, _RISKY_HINDI, *_VERB_LAST,
+            _PASSWORD_HINDI)
 
 
 def risky_words(text: str) -> bool:
