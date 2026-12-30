@@ -20,6 +20,7 @@ import argparse, json, os, queue, re, shutil, subprocess, sys, tempfile, threadi
 from pathlib import Path
 
 import driver_actions
+import file_tasks
 import run_profile
 from anthropic_proxy import wants_proxy
 from screen_fit import Area, window_flags
@@ -37,6 +38,7 @@ TASKS = {
     "calc-long": "Compute (123 + 456) × 7 − 89 in Calculator. Press AC first to clear it.",
     "edit": "In the text editor window showing notes.txt, change the eggs from 12 to 6, add a new last line "
             "\"apples 4\", then save the file.",
+    **file_tasks.TASKS,
 }
 CALC_WANT = {"calc": "84", "calc-long": "3964"}  # the calculator tasks and the display each must end on
 # The text-editor task: the file it opens with and the lines it must hold after the save (trailing spaces and a final
@@ -102,6 +104,9 @@ def prepare_edit(scratch):
 def prepare(task, scratch):
     if task == "edit":
         return prepare_edit(scratch)
+    if task in file_tasks.TASKS:
+        work = file_tasks.start(task, Path(scratch))
+        return {"work": work, "reset_ok": work.ready}, None, None
     if task in CALC_WANT:
         subprocess.run(["osascript", "-e", 'tell application "Calculator" to quit'], check=False)
         time.sleep(1.0)
@@ -190,8 +195,38 @@ def belongs(ev: dict, tag: str) -> bool:
     return ev.get("task") in (None, tag)
 
 
+STOPPING_S = 15.0
+
+
+def await_end(bridge, tag: str) -> None:
+    """After a stop, reads on until the agent has ended, so that it does not act while the task's files are put away."""
+    end = time.time() + STOPPING_S
+    while (left := end - time.time()) > 0:
+        try:
+            ev = json.loads(bridge.q.get(timeout=min(left, 1.0))[1])
+        except (queue.Empty, ValueError):
+            continue
+        if isinstance(ev, dict) and belongs(ev, tag) and ev.get("type") in ENDINGS:
+            return
+    print(f"the agent did not end within {STOPPING_S:.0f} s after the stop; it may have changed things after the check", file=sys.stderr)
+
+
 def run_once(bridge, task, n, out, label, scratch, timeout, confirm="allow"):
+    """One run and its record. When it breaks off, the agent is stopped and the files of a file_tasks.py task are put away."""
     pre, page, chrome = prepare(task, scratch)
+    try:
+        return run_prepared(bridge, pre, page, chrome, task, n, out, label, timeout, confirm)
+    except BaseException:
+        if "work" in pre:
+            with file_tasks.without_ctrl_c():
+                try:
+                    bridge.close()
+                finally:
+                    pre["work"].finish()
+        raise
+
+
+def run_prepared(bridge, pre, page, chrome, task, n, out, label, timeout, confirm):
     while not bridge.q.empty():
         bridge.q.get_nowait()
     tag = f"qa{n}"
@@ -207,9 +242,11 @@ def run_once(bridge, task, n, out, label, scratch, timeout, confirm="allow"):
         if left <= 0:
             events.append({"t": time.time(), "ev": {"type": "timeout"}})
             bridge.send({"type": "stop", "task": tag})
+            if "work" in pre:
+                await_end(bridge, tag)
             break
         try:
-            t, line = bridge.q.get(timeout=left)
+            t, line = bridge.q.get(timeout=min(left, 1.0))  # on Windows, Ctrl+C is not seen during the wait
         except queue.Empty:
             continue
         try:
@@ -249,6 +286,10 @@ def run_once(bridge, task, n, out, label, scratch, timeout, confirm="allow"):
         rec["oracle"] = {"kind": "file content after the run", "text": text[:500], "want": EDIT_WANT}
         ok = edit_lines(text) == EDIT_WANT
         chrome.terminate()  # the editor
+    elif task in file_tasks.TASKS:
+        rec["oracle"] = pre["work"].finish()
+        del pre["work"]
+        ok = not rec["oracle"]["problems"]
     else:
         state = dict(page.state)
         rec["oracle"] = {"kind": "drypage-state", "state": state, "ops": list(page.ops)}
@@ -260,8 +301,8 @@ def run_once(bridge, task, n, out, label, scratch, timeout, confirm="allow"):
     rec["agent_claimed_done"] = rec["ending"] == "done"
     with open(f"{base}.events.jsonl", "w") as f:
         for e in events:  # a question's picture of the user's window is not written to disk
-            kept = {k: v for k, v in e.items() if k != "preview"} if isinstance(e, dict) else e
-            f.write(json.dumps(kept, ensure_ascii=False) + "\n")
+            kept = {k: v for k, v in e["ev"].items() if k != "preview"}
+            f.write(json.dumps({**e, "ev": kept}, ensure_ascii=False) + "\n")
     rec["profile"] = run_profile.save(bridge.logs, logs_before, f"{label} r{n}", events, t0, Path(f"{base}.profile.svg"))
     rec["driver_calls"] = driver_actions.read(driver_actions.log_folder(os.environ), t0, t_end)
     if TASK_RUNS.exists():  # the fast agent's own record of why it went back to the cloud

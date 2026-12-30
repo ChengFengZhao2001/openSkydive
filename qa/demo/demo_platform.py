@@ -216,7 +216,7 @@ def front_app() -> str | None:
 
 def give_back(front: str | None) -> None:
     """Records only: on these desktops the suite does not bring an app back in front."""
-    print(f"DESKTOP RETURNED (桌面已归还): the app in front before the suite was {front or 'unknown'}; not brought back "
+    print(f"DESKTOP RETURNED: the app in front before the suite was {front or 'unknown'}; not brought back "
           "on this platform", flush=True)
 
 
@@ -395,7 +395,7 @@ def install_calc(bt) -> None:
     def prepare(task, scratch):
         if task not in bt.CALC_WANT:
             result = original_prepare(task, scratch)
-            if os.getenv("DEMO_PRIVATE_XVFB") and task != "edit":  # the editor's window is no Chrome page
+            if os.getenv("DEMO_PRIVATE_XVFB") and task == "form":  # the one control that is a browser page
                 from computer_use import Computer
                 with Computer() as c:
                     wait_for_apps(c.list_apps, "Planner test page")
