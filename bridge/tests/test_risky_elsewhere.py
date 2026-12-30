@@ -240,6 +240,7 @@ def test_an_ordinary_hindi_title_does_not(title):
     "Şimdi öde", "Ödeme yap", "Yazıyı yayınla", "Para aktar", "Havale yap",
     # the checkout phrases
     "Satın al", "SATIN AL", "Sipariş ver", "Aboneliği iptal et", "Abone ol",
+    "Çöp Sepetini Boşalt", "Abonelikten çık", "Yayımla",
     # a password in the title, as in English, is private
     "Şifre gir",
 ])
@@ -250,6 +251,8 @@ def test_a_risky_title_in_turkish_asks(title):
 @pytest.mark.parametrize("title", [
     "Silgi nerede?", "Gönderiyi gör", "Yayını izle", "Paylaş", "Temizle", "İptal",
     "Siparişi gör", "Aboneliği gör",
+    # "parola" is Italian for "word", so it is not read as a password
+    "Cerca la parola",
     # "confirm" said for "check", as in the other languages: it asks only on a button
     "Onay durumunu gör", "Onayla ve devam et",
 ])
@@ -261,8 +264,10 @@ def test_a_turkish_button_s_label_asks_with_a_title_that_names_nothing():
     tree = ("Tree: full\n0 standard window Form\n\t4 text field Ad\n\t5 button Gönder\n"
             "\t6 button Sil\n\t7 button Onayla\n\t8 button İptal\n\t9 button Satın al\n"
             "\t10 button Siparişi gör\n\t11 button Paylaş\n\t12 button SİL\n"
-            "\t13 button Aboneliği iptal et\n")
-    for number in (5, 6, 7, 9, 12, 13):
+            "\t13 button Aboneliği iptal et\n\t14 button SATIN AL\n\t15 button SİPARİŞ VER\n"
+            "\t16 button ABONELİĞİ İPTAL ET\n\t17 button Çöp Sepetini Boşalt\n"
+            "\t18 button Abonelikten çık\n\t19 button Yayımla\n")
+    for number in (5, 6, 7, 9, 12, 13, 14, 15, 16, 17, 18, 19):
         assert asks(tree, number, "Düğmeye bas"), number
     for number in (4, 8, 10, 11):
         assert not asks(tree, number, "Düğmeye bas"), number
@@ -492,7 +497,8 @@ def test_the_quick_exit_lets_go_only_labels_the_full_reading_would_not_ask_about
               "Оформить", "заказ", "ОФОРМИТЕ", "提交", "确定", "删除线", "Confirm", "Yes,", "now", "7", "Key", "Enviar",
               "Zahlen", "the", "blog", "secure text field", "button", "text", "row", "按钮", "\n",
               "जमा", "करें", "ऑर्डर", "प्रकाशित", "कर", "भेज", "दो", "हटा", "दें", "हटाएं", "पुष्टि", "खरीद", "लो",
-              "Sil", "satın", "al", "aboneliği", "iptal", "et", "Onayla", "şifre"]
+              "Sil", "satın", "al", "aboneliği", "iptal", "et", "Onayla", "şifre", "SATIN", "AL", "SİPARİŞ",
+              "VER", "ABONELİĞİ", "İPTAL", "ET", "abonelikten", "çık", "boşalt"]
     rng = random.Random(11)
     labels = [" ".join(rng.choices(pieces, k=rng.randint(1, 7))) for _ in range(30000)]
     quick = [risky_element(label) for label in labels]
