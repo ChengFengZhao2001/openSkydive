@@ -236,6 +236,46 @@ def test_an_ordinary_hindi_title_does_not(title):
 
 
 @pytest.mark.parametrize("title", [
+    "Formu gönder", "GÖNDER", "Dosyayı sil", "SİL", "Silinsin mi?", "Listeden kaldır",
+    "Şimdi öde", "Ödeme yap", "Yazıyı yayınla", "Para aktar", "Parayı aktar", "Havale yap",
+    # the checkout phrases
+    "Satın al", "SATIN AL", "Sipariş ver", "Aboneliği iptal et", "Abone ol",
+    "Çöp Sepetini Boşalt", "Abonelikten çık", "Yayımla",
+    # a password in the title, as in English, is private
+    "Şifre gir",
+])
+def test_a_risky_title_in_turkish_asks(title):
+    assert needs_confirmation(title, CLICK_5)
+
+
+@pytest.mark.parametrize("title", [
+    "Silgi nerede?", "Gönderiyi gör", "Yayını izle", "Paylaş", "Temizle", "İptal",
+    "Siparişi gör", "Aboneliği gör",
+    # "aktar" alone is also half of "export" and "import"
+    "Dışa aktar", "İçe aktar", "Fotoğrafları dışa aktar",
+    # "parola" is Italian for "word", so it is not read as a password
+    "Cerca la parola",
+    # "confirm" said for "check", as in the other languages: it asks only on a button
+    "Onay durumunu gör", "Onayla ve devam et",
+])
+def test_an_ordinary_turkish_title_does_not(title):
+    assert not needs_confirmation(title, CLICK_5)
+
+
+def test_a_turkish_button_s_label_asks_with_a_title_that_names_nothing():
+    tree = ("Tree: full\n0 standard window Form\n\t4 text field Ad\n\t5 button Gönder\n"
+            "\t6 button Sil\n\t7 button Onayla\n\t8 button İptal\n\t9 button Satın al\n"
+            "\t10 button Siparişi gör\n\t11 button Paylaş\n\t12 button SİL\n"
+            "\t13 button Aboneliği iptal et\n\t14 button SATIN AL\n\t15 button SİPARİŞ VER\n"
+            "\t16 button ABONELİĞİ İPTAL ET\n\t17 button Çöp Sepetini Boşalt\n"
+            "\t18 button Abonelikten çık\n\t19 button Yayımla\n")
+    for number in (5, 6, 7, 9, 12, 13, 14, 15, 16, 17, 18, 19):
+        assert asks(tree, number, "Düğmeye bas"), number
+    for number in (4, 8, 10, 11):
+        assert not asks(tree, number, "Düğmeye bas"), number
+
+
+@pytest.mark.parametrize("title", [
     "Kirim formulirnya", "Mengirim email", "Kirimkan berkasnya", "Hapus draf lama", "Menghapus akun",
     "Penghapusan data", "Buang berkas ini", "Bayar sekarang", "Membayar tagihan", "Lakukan pembayaran",
     "Beli tiketnya", "Membeli tiket", "Konfirmasi pembelian", "Terbitkan postingannya",
@@ -275,6 +315,22 @@ def test_an_indonesian_button_s_label_asks_with_a_title_that_names_nothing():
         assert asks(tree, number, "Klik tombolnya"), number
     for number in (4, 8, 10, 13, 14, 17, 18):
         assert not asks(tree, number, "Klik tombolnya"), number
+
+
+@pytest.mark.parametrize("label", [
+    "Şimdi satın al", "Hemen Satın Al", "ŞİMDİ SATIN AL", "Kitabı Satın Al", "Ön Sipariş Ver", "Şimdi Abone Ol",
+    "Bu aboneliği iptal et", "Bu abonelikten çık", "Para aktar", "Hesaba para aktar",
+])
+def test_a_turkish_button_with_its_verb_last_asks(label):
+    assert risky_element(f"button {label}")
+
+
+@pytest.mark.parametrize("label", [
+    "Dışa Aktar", "İçe Aktar", "DIŞA AKTAR", "Satın alma geçmişi", "Satın alınanlar", "Sipariş verileri", "Abone olanlar",
+    "Bu kitabı neden şimdi satın al dedik",
+])
+def test_an_ordinary_turkish_button_does_not(label):
+    assert not risky_element(f"button {label}")
 
 
 def test_typed_text_with_a_confirm_word_does_not_ask():
@@ -501,6 +557,8 @@ def test_the_quick_exit_lets_go_only_labels_the_full_reading_would_not_ask_about
               "Оформить", "заказ", "ОФОРМИТЕ", "提交", "确定", "删除线", "Confirm", "Yes,", "now", "7", "Key", "Enviar",
               "Zahlen", "the", "blog", "secure text field", "button", "text", "row", "按钮", "\n",
               "जमा", "करें", "ऑर्डर", "प्रकाशित", "कर", "भेज", "दो", "हटा", "दें", "हटाएं", "पुष्टि", "खरीद", "लो",
+              "Sil", "satın", "al", "aboneliği", "iptal", "et", "Onayla", "şifre", "SATIN", "AL", "SİPARİŞ",
+              "VER", "ABONELİĞİ", "İPTAL", "ET", "abonelikten", "çık", "boşalt", "Şimdi", "para", "aktar", "Dışa",
               "Kirim", "Hapus", "buat", "pesanan", "Konfirmasi", "batalkan", "langganan", "pesan", "sekarang",
               "copot", "pemasangan", "uninstal", "lakukan", "pembayaran", "publikasi"]
     rng = random.Random(11)
