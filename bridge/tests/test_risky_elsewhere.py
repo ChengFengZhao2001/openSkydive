@@ -237,13 +237,14 @@ def test_an_ordinary_hindi_title_does_not(title):
 
 @pytest.mark.parametrize("title", [
     "Kirim formulirnya", "Mengirim email", "Kirimkan berkasnya", "Hapus draf lama", "Menghapus akun",
-    "Penghapusan data", "Buang berkas ini", "Bayar sekarang", "Membayar tagihan", "Pembayaran kartu",
+    "Penghapusan data", "Buang berkas ini", "Bayar sekarang", "Membayar tagihan", "Lakukan pembayaran",
     "Beli tiketnya", "Membeli tiket", "Konfirmasi pembelian", "Terbitkan postingannya",
     "Menerbitkan artikel", "Mulai publikasi", "Transfer uangnya", "Mentransfer dana",
     "Berlangganan sekarang", "Kosongkan keranjang sampah", "Mengosongkan folder",
     # the checkout, unsubscribe and application phrases
     "Buat pesanan", "Membuat pesanan", "Pesan sekarang", "Batalkan langganan", "Berhenti berlangganan",
     "Ajukan permohonan", "Ajukan klaim", "KIRIM FORMULIRNYA",
+    "Copot pemasangan aplikasi", "Uninstal aplikasi", "Buat publikasi",
     # a password in the title, as in English, is private
     "Masukkan kata sandi",
 ])
@@ -257,6 +258,8 @@ def test_a_risky_title_in_indonesian_asks(title):
     "Lihat pesan masuk", "Status pengiriman paket", "Lihat langganan saya", "Bagikan foto ini",
     "Bersihkan pencarian", "Unggah foto", "Simpan dokumen", "Buka folder Terkirim",
     "Konfirmasi bahwa layar menunjukkan 84", "Baca emailnya",
+    # "publikasi" and "pembayaran" alone are plain nouns
+    "Lihat publikasi", "Riwayat pembayaran",
 ])
 def test_an_ordinary_indonesian_title_does_not(title):
     assert not needs_confirmation(title, CLICK_5)
@@ -266,10 +269,11 @@ def test_an_indonesian_button_s_label_asks_with_a_title_that_names_nothing():
     tree = ("Tree: full\n0 standard window Formulir\n\t4 text field Nama\n\t5 button Kirim\n"
             "\t6 button HAPUS\n\t7 button Konfirmasi\n\t8 button Batalkan\n\t9 button Buat pesanan\n"
             "\t10 button Bagikan\n\t11 button Pesan sekarang\n\t12 button Batalkan langganan\n"
-            "\t13 button Lihat pesan\n\t14 text field Kirim\n")
-    for number in (5, 6, 7, 9, 11, 12):
+            "\t13 button Lihat pesan\n\t14 text field Kirim\n\t15 button Copot pemasangan\n"
+            "\t16 button Uninstal\n\t17 button Lihat publikasi\n\t18 button Riwayat pembayaran\n")
+    for number in (5, 6, 7, 9, 11, 12, 15, 16):
         assert asks(tree, number, "Klik tombolnya"), number
-    for number in (4, 8, 10, 13, 14):
+    for number in (4, 8, 10, 13, 14, 17, 18):
         assert not asks(tree, number, "Klik tombolnya"), number
 
 
@@ -497,7 +501,8 @@ def test_the_quick_exit_lets_go_only_labels_the_full_reading_would_not_ask_about
               "Оформить", "заказ", "ОФОРМИТЕ", "提交", "确定", "删除线", "Confirm", "Yes,", "now", "7", "Key", "Enviar",
               "Zahlen", "the", "blog", "secure text field", "button", "text", "row", "按钮", "\n",
               "जमा", "करें", "ऑर्डर", "प्रकाशित", "कर", "भेज", "दो", "हटा", "दें", "हटाएं", "पुष्टि", "खरीद", "लो",
-              "Kirim", "Hapus", "buat", "pesanan", "Konfirmasi", "batalkan", "langganan", "pesan", "sekarang"]
+              "Kirim", "Hapus", "buat", "pesanan", "Konfirmasi", "batalkan", "langganan", "pesan", "sekarang",
+              "copot", "pemasangan", "uninstal", "lakukan", "pembayaran", "publikasi"]
     rng = random.Random(11)
     labels = [" ".join(rng.choices(pieces, k=rng.randint(1, 7))) for _ in range(30000)]
     quick = [risky_element(label) for label in labels]
