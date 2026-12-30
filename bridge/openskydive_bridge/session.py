@@ -22,7 +22,7 @@ from .arbiter import (VOICE, VOICE_HOLDS, VOICE_SOFT, Arbiter, new_instruction, 
                       voice_resume, voice_resume_after_hands, voice_soft_hold)
 from .app_notes import with_app_notes
 from .ask_first import EARLIER, AskFirst
-from . import app_hide, app_switch, close_app, desktop_move, driver_patches, mac_player, named_here, open_first, typed_close, window_pair, window_size
+from . import app_hide, app_switch, close_app, desktop_move, driver_patches, mac_player, named_here, open_first, saved_text, typed_close, window_pair, window_size
 from .authorizer import YOU_MOVED, Authorizer
 from .confirmation import PLAIN_ALLOW, Confirmations, question_for
 from .driver import NO_TASK, Driver, Driving
@@ -263,6 +263,7 @@ class Session:
         task_model: tuple[str, bool] | None = None,
         bar: bool = False,
         instant: bool = False,
+        verify_saved_text: bool = False,
         instant_target: TargetReader | None = None,
         instant_focus: PageFocus | None = None,
         run_log_folder: Path | None = None,
@@ -270,6 +271,7 @@ class Session:
         plan_access: PlanAccess | None = None,
     ):
         self._agent = agent
+        self._verify_saved_text = verify_saved_text
         # What is done as a command is read, whatever is still at work: a model call waits for its token.
         self._as_read = {} if plan_access is None else {"model_access": plan_access.given}
         if plan_access is not None:
@@ -2281,6 +2283,22 @@ class Session:
         result = ""  # of a task that ended by itself, for the voice to say
         try:
             await self._admit_start(authorize, paused)
+            check = None
+            if self._verify_saved_text and agent is self._agent and self._mode == "act" and self._every_app_shown():
+                check = saved_text.requested(authorize.app_request)
+            if check:
+                privacy = self._privacy_changes
+
+                def allowed() -> bool:
+                    return (self._run is run and not run.ended and not self._nobody_sees_it and self._arbiter.free
+                            and self._mode == "act" and self._every_app_shown() and self._privacy_changes == privacy
+                            and self._requests == [run.asked_for])
+
+                if not await self._confirm_local(check.question()):
+                    raise NothingSent(Message("failed.unverifiedFile"))
+                baseline = await check.observe(True, allowed)
+                if baseline != "absent":
+                    raise NothingSent(Message(baseline))
             summary = await agent.run(query, conversation_id, heard, authorize)
         except asyncio.CancelledError:
             stopped = True
@@ -2309,6 +2327,14 @@ class Session:
             if not run.ended and self._mode == "act" and reported_write_failure(authorize.app_request, summary):
                 run.incomplete(Message("done.and", summary=Message("failed.agentFailed"), note=summary))
                 return
+            if check and not run.ended:
+                verdict = await check.observe(False, allowed)
+                if stopped := self._halted_early(run):
+                    return
+                if verdict.startswith("failed."):
+                    run.incomplete(Message(verdict))
+                    return
+                summary = Message(verdict)
             run.done(summary)
             if not stopped and not ended_before and run.ended and self._run is run:
                 self._last_request = run.asked_for  # ended by itself, with its answer
