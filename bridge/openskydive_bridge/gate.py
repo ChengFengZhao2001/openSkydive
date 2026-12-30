@@ -85,7 +85,8 @@ _RISKY_ELSEWHERE = re.compile(
     r"|підписат(?:ися|ись)|підпиш(?:ись|ися|іться)|відписат(?:ися|ись)|відпиш(?:ись|ися|іться)|списати|спишіть"
     r"|wyślij|wysłać|usuń|usunąć|opróżni(?:j|ć)|odinstal(?:uj|ować)|zapła(?:ć|cić)|płacę|kup(?:ić|uję)?"
     r"|zamów(?:ić)?|zamawiam|opublik(?:uj|ować)"
-    r"|gönder(?:mek)?|sil(?:mek|insin)?|kaldır(?:mak)?|öde(?:mek)?|ödeme|yayınla(?:mak)?|aktar(?:mak)?|havale)\b",
+    r"|gönder(?:mek)?|sil(?:mek|insin)?|kaldır(?:mak)?|öde(?:mek)?|ödeme|yayınla(?:mak)?|yayımla(?:mak)?"
+    r"|aktar(?:mak)?|havale|boşalt(?:mak)?)\b",
     re.IGNORECASE,
 )
 # Phrases of words that are harmless alone, read in the title, the code and at the start of a label or after a
@@ -117,7 +118,8 @@ _CHECKOUT = re.compile(
     r"|zeg\s+(?:(?:het|je|mijn|uw)\s+)?(?:abonnement|lidmaatschap)\s+op"
     r"|anul(?:uj|ować)\s+(?:(?:tę|moją)\s+)?subskrypcję|zrezygn(?:uj|ować)\s+z\s+subskrypcji"
     r"|отмен(?:ить|и|ите)\s+подписку"
-    r"|satın\s+al(?:mak)?|sipariş\s+ver(?:mek)?|aboneliği\s+iptal\s+et(?:mek)?|abone\s+ol(?:mak)?)\b",
+    r"|satın\s+al(?:mak)?|sipariş\s+ver(?:mek)?|aboneliği\s+iptal\s+et(?:mek)?|abone\s+ol(?:mak)?"
+    r"|abonelikten\s+çık(?:mak)?)\b",
     re.IGNORECASE,
 )
 # The first word of one of these phrases, for _may_be_risky.
@@ -132,11 +134,11 @@ _CHECKOUT_STARTS = frozenset((
     "ordina", "vide", "vacía", "leeg", "prullenbak", "prullenmand", "maak", "annulla", "annullare", "darse", "darme",
     "cancelar", "cancela", "cancele", "anular", "anula", "anule", "cancel", "cancels", "cancelling", "canceling", "gooi",
     "disdici", "disdire", "annuler", "annulez", "abo", "abonnement", "mitgliedschaft", "annuleer", "zeg", "anuluj",
-    "anulować", "zrezygnuj", "zrezygnować", "отменить", "отмени", "отмените", "satın", "sipariş", "aboneliği", "abone",
+    "anulować", "zrezygnuj", "zrezygnować", "отменить", "отмени", "отмените", "satın", "sipariş", "aboneliği", "abone", "abonelikten",
 ))
 # A password in other languages, read in the title and the code only, like the English word.
 _PASSWORD_ELSEWHERE = re.compile(
-    r"\b(?:passwort|kennwort|contraseña|mot\s+de\s+passe|senha|пароль|wachtwoord|hasło|şifre|parola)\b"
+    r"\b(?:passwort|kennwort|contraseña|mot\s+de\s+passe|senha|пароль|wachtwoord|hasło|şifre)\b"
     "|密码|密碼|パスワード|비밀번호",
     re.IGNORECASE,
 )
@@ -285,6 +287,15 @@ def _role_and_name(line: str) -> tuple[str, str]:
 _POST = re.compile(r"post(?:s|ing)?", re.IGNORECASE)
 
 
+def _fold(word: str) -> str:
+    """casefold, with Turkish ı, I and İ all folded to i: "SATIN".casefold() is "satin", not "satın", and
+    "İ".casefold() is i plus a combining dot, so neither finds its phrase start below."""
+    return word.casefold().replace("ı", "i").replace("i\u0307", "i")
+
+
+_CHECKOUT_STARTS_FOLDED = frozenset(_fold(w) for w in _CHECKOUT_STARTS)
+
+
 @lru_cache(maxsize=8192)  # labels repeat their words, and a tree near 2 MB is read on the event loop
 def _risky_label_word(word: str) -> bool:
     return any(p.fullmatch(word) for p in (_RISKY_LABEL, _RISKY_ELSEWHERE, _CONFIRM, _RISKY_HINDI, _CONFIRM_HINDI))
@@ -297,7 +308,7 @@ def _may_be_risky(label: str) -> bool:
     compound (जमा करें, भेज दो: no single word of theirs is risky), or a CJK word is in it."""
     return bool(_RISKY_CJK.search(label) or _OVERWRITES.search(label) or _COVERS.search(label)
                 or _CONFIRM_CJK.search(label) or _PRICE.search(label)) or any(
-        _risky_label_word(w) or w in _HINDI_PHRASE_STARTS or w.casefold() in _CHECKOUT_STARTS
+        _risky_label_word(w) or w in _HINDI_PHRASE_STARTS or _fold(w) in _CHECKOUT_STARTS_FOLDED
         for w in _LETTERS.findall(label))
 
 
