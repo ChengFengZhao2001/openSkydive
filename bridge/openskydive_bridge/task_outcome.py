@@ -11,12 +11,13 @@ from collections.abc import Iterator
 from functools import cached_property, reduce
 from typing import NamedTuple
 
-from .element_labels import MAX_TEXT, result_text, without_element_reads
-from .gate import input_taken, is_input
+from .element_labels import MAX_TEXT, identity, result_text, without_element_reads
+from .gate import _role_and_name, input_taken, is_input
 from .messages import Message
 from .plan_steps import caption_fields, ungrouped
 from .quoted_text import closed_quotes
 from .read_ahead import LONG, ahead
+from .tree_lines import words_on
 from .voice_numbers import han_digits, joined_signs
 
 _BOX = re.compile(r'\b(\d{1,8}) \[([ xX✓])\] checkbox ([^,|\n]{1,100})')
@@ -224,28 +225,51 @@ def reported_write_failure(request: str, summary: str) -> bool:
     return False
 
 
+_RECOVERED_FILES = re.compile(r"keep (?:the )?recovered files|view these files later|remove (?:the|these) files"
+                              r"|保留恢复的文件|(?:稍后|以后)查看这些文件|(?:删除|移除)这些文件", re.I)
+_FILE_NOT_FOUND = re.compile(r"path does not exist|cannot find the (?:file|path)|路径不存在|找不到指定的(?:文件|路径)", re.I)
+_RECOVERY = ("document recovery", "文档恢复")
+_APP_SHOWN = re.compile(r'(?:Window(?: \d+)?[:,] (?:".*?", )?)?App: "([^"\n]+)"')
+_DIALOG_ROLES, _WINDOW_ROLES, _BUTTON_ROLES = ("dialog", "对话框"), ("window", "窗口"), ("button", "按钮")
+_OPTION_ROLES = (*_BUTTON_ROLES, "radio button", "单选按钮", "check box", "复选框")
+_TEXT_ROLES = ("text", "static text", "文本", "静态文本")
+_WRITTEN_ROLES = ("document", "文档", "edit", "编辑", "text area", "text field")  # they show what the person wrote
+
+
 def recovery_dialog(result) -> bool:
-    """Match Windows recovery controls in one app tree, never text typed into the editor."""
+    """Whether a tree, or what an action changed in one, shows a Windows recovery dialog that waits for the person's choice."""
     text = result_text(result)
-    if len(text) > MAX_TEXT or "Tree: full" not in text:
+    if len(text) > MAX_TEXT or "Tree:" not in text:
         return False
-    tree = without_element_reads(text)
-    apps = re.findall(r'(?m)^(?:Window(?: \d+)?[:,] (?:".*?", )?)?App: "([^"\n]+)"', tree)
-    if len(apps) != 1 or tree.count("Tree:") != 1:
-        return False
-    app = apps[0].casefold().removesuffix(".exe")
+    app, shown = "", {}
+    for line in without_element_reads(text).splitlines():
+        if header := _APP_SHOWN.match(line):
+            app = header[1].casefold().removesuffix(".exe")
+        shown.setdefault(app, []).extend(_role_and_name(identity(words).casefold()) for words in words_on(line))
+    return any(_waits_for_a_choice(app, elements) for app, elements in shown.items())
 
-    def control(role: str, label: str) -> bool:
-        return re.search(rf"(?im)^[ \t]*\d+ (?:{role}) (?:\([^\n)]*\) )?(?:{label})", tree) is not None
 
-    if app in ("word", "microsoft word", "winword"):
-        return (control("pane|窗格|dialog|对话框", r"(?:Document Recovery|文档恢复)(?:$|[,，])")
-                or (control("dialog|对话框", ".*") and control("text|文本|静态文本",
-                    r"[^\n]*(?:keep (?:the )?recovered files|view these files later|保留恢复的文件|稍后查看这些文件)")))
-    if app in ("notepad", "记事本", "microsoft.windowsnotepad"):
-        return (control("button|按钮", r"(?:OK|确定)(?:$|[,，])") and control("text|文本|静态文本",
-                r"[^\n]*(?:path does not exist|cannot find the (?:file|path)|路径不存在|找不到指定的(?:文件|路径))"))
+def _waits_for_a_choice(app: str, elements: list[tuple[str, str]]) -> bool:
+    match app:
+        case "word" | "microsoft word" | "winword" | "":  # an action's reply may not name its app
+            return _asks_about_recovered_files(elements)
+        case "notepad" | "记事本" | "microsoft.windowsnotepad":
+            return any(role in _BUTTON_ROLES and name in ("ok", "确定") for role, name in elements) and any(
+                role in _TEXT_ROLES and _FILE_NOT_FOUND.search(name) for role, name in elements)
     return False
+
+
+def _asks_about_recovered_files(elements: list[tuple[str, str]]) -> bool:
+    """Word's recovery pane alone does not ask: the document beside it can still be edited. Closing it can open the dialog."""
+    asking = {role for role, name in elements if role not in _WRITTEN_ROLES and _RECOVERED_FILES.search(name)}
+    titled = any(role in _DIALOG_ROLES and name in _RECOVERY for role, name in elements)
+    return titled or not asking.isdisjoint(_OPTION_ROLES) or bool(asking) and any(_can_ask(*element) for element in elements)
+
+
+def _can_ask(role: str, name: str) -> bool:
+    if role in _WINDOW_ROLES:
+        return name == "microsoft word"  # the title of Word's own messages
+    return role in _DIALOG_ROLES or role not in _WRITTEN_ROLES and name in _RECOVERY
 
 
 def app_blocker(request: str, result) -> str:
