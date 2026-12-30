@@ -86,8 +86,8 @@ _RISKY_ELSEWHERE = re.compile(
     r"|підписат(?:ися|ись)|підпиш(?:ись|ися|іться)|відписат(?:ися|ись)|відпиш(?:ись|ися|іться)|списати|спишіть"
     r"|wyślij|wysłać|usuń|usunąć|opróżni(?:j|ć)|odinstal(?:uj|ować)|zapła(?:ć|cić)|płacę|kup(?:ić|uję)?"
     r"|zamów(?:ić)?|zamawiam|opublik(?:uj|ować)"
-    r"|kirim|mengirim|kirimkan|hapus|menghapus|penghapusan|buang|membuang|bayar|membayar|pembayaran"
-    r"|beli|membeli|pembelian|terbitkan|menerbitkan|publikasi|mentransfer|berlangganan"
+    r"|kirim|mengirim|kirimkan|hapus|menghapus|penghapusan|buang|membuang|bayar|membayar"
+    r"|beli|membeli|pembelian|terbitkan|menerbitkan|mentransfer|berlangganan|uninstal"
     r"|kosongkan|mengosongkan)\b",
     re.IGNORECASE,
 )
@@ -120,8 +120,9 @@ _CHECKOUT = re.compile(
     r"|zeg\s+(?:(?:het|je|mijn|uw)\s+)?(?:abonnement|lidmaatschap)\s+op"
     r"|anul(?:uj|ować)\s+(?:(?:tę|moją)\s+)?subskrypcję|zrezygn(?:uj|ować)\s+z\s+subskrypcji"
     r"|отмен(?:ить|и|ите)\s+подписку"
-    r"|(?:buat|membuat)\s+pesanan|pesan\s+sekarang|batalkan\s+langganan|berhenti\s+berlangganan"
-    r"|ajukan\s+(?:permohonan|aplikasi|klaim))\b",
+    r"|(?:buat|membuat)\s+(?:pesanan|publikasi)|pesan\s+sekarang|batalkan\s+langganan"
+    r"|berhenti\s+berlangganan|ajukan\s+(?:permohonan|aplikasi|klaim)|copot\s+pemasangan"
+    r"|(?:lakukan|selesaikan)\s+pembayaran|mulai\s+publikasi)\b",
     re.IGNORECASE,
 )
 # The first word of one of these phrases, for _may_be_risky.
@@ -137,7 +138,7 @@ _CHECKOUT_STARTS = frozenset((
     "cancelar", "cancela", "cancele", "anular", "anula", "anule", "cancel", "cancels", "cancelling", "canceling", "gooi",
     "disdici", "disdire", "annuler", "annulez", "abo", "abonnement", "mitgliedschaft", "annuleer", "zeg", "anuluj",
     "anulować", "zrezygnuj", "zrezygnować", "отменить", "отмени", "отмените",
-    "buat", "membuat", "pesan", "batalkan", "berhenti", "ajukan",
+    "buat", "membuat", "pesan", "batalkan", "berhenti", "ajukan", "copot", "lakukan", "selesaikan", "mulai",
 ))
 # A password in other languages, read in the title and the code only, like the English word.
 _PASSWORD_ELSEWHERE = re.compile(
