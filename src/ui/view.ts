@@ -1781,7 +1781,7 @@ class Panel {
 
   /** A reading stops before anything closes; then what lies over the task closes before the bar does. */
   private pressEscape(emit: Emit): void {
-    if (this.last?.speaking) return emit({ type: "stop" });
+    if (this.last?.speaking) return emit({ type: "stopReading" });
     const drawer = this.last === null ? null : this.last.drawer;
     emit(drawer === null ? { type: "close" } : { type: "toggleDrawer", drawer });
   }
