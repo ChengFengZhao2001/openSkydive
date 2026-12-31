@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { AgentCommand, AgentEvent } from "../src/core/protocol";
-import type { Preferences } from "../src/core/overlayState";
+import { takesDictation, type Preferences } from "../src/core/overlayState";
 import { Controller } from "../src/ui/controller";
-import { localVoice, systemSpeaker, type AnswerSpeaker, type SpeechUtterance, type SpeechVoice } from "../src/ui/speak";
+import { detectLanguage, localVoice, systemSpeaker, type AnswerSpeaker, type SpeechUtterance, type SpeechVoice } from "../src/ui/speak";
 import { routeShortcut } from "../src/core/shortcutRouter";
 import { windowEffects } from "../src/core/windowEffects";
 import type { AgentTransport, EventListener } from "../src/transport/transport";
@@ -39,21 +39,23 @@ class RecordingSpeaker implements AnswerSpeaker {
   }
 }
 
-function bar(preferences: Preferences = {}) {
+function bar(preferences: Preferences = {}, extra: { speakLanguage?: () => string | undefined } = {}) {
+  let now = 1_000;
   const transport = new RecordingTransport();
   const speaker = new RecordingSpeaker();
   const controller = new Controller({
     transport,
     render: () => {},
-    clock: () => 1_000,
+    clock: () => now,
     newTaskId: () => "t1",
     openPane: () => {},
     preferences,
     speaker,
+    ...extra,
   });
   controller.handle({ type: "open" });
   controller.handle({ type: "submit", text: "Export this report" });
-  return { transport, speaker, controller };
+  return { transport, speaker, controller, setNow: (v: number) => { now = v; } };
 }
 
 const done: AgentEvent = { type: "done", task: "t1", summary: "Exported the report.", steps: 3 };
@@ -163,6 +165,61 @@ describe("speaking answers aloud (#72)", () => {
   });
 });
 
+  it("takes no dictation while reading, nor for half a second after, with dictation on", () => {
+    const { transport, speaker, controller, setNow } = bar({ speakAnswers: true, keepListening: true, micOn: true });
+    transport.deliver(done);
+    expect(controller.current.speaking).toBe(true);
+    expect(takesDictation(controller.current)).toBe(false);
+    controller.hear("Exported the report.");
+    expect(controller.current.draft).not.toContain("Exported");
+    speaker.finish();
+    controller.hear("Exported the report.");
+    expect(controller.current.draft).not.toContain("Exported");
+    setNow(1_600);
+    controller.hear("Next please");
+    expect(controller.current.draft).toContain("Next please");
+  });
+
+  it("does not read aloud while Cloud voice is on, even with its sound off", () => {
+    const { transport, speaker } = bar({ speakAnswers: true, voiceSound: false });
+    transport.deliver({ type: "live_voice", voice_provider: "qwen", on: true, connected: true, spent_usd: 0, reason: "" });
+    transport.deliver(done);
+    expect(speaker.said).toEqual([]);
+  });
+
+  it("stops the audio when a new task resets speaking, and one Esc silences only the reading", () => {
+    const { transport, speaker, controller } = bar({ speakAnswers: true });
+    transport.deliver(question);
+    expect(controller.current.speaking).toBe(true);
+    controller.handle({ type: "stopReading" });
+    expect(speaker.stops).toBeGreaterThan(0);
+    expect(controller.current.speaking).toBe(false);
+    expect(controller.current.phase).toBe("confirm"); // task not stopped
+    transport.deliver(done);
+    const before = speaker.stops;
+    controller.handle({ type: "newTask" });
+    expect(controller.current.speaking).toBe(false);
+    expect(speaker.stops).toBeGreaterThan(before);
+  });
+
+  it("an empty summary clears speaking", () => {
+    const { transport, controller } = bar({ speakAnswers: true });
+    transport.deliver(question);
+    expect(controller.current.speaking).toBe(true);
+    transport.deliver({ type: "done", task: "t1", summary: "", steps: 1 });
+    expect(controller.current.speaking).toBe(false);
+  });
+
+  it("follows My language, else the language of the text", () => {
+    const mine = bar({ speakAnswers: true }, { speakLanguage: () => "de" });
+    mine.transport.deliver(done);
+    expect(mine.speaker.said).toEqual([["Exported the report.", "de"]]);
+    const auto = bar({ speakAnswers: true });
+    auto.transport.deliver({ type: "done", task: "t1", summary: "Der Bericht ist fertig und die Datei wurde gespeichert.", steps: 1 });
+    expect(auto.speaker.said[0]?.[1]).toBe("de");
+    expect(detectLanguage("报告已经导出。", "en")).toBe("zh-CN");
+  });
+
 describe("the system speaker", () => {
   const voice = (lang: string, localService: boolean, isDefault = false): SpeechVoice => ({ lang, localService, default: isDefault });
   const utterance = (text: string): SpeechUtterance => ({ text, lang: "", voice: null, onend: null, onerror: null });
@@ -201,6 +258,26 @@ describe("the system speaker", () => {
     expect(localVoice(voices, "en-US")).toBe(voices[2]);
     expect(localVoice([voice("fr-FR", false)], "fr")).toBeNull();
     expect(localVoice([], "en")).toBeNull();
+  });
+
+  it("waits for voiceschanged when the first getVoices is empty (macOS)", () => {
+    const calls: string[] = [];
+    let voices: SpeechVoice[] = [];
+    let listener: (() => void) | null = null;
+    const speaker = systemSpeaker({
+      speak: (said) => calls.push(`speak ${said.voice?.lang}`),
+      cancel: () => calls.push("cancel"),
+      getVoices: () => voices,
+      addEventListener: (_t, l) => { listener = l; },
+      removeEventListener: () => {},
+    }, utterance);
+    let ended = false;
+    expect(speaker.speak("Done.", "en", () => { ended = true; })).toBe(true);
+    expect(calls).toEqual([]);
+    voices = [voice("en-US", true)];
+    (listener as (() => void) | null)?.();
+    expect(calls).toEqual(["cancel", "speak en-US"]);
+    expect(ended).toBe(false);
   });
 
   it("does nothing where the webview has no speech synthesis, or for empty text", () => {
