@@ -36,7 +36,7 @@ import type { AgentTransport } from "../transport/transport";
 import type { Intent, Pane, PanelIntent } from "../core/intent";
 import { routeShortcut } from "../core/shortcutRouter";
 import type { Hearing } from "./voice";
-import { systemSpeaker, type AnswerSpeaker } from "./speak";
+import { detectLanguage, systemSpeaker, type AnswerSpeaker } from "./speak";
 import { messageWords, questionOf } from "./ownWords";
 
 const TICK_MS = 1000;
@@ -111,6 +111,8 @@ export interface ControllerDeps {
   settingsNow?: (() => Promise<Chosen>) | undefined;
   /** Reads the final answer and each question aloud when the person turned that on (`speak.ts`). */
   speaker?: AnswerSpeaker;
+  /** "My language" when set (not "auto"); otherwise the reading follows the text. */
+  speakLanguage?: () => string | undefined;
 }
 
 /** The first key of the pause shortcut may pause the task by itself: its last key, no later than this, means Pause. */
@@ -185,9 +187,13 @@ export class Controller {
   private voiceAlertTimer: ReturnType<typeof setTimeout> | null = null;
   /** Which reading is current: an older one's end must not clear a newer one's `speaking`. */
   private reading = 0;
+  private speakerCache: AnswerSpeaker | null = null;
+  /** When a reading last ended: dictation takes nothing for a moment after, lest it hear the echo. */
+  private readingEndedAt = -Infinity;
 
   constructor(private readonly deps: ControllerDeps) {
     this.state = initialState(deps.preferences ?? {});
+    if (deps.speaker === undefined) this.speaker(); // load the system voices from startup (macOS lists none at first)
     this.unsubscribe = deps.transport.onEvent((event) => {
       if (this.saidOfVoiceCalledOff(event)) return;
       // The GPT-Live preview is for conversation only, including when a typed task is running.
@@ -282,6 +288,8 @@ export class Controller {
         return this.deps.declineRemote?.(intent.request);
       case "stop":
         return this.stop();
+      case "stopReading":
+        return this.stopReading();
       case "pause":
         return this.pause();
       case "resume":
@@ -350,6 +358,7 @@ export class Controller {
 
   /** Words heard so far, shown in the bar before they are run. */
   hear(text: string): void {
+    if (this.state.speaking || this.deps.clock() - this.readingEndedAt < 500) return;
     this.apply({ type: "heard", task: "", text, final: false });
     this.awaitQuiet();
   }
@@ -466,6 +475,7 @@ export class Controller {
     const closed = this.state.phase !== "idle" && this.state.phase !== "stopped" && closing;
     if (next.fresh && !this.state.fresh) this.endedAt = this.deps.clock();
     const before = this.state.phase;
+    if (this.state.speaking && !next.speaking) { this.reading++; this.readingEndedAt = this.deps.clock(); if (input.type !== "ui/speaking") this.speaker().stop(); }
     if (leavesCard(this.state, input)) this.unread = null;
     this.state = next;
     this.deps.render(next);
@@ -824,7 +834,9 @@ export class Controller {
   }
 
   private speaker(): AnswerSpeaker {
-    return this.deps.speaker ?? systemSpeaker();
+    if (this.deps.speaker !== undefined) return this.deps.speaker;
+    this.speakerCache ??= systemSpeaker(); // created once, so its voices load from startup
+    return this.speakerCache;
   }
 
   /**
@@ -833,12 +845,14 @@ export class Controller {
    * Only an event the bar took up is read: a stale task's ending or question changes nothing and says nothing.
    */
   private speakEvent(event: AgentEvent): void {
-    const { speakAnswers, sharing, liveVoice, voiceSound, uiLocale } = this.state;
-    if (!speakAnswers || sharing.kind !== "all" || (liveVoice.on && voiceSound)) return;
+    const { speakAnswers, sharing, liveVoice, uiLocale } = this.state;
+    if (!speakAnswers || sharing.kind !== "all" || liveVoice.on) return;
     if (event.type === "done" && (this.state.phase === "done" || this.state.phase === "guiding") && this.state.task === event.task) {
-      this.readAloud(messageWords(this.state), uiLocale);
+      const words = messageWords(this.state);
+      if (words.trim() === "") this.stopReading(); else this.readAloud(words, this.deps.speakLanguage?.() ?? detectLanguage(words, uiLocale));
     } else if (event.type === "confirm" && this.state.confirm?.id === event.id) {
-      this.readAloud(questionOf(this.state), uiLocale);
+      const words = questionOf(this.state);
+      this.readAloud(words, this.deps.speakLanguage?.() ?? detectLanguage(words, uiLocale));
     }
   }
 
