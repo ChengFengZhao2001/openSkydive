@@ -1000,6 +1000,9 @@
         "fixCheckout": "Run scripts/start.sh once to set up the agent.",
         "fixInstalled": "Reinstall openSkydive from the latest release."
       },
+      "packages": {
+        "fix": "Set up the Python version and the packages that {guide} lists, then start openSkydive again."
+      },
       "reply": {
         "demo": "Model reply: not tried; Demo runs no model",
         "noRuntime": "Model reply: not tried, the agent runtime did not start",
