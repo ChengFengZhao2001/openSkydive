@@ -112,7 +112,7 @@ describe("prompt", () => {
   it("Escape stops a reading before it closes the drawer (#72)", () => {
     show(state([...started, { type: "done", task: "t1", summary: "Saved it", steps: 1 }, { type: "ui/open" }, { type: "ui/toggleDrawer", drawer: "history" }, { type: "ui/speaking", on: true }]));
     root.querySelector("textarea")?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-    expect(intents).toEqual([{ type: "stop" }]);
+    expect(intents).toEqual([{ type: "stopReading" }]);
   });
 
   it("toggles the mic from its button and reports whether it is on", () => {
