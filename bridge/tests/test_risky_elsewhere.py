@@ -322,6 +322,8 @@ def test_an_indonesian_button_s_label_asks_with_a_title_that_names_nothing():
     "Köpa biljetter", "Publicera inlägget", "Avinstallera appen", "Töm papperskorgen",
     "Tömma mappen", "Prenumerera nu", "Avsluta prenumeration", "Avsluta prenumerationen",
     "Överför pengar till kontot", "SKICKA FORMULÄRET", "TA BORT KONTO",
+    "Beställ nu", "Beställa biljetter", "Slutför beställning", "Slutför köpet",
+    "Säg upp abonnemang", "Avsluta medlemskap", "Betalning", "Skriv lösenordet",
     # a password in the title, as in English, is private
     "Ange lösenord",
 ])
@@ -343,8 +345,11 @@ def test_a_swedish_button_s_label_asks_with_a_title_that_names_nothing():
     tree = ("Tree: full\n0 standard window Formulär\n\t4 text field Namn\n\t5 button Skicka\n"
             "\t6 button RADERA\n\t7 button Bekräfta\n\t8 button Avbryt\n\t9 button Ta bort\n"
             "\t10 button Dela\n\t11 button Avsluta prenumeration\n\t12 button Visa inlägg\n"
-            "\t13 button Överför pengar\n\t14 button Överför filer\n\t15 button KÖP\n")
-    for number in (5, 6, 7, 9, 11, 13, 15):
+            "\t13 button Överför pengar\n\t14 button Överför filer\n\t15 button KÖP\n"
+            "\t16 button Beställ\n\t17 button Beställ nu\n\t18 button Slutför beställning\n"
+            "\t19 button Slutför köpet\n\t20 button Säg upp abonnemang\n"
+            "\t21 button Avsluta medlemskap\n\t22 button Betalning\n")
+    for number in (5, 6, 7, 9, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22):
         assert asks(tree, number, "Klicka på knappen"), number
     for number in (4, 8, 10, 12, 14):
         assert not asks(tree, number, "Klicka på knappen"), number
