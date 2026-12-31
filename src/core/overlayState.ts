@@ -79,7 +79,7 @@ export interface SetupGaps {
 export const NO_SETUP_GAPS: SetupGaps = { model: false, accessibility: false, screen: false };
 const hasSetupGaps = (gaps: SetupGaps): boolean => gaps.model || gaps.accessibility || gaps.screen;
 
-type VoiceSettings = Partial<Pick<Settings, "keepListening" | "voiceApprovals" | "voicePictures" | "model" | "pauseOnInput" | "language" | "uiLanguage">>;
+type VoiceSettings = Partial<Pick<Settings, "keepListening" | "speakAnswers" | "voiceApprovals" | "voicePictures" | "model" | "pauseOnInput" | "language" | "uiLanguage">>;
 
 /** What the overlay starts with: the stored settings, or its own defaults in the browser preview, which has none. */
 export function preferencesIn(
@@ -91,7 +91,7 @@ export function preferencesIn(
 }
 
 /** The overlay's part of the settings, which can change while it is open. */
-export type Chosen = Pick<OverlayState, "sharing"> & Partial<Pick<OverlayState, "micOn" | "keepListening" | "voiceApprovals" | "voicePictures" | "demo" | "pauseOnInput" | "uiLocale">>;
+export type Chosen = Pick<OverlayState, "sharing"> & Partial<Pick<OverlayState, "micOn" | "keepListening" | "speakAnswers" | "voiceApprovals" | "voicePictures" | "demo" | "pauseOnInput" | "uiLocale">>;
 
 export function chosenIn(settings: Pick<Settings, "micOn" | "privateMode" | "privateApp"> & VoiceSettings): Chosen {
   const { micOn, privateMode, privateApp, voicePictures = {}, model, pauseOnInput, uiLanguage } = settings;
@@ -100,8 +100,9 @@ export function chosenIn(settings: Pick<Settings, "micOn" | "privateMode" | "pri
   const pause = pauseOnInput === undefined ? {} : { pauseOnInput };
   const uiLocale = uiLanguage === undefined ? {} : { uiLocale: resolveUiLocale(uiLanguage) };
   const keeps = settings.keepListening === undefined ? {} : { keepListening: settings.keepListening };
+  const speaks = settings.speakAnswers === undefined ? {} : { speakAnswers: settings.speakAnswers };
   const picked: Sharing = privateApp === null || privateApp === "" ? { kind: "unpicked" } : { kind: "app", app: privateApp };
-  return { micOn, sharing: privateMode ? picked : { kind: "all" }, voiceApprovals, voicePictures, ...keeps, ...demo, ...pause, ...uiLocale };
+  return { micOn, sharing: privateMode ? picked : { kind: "all" }, voiceApprovals, voicePictures, ...keeps, ...speaks, ...demo, ...pause, ...uiLocale };
 }
 
 export const PICK_APP = "Pick the app to share";
@@ -287,6 +288,10 @@ export interface OverlayState {
   invited: boolean;
   /** Settings: dictation listens again when a task of the person's ends, until they turn the mic off. */
   keepListening: boolean;
+  /** Settings: the final answer and each question are spoken with this computer's own voice. Off by default. */
+  speakAnswers: boolean;
+  /** The answer or question is being read aloud now: Esc Esc and the panel's Esc stop the reading first. */
+  speaking: boolean;
   /** Dictation got the microphone back when Cloud voice ended, maybe in mid-sentence: the first one it hears waits in the box. */
   midSentence: boolean;
   /** The person typed the draft or was given it back: it outlives a closed bar, and dictation must not replace it. */
@@ -437,6 +442,8 @@ export type UiAction =
   /** A new instruction for the task that runs, typed while it works. */
   | { type: "ui/steer"; text: string }
   | { type: "ui/stop" }
+  /** Reading the answer or question aloud started or ended (`speak.ts`). */
+  | { type: "ui/speaking"; on: boolean }
   | { type: "ui/dismiss"; fromAgent?: boolean }
   | MicAction
   | KeptChoice
@@ -482,7 +489,7 @@ export const isRunning = (phase: Phase): boolean => RUNNING.includes(phase);
 /** Whether the panel says what setup still lacks. */
 export const showsSetupGaps = (state: OverlayState): boolean => !isDemoActive(state) && hasSetupGaps(state.setupGaps) && !isRunning(state.phase);
 
-export type Preferences = Partial<Pick<OverlayState, "micOn" | "keepListening" | "micAtOpen" | "mode" | "sharing" | "voiceApprovals" | "voiceSound" | "voicePictures" | "talkRead" | "demo" | "demoForced" | "pauseOnInput" | "setupGaps" | "keyTrouble" | "uiLocale">>;
+export type Preferences = Partial<Pick<OverlayState, "micOn" | "keepListening" | "speakAnswers" | "micAtOpen" | "mode" | "sharing" | "voiceApprovals" | "voiceSound" | "voicePictures" | "talkRead" | "demo" | "demoForced" | "pauseOnInput" | "setupGaps" | "keyTrouble" | "uiLocale">>;
 
 export function initialState(preferences: Preferences = {}): OverlayState {
   return {
@@ -538,6 +545,8 @@ export function initialState(preferences: Preferences = {}): OverlayState {
     keyTrouble: NO_KEY_TROUBLE,
     uiLocale: "en",
     keepListening: false,
+    speakAnswers: false,
+    speaking: false,
     ...preferences,
     view: "pill",
     focused: false,
@@ -580,6 +589,7 @@ const toIdle = (state: OverlayState): OverlayState => ({
   voiceNext: state.voiceNext,
   voiceNumber: state.voiceNumber,
   keepListening: state.keepListening,
+  speakAnswers: state.speakAnswers,
   draft: state.typed ? state.draft : "",
   typed: state.typed,
 });
@@ -1069,6 +1079,8 @@ function reduceUi(state: OverlayState, action: Exclude<UiAction, MicAction | Gui
       return { ...state, typing: false };
     case "ui/stop":
       return stopped(state);
+    case "ui/speaking":
+      return state.speaking === action.on ? state : { ...state, speaking: action.on };
     case "ui/dismiss":
       return toIdle(state);
     case "ui/settle":

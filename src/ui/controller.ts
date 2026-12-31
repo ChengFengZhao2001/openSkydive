@@ -36,6 +36,8 @@ import type { AgentTransport } from "../transport/transport";
 import type { Intent, Pane, PanelIntent } from "../core/intent";
 import { routeShortcut } from "../core/shortcutRouter";
 import type { Hearing } from "./voice";
+import { systemSpeaker, type AnswerSpeaker } from "./speak";
+import { messageWords, questionOf } from "./ownWords";
 
 const TICK_MS = 1000;
 /** How long the bar shows how a task ended before it settles; a stopped task that cannot be followed up then goes away. */
@@ -107,6 +109,8 @@ export interface ControllerDeps {
   unreadSettings?: (() => Promise<Said | null>) | undefined;
   /** The overlay's part of the settings in force. */
   settingsNow?: (() => Promise<Chosen>) | undefined;
+  /** Reads the final answer and each question aloud when the person turned that on (`speak.ts`). */
+  speaker?: AnswerSpeaker;
 }
 
 /** The first key of the pause shortcut may pause the task by itself: its last key, no later than this, means Pause. */
@@ -179,6 +183,8 @@ export class Controller {
   private readonly unsubscribe: () => void;
   private readonly ticker: ReturnType<typeof setInterval>;
   private voiceAlertTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Which reading is current: an older one's end must not clear a newer one's `speaking`. */
+  private reading = 0;
 
   constructor(private readonly deps: ControllerDeps) {
     this.state = initialState(deps.preferences ?? {});
@@ -188,6 +194,7 @@ export class Controller {
       if (this.state.liveVoice.provider === "gpt-live" && (event.type === "voice_request" || event.type === "voice_steer")) return;
       this.notePause(event);
       this.apply(event);
+      this.speakEvent(event);
       if (this.state.voiceAlert === alertIn(event)) this.expireVoiceAlert(this.state.voiceAlert);
       if (event.type === "voice_request") this.spoken(event.text, event.submit);
       if (event.type === "voice_steer") this.spokenSteer(event.task, event.text);
@@ -264,8 +271,10 @@ export class Controller {
       case "open":
         return this.open(intent.remote === true, intent.followUp);
       case "close":
+        this.stopReading(); // Esc in the panel closes the bar, and the reading with it
         return this.apply({ type: "ui/close" });
       case "submit":
+        this.stopReading(); // a new request is not read over
         return this.submit(intent.text, false, intent.remote, {}, intent.remote !== undefined, intent.mode);
       case "drive":
         return this.submit(intent.text, true, intent.remote, {}, true, intent.mode);
@@ -302,6 +311,7 @@ export class Controller {
       case "setPreferences":
         return this.setPreferences(intent.chosen);
       case "dismiss":
+        this.stopReading(); // the bar goes away, and the reading with it
         return this.apply({ type: "ui/dismiss", fromAgent: intent.remote === true });
       case "retry":
         return this.retry();
@@ -432,6 +442,7 @@ export class Controller {
   }
 
   dispose(): void {
+    this.stopReading();
     this.closeVoice("closing");
     this.unsubscribe();
     clearInterval(this.ticker);
@@ -812,8 +823,50 @@ export class Controller {
     this.apply({ type: "ui/resumes", request: stopped.request });
   }
 
+  private speaker(): AnswerSpeaker {
+    return this.deps.speaker ?? systemSpeaker();
+  }
+
+  /**
+   * With "Speak answers aloud" on, the final answer and each question are read in the words on screen, with this
+   * computer's own voice. Silent in Private mode, and while Cloud voice can be heard: it says them itself.
+   * Only an event the bar took up is read: a stale task's ending or question changes nothing and says nothing.
+   */
+  private speakEvent(event: AgentEvent): void {
+    const { speakAnswers, sharing, liveVoice, voiceSound, uiLocale } = this.state;
+    if (!speakAnswers || sharing.kind !== "all" || (liveVoice.on && voiceSound)) return;
+    if (event.type === "done" && (this.state.phase === "done" || this.state.phase === "guiding") && this.state.task === event.task) {
+      this.readAloud(messageWords(this.state), uiLocale);
+    } else if (event.type === "confirm" && this.state.confirm?.id === event.id) {
+      this.readAloud(questionOf(this.state), uiLocale);
+    }
+  }
+
+  /** Starts a reading and marks it in the state, so Esc Esc and the panel's Esc can stop it. */
+  private readAloud(text: string, lang: string): void {
+    const reading = ++this.reading;
+    const started = this.speaker().speak(text, lang, () => {
+      if (this.reading === reading) this.apply({ type: "ui/speaking", on: false });
+    });
+    if (started) this.apply({ type: "ui/speaking", on: true });
+  }
+
+  private stopReading(): void {
+    if (!this.state.speaking) return;
+    this.reading++; // its end, whenever it comes, clears nothing newer
+    this.speaker().stop();
+    this.apply({ type: "ui/speaking", on: false });
+  }
+
   private stop(): void {
-    if (isRunning(this.state.phase)) this.sendForTask((task) => ({ type: "stop", task }));
+    const reading = this.state.speaking;
+    this.stopReading();
+    // After the task, Esc Esc stops only the reading: the answer stays on screen.
+    if (!isRunning(this.state.phase)) {
+      if (!reading) this.apply({ type: "ui/stop" });
+      return;
+    }
+    this.sendForTask((task) => ({ type: "stop", task }));
     this.apply({ type: "ui/stop" });
   }
 
@@ -829,6 +882,7 @@ export class Controller {
     if (allow && !canAllow(this.state)) return;
     // A new instruction is on its way: the question it may withdraw is not allowed meanwhile.
     if (allow && this.state.steering?.state === "sending") return;
+    this.stopReading(); // the question is answered; its reading is over
     if (by === "pressed") this.apply({ type: "ui/goOn" });
     this.sendForTask((task) => ({ type: "answer", task, id: confirm.id, allow }));
     this.apply({ type: "ui/answer", allow });
@@ -870,6 +924,7 @@ export class Controller {
     if (micAtOpen && !before) this.barVoice = null;
     // Private mode: the core tells the bridge that runs now itself (`private_mode`); this asks too, when voice shows
     // on. Not always: a line to no bridge would start one.
+    if (!this.state.speakAnswers || chosen.sharing.kind !== "all") this.stopReading();
     if (chosen.sharing.kind !== "all") this.closeVoice("private");
     else if (before && !micAtOpen) this.closeVoice("switch");
   }

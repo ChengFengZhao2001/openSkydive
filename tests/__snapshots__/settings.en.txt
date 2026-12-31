@@ -102,6 +102,8 @@ Your words appear in the box as you speak. The system's speech recognition may s
 Dictation
 Keep listening
 Dictation listens again after each task, and runs what you say. It stops when you turn the microphone off or close the bar.
+Speak answers aloud
+The final answer and each question are read out with this computer's own voice. Nothing is spoken in Private mode, and Esc stops it.
 
 ## voice, windows
 (as before, but)
@@ -1140,6 +1142,8 @@ Your words appear in the box as you speak. They are turned into text on this Mac
 Dictation
 Keep listening
 Dictation listens again after each task, and runs what you say. It stops when you turn the microphone off or close the bar.
+Speak answers aloud
+The final answer and each question are read out with this computer's own voice. Nothing is spoken in Private mode, and Esc stops it.
 
 ## voice, busy
 (as before, but)
@@ -1621,6 +1625,8 @@ Voice is not available here
 Dictation
 Keep listening
 Voice is not available here.
+Speak answers aloud
+The final answer and each question are read out with this computer's own voice. Nothing is spoken in Private mode, and Esc stops it.
 
 ## voice, gemini
 (as before, but)

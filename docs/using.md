@@ -311,6 +311,11 @@ The bar has two sizes:
   task ends, open the bar and click the mic to say the follow-up. **Settings → Voice → Keep listening** (off by default) does that
   with dictation after each task of yours, until you turn the mic off; while the bar is closed nothing listens. The box says *Listening…* while dictation
   listens, and a line under it why it does not. Empty the box while it listens to drop what you said. The next sentence then waits in the box for **Run**.
+  **Settings → Voice → Speak answers aloud** (off by default) reads the final answer and each question out with
+  a voice on this computer, for when you are looking at another screen; with no local voice for the language it
+  stays silent rather than use one online. Nothing is spoken in Private mode. While a task runs, **Esc Esc** (or
+  **Esc** in the panel) stops the task and the reading with it; once the task is done, it stops only the reading
+  and the answer stays on screen.
 
 <table>
   <tr>
