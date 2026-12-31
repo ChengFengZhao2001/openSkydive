@@ -317,6 +317,39 @@ def test_an_indonesian_button_s_label_asks_with_a_title_that_names_nothing():
         assert not asks(tree, number, "Klik tombolnya"), number
 
 
+@pytest.mark.parametrize("title", [
+    "Skicka formuläret", "Radera utkastet", "Ta bort kontot", "Betala nu", "Köp biljetten",
+    "Köpa biljetter", "Publicera inlägget", "Avinstallera appen", "Töm papperskorgen",
+    "Tömma mappen", "Prenumerera nu", "Avsluta prenumeration", "Avsluta prenumerationen",
+    "Överför pengar till kontot", "SKICKA FORMULÄRET", "TA BORT KONTO",
+    # a password in the title, as in English, is private
+    "Ange lösenord",
+])
+def test_a_risky_title_in_swedish_asks(title):
+    assert needs_confirmation(title, CLICK_5)
+
+
+@pytest.mark.parametrize("title", [
+    # share, clean and a post do not ask, and "avbryt" alone is a plain cancel;
+    # "överför" alone is also moving data, and "bekräfta" in a title means check
+    "Dela fotot", "Rensa sökningen", "Visa inlägg", "Avbryt", "Överför filer till datorn",
+    "Bekräfta att skärmen visar 84", "Läs mejlet", "Öppna mappen Skickat",
+])
+def test_an_ordinary_swedish_title_does_not(title):
+    assert not needs_confirmation(title, CLICK_5)
+
+
+def test_a_swedish_button_s_label_asks_with_a_title_that_names_nothing():
+    tree = ("Tree: full\n0 standard window Formulär\n\t4 text field Namn\n\t5 button Skicka\n"
+            "\t6 button RADERA\n\t7 button Bekräfta\n\t8 button Avbryt\n\t9 button Ta bort\n"
+            "\t10 button Dela\n\t11 button Avsluta prenumeration\n\t12 button Visa inlägg\n"
+            "\t13 button Överför pengar\n\t14 button Överför filer\n\t15 button KÖP\n")
+    for number in (5, 6, 7, 9, 11, 13, 15):
+        assert asks(tree, number, "Klicka på knappen"), number
+    for number in (4, 8, 10, 12, 14):
+        assert not asks(tree, number, "Klicka på knappen"), number
+
+
 @pytest.mark.parametrize("label", [
     "Şimdi satın al", "Hemen Satın Al", "ŞİMDİ SATIN AL", "Kitabı Satın Al", "Ön Sipariş Ver", "Şimdi Abone Ol",
     "Bu aboneliği iptal et", "Bu abonelikten çık", "Para aktar", "Hesaba para aktar",
@@ -560,7 +593,8 @@ def test_the_quick_exit_lets_go_only_labels_the_full_reading_would_not_ask_about
               "Sil", "satın", "al", "aboneliği", "iptal", "et", "Onayla", "şifre", "SATIN", "AL", "SİPARİŞ",
               "VER", "ABONELİĞİ", "İPTAL", "ET", "abonelikten", "çık", "boşalt", "Şimdi", "para", "aktar", "Dışa",
               "Kirim", "Hapus", "buat", "pesanan", "Konfirmasi", "batalkan", "langganan", "pesan", "sekarang",
-              "copot", "pemasangan", "uninstal", "lakukan", "pembayaran", "publikasi"]
+              "copot", "pemasangan", "uninstal", "lakukan", "pembayaran", "publikasi",
+              "Skicka", "radera", "ta", "bort", "bekräfta", "lösenord", "avsluta", "prenumeration", "överför", "pengar"]
     rng = random.Random(11)
     labels = [" ".join(rng.choices(pieces, k=rng.randint(1, 7))) for _ in range(30000)]
     quick = [risky_element(label) for label in labels]
