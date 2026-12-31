@@ -53,7 +53,8 @@ _RISKY = re.compile(
 # subscription, a status) are not here; "pesan sekarang", "buat pesanan" and "batalkan langganan" ask below.
 # Swedish "dela" (share), "rensa" (clean, clear a search), "inlägg" (a post) and "avbryt" alone (cancel)
 # are not here, nor is "överför" alone (also moving data); "ta bort", "avsluta prenumeration" and
-# "överför pengar" ask as phrases below.
+# "överför pengar" ask as phrases below. Swedish "köp" is also the noun "purchases", so a harmless
+# label like "Visa köp" (show purchases) asks too; keeping the word is the safer side.
 _RISKY_ELSEWHERE = re.compile(
     r"\b(?:env[ií](?:ar|a|e|o|as|ad|en)|mand(?:ar|a|e)|pag(?:ar|a|ue|o)|elimin(?:ar|a|e)|borr(?:ar|a|e)"
     r"|compr(?:ar|a|e)|transferir|transfiere|public(?:ar|a|ue)"
@@ -97,7 +98,7 @@ _RISKY_ELSEWHERE = re.compile(
     r"|kirim|mengirim|kirimkan|hapus|menghapus|penghapusan|buang|membuang|bayar|membayar"
     r"|beli|membeli|pembelian|terbitkan|menerbitkan|mentransfer|berlangganan|uninstal"
     r"|kosongkan|mengosongkan"
-    r"|skicka|radera|betala|köp(?:a)?|publicera|avinstallera|töm(?:ma)?|prenumerera)\b",
+    r"|skicka|radera|betala|betalning|köp(?:a)?|köpet|beställ(?:a|ning)?|publicera|avinstallera|töm(?:ma)?|prenumerera)\b",
     re.IGNORECASE,
 )
 # Phrases of words that are harmless alone, read in the title, the code and at the start of a label or after a
@@ -132,7 +133,7 @@ _CHECKOUT = re.compile(
     r"|(?:buat|membuat)\s+(?:pesanan|publikasi)|pesan\s+sekarang|batalkan\s+langganan"
     r"|berhenti\s+berlangganan|ajukan\s+(?:permohonan|aplikasi|klaim)|copot\s+pemasangan"
     r"|(?:lakukan|selesaikan)\s+pembayaran|mulai\s+publikasi"
-    r"|ta\s+bort|avsluta\s+prenumeration(?:en)?|överför\s+pengar)\b",
+    r"|ta\s+bort|avsluta\s+(?:prenumeration(?:en)?|medlemskap(?:et)?)|säg\s+upp\s+abonnemang(?:et)?|överför\s+pengar)\b",
     re.IGNORECASE,
 )
 # The same in Turkish, where the verb comes last ("Şimdi satın al", buy now), so a short label counts wherever its phrase is.
@@ -156,11 +157,11 @@ _CHECKOUT_STARTS = frozenset((
     "anulować", "zrezygnuj", "zrezygnować", "отменить", "отмени", "отмените",
     "satın", "sipariş", "aboneliği", "abone", "abonelikten", "para", "parayı",
     "buat", "membuat", "pesan", "batalkan", "berhenti", "ajukan", "copot", "lakukan", "selesaikan", "mulai",
-    "ta", "avsluta", "överför",
+    "ta", "avsluta", "säg", "överför",
 ))
 # A password in other languages, read in the title and the code only, like the English word.
 _PASSWORD_ELSEWHERE = re.compile(
-    r"\b(?:passwort|kennwort|contraseña|mot\s+de\s+passe|senha|пароль|wachtwoord|hasło|şifre|kata\s+sandi|lösenord)\b"
+    r"\b(?:passwort|kennwort|contraseña|mot\s+de\s+passe|senha|пароль|wachtwoord|hasło|şifre|kata\s+sandi|lösenord(?:et)?)\b"
     "|密码|密碼|パスワード|비밀번호",
     re.IGNORECASE,
 )
