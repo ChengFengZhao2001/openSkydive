@@ -689,7 +689,7 @@ const staysQuiet = (before: OverlayState, after: OverlayState): OverlayState =>
 
 /** Whether dictated words are taken. Require an invitation even after success: talk in the room would then start another. */
 export const takesDictation = (state: OverlayState): boolean =>
-  mayDictate(state) && takesRequest(state.phase) && state.micOn && state.invited && !state.typed && !blocksDictation(state.liveVoice);
+  mayDictate(state) && takesRequest(state.phase) && state.micOn && state.invited && !state.typed && !state.speaking && !blocksDictation(state.liveVoice);
 
 /** Words that went out leave the input; others the person typed stay in it. */
 const sentDraft = (state: OverlayState, text: string): Pick<OverlayState, "draft" | "typed" | "typing"> =>
