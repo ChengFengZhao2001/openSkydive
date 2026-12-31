@@ -1,6 +1,7 @@
 """Grade the installed release on three SkyBench Job Application forms."""
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -102,6 +103,15 @@ def attempt(unit: str, app: str, key: str, home: Path) -> Result:
     return Result.measured(unit, "pass" if grade["passed"] else "miss", grade["detail"]["checks"], record["seconds"], calls)
 
 
+def keep_run_logs(home: Path, unit: str, folder: Path) -> None:
+    try:
+        folder.mkdir(exist_ok=True)
+        for log in (home / "runs").glob("*.jsonl"):
+            shutil.copyfile(log, folder / f"{unit}-{log.name}")
+    except OSError as error:  # the remaining forms still run
+        print(f"Run log of {unit} not saved: {type(error).__name__}")
+
+
 def main() -> int:
     if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
         raise SystemExit("Run only on a GitHub-hosted desktop")
@@ -110,7 +120,7 @@ def main() -> int:
     key = sys.stdin.read().strip()
     if not key:
         raise SystemExit("Missing OpenRouter key")
-    summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+    summary, results = Path(os.environ["GITHUB_STEP_SUMMARY"]), Path(sys.argv[2])
     browser = "Safari" if sys.platform == "darwin" else demo_platform.browser()[1]
     with summary.open("a", encoding="utf-8") as report:
         print(f"## SkyBench on {sys.platform} with {browser} and {DEFAULT_MODEL} (advisory)\n", file=report)
@@ -119,8 +129,11 @@ def main() -> int:
     for unit in driver.units("mac-applications")["units"]:
         print(f"Starting {unit}")
         with tempfile.TemporaryDirectory() as folder:
-            result = attempt(unit, sys.argv[1], key, Path(folder))
-        result.publish(Path(sys.argv[2]), summary)
+            try:
+                result = attempt(unit, sys.argv[1], key, Path(folder))
+            finally:
+                keep_run_logs(Path(folder), unit, results.parent / "skybench-runs")
+            result.publish(results, summary)
         failed |= result.outcome != "pass"
     return int(failed)
 
