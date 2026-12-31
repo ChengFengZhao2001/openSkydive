@@ -60,6 +60,9 @@ from .read_ahead import ahead
 from .undo_log import UndoLog
 from .window_close import (
     NO_CLOSE,
+    ONLY_IF_ALL,
+    ONLY_ONE,
+    THE_LATEST,
     WINDOWS_CHANGED,
     ClosedWindows,
     Named,
@@ -417,6 +420,24 @@ SPELL_OUT_NOTE = ("Not run: in code that clicks or reads, write each argument of
                   "computer.click(target=...) or app.read(view=...): not through **, partial, methodcaller or "
                   "__call__. openSkydive checks which options a click or a read is given.")
 
+# Which check gave a note, for the run log: its name alone, since a note may have the name of an app.
+NOT_RUN_WHY = {
+    "only_one": ONLY_ONE, "closes_several": ONLY_IF_ALL, "not_the_latest": THE_LATEST, "windows_changed": WINDOWS_CHANGED,
+    "declined": NOT_RUN["act"], "dry_run": NOT_RUN["dry"], "guided": NOT_RUN["guide"],
+    "steered": STEERED_NOTE, "interrupted": INTERRUPTED, "repeat_ended": REPEAT_ENDED,
+    "shortcut_refused": SHORTCUT_REFUSED, "shortcut_withheld": SHORTCUT_WITHHELD, "key_not_written": WRITE_THE_KEY,
+    "number_not_written": WRITE_THE_NUMBER, "menu_closes": MENU_CLOSES,
+    "apps_not_read": APPS_NOT_READ, "app_not_read": NOT_READ, "app_not_seen": NOT_SEEN, "app_not_listed": NOT_LISTED,
+    "password_not_confirmed": NOT_CONFIRMED, "bridge_only": BRIDGE_ONLY_NOTE, "not_spelled_out": SPELL_OUT_NOTE,
+}
+_WHY = {name: re.compile(".*?".join(map(re.escape, re.split(r"\{[^{}]*\}", note))), re.S) for name, note in NOT_RUN_WHY.items()}
+
+
+def why_not_run(note: str | None) -> str:
+    """The name of the check that gave this note; "other" for one that is not listed, "" for none."""
+    return "" if note is None else next((name for name, written in _WHY.items() if written.match(note)), "other")
+
+
 
 def _literal_keys(value: ast.AST) -> bool:
     """A ``**`` argument whose keys are all written out as strings: ``**{"a": 1}``."""
@@ -752,6 +773,7 @@ class Authorizer:
         self._asked_keys: tuple[str, tuple[int, int], tuple[str, ...]] | None = None  # see ``not_asked``
         self._sent_input = False  # whether a step of this task went that clicks or types: what is selected may be its doing
         self._not_to_delete: dict[str, list[str]] = {}  # items the user said no to deleting, by path, with the words said until then
+        self._not_where_said: dict[str, list[str]] = {}  # items in another folder than the user said, by path, with the words said until then
         self._not_there: list[str] = []  # names it was asked to delete that no open folder has
         self.offers_delete = False  # whether the agent has the tool that deletes in File Explorer (``delete_item``)
         self.delete_worker: Callable[[], delete_worker.DeleteWorker] = delete_worker.DeleteWorker
@@ -1244,13 +1266,13 @@ class Authorizer:
             names[number] = await self._close_app(number)
         return read(names.get)
 
-    def close_told(self) -> dict[str, str] | None:
-        """How the last step wrote the close of a window, and why the question had not one title: for the run log, without
-        any title, name or code. None where it closes none."""
+    def close_told(self, note: str | None = None) -> dict[str, str] | None:
+        """How the last step wrote the close of a window, why the question had not one title, and which check gave ``note``, for
+        which it was not run: for the run log, without any title, name or code. None where it closes none."""
         if self._closing is NO_CLOSE:
             return None
         why = "not_looked" if self._closing_named is None else ",".join(sorted({n.why for n in self._closing_named if n.why}))
-        return {"ways": self._closing.ways, "unnamed": why}
+        return {"ways": self._closing.ways, "unnamed": why, "why": why_not_run(note)}
 
     async def _windows(self, close: WindowClose, unsure: bool = True,
                        known: dict[str, list[tuple[int, str]] | None] | None = None) -> dict[str, list[tuple[int, str]] | None]:
@@ -2268,16 +2290,40 @@ class Authorizer:
             worker.ask, {"do": "find", "name": name, "words": "\n".join(words), "missed": self._not_there}))
         if not found["fit"]:
             self._not_there.append(ntpath.basename(name))
-        target = delete_item.target(found, name, words)
+        several, told_apart = {*found["fit"], *found["rivals"]}, None
+        if not ntpath.isabs(name) and (one := delete_item.only_one(found, words)):
+            found = await self._unless_held(asyncio.to_thread(
+                worker.ask, {"do": "find", "name": one, "words": "\n".join(words), "missed": self._not_there}))
+            told_apart = one
+        target = delete_item.target(found, told_apart or name, words)
+        if told_apart and (isinstance(target, str) or not target.alone or not delete_item.said_with_folder(target, words)):
+            return False, delete_item.which(several)
         if isinstance(target, str):
             return False, target
         sent = delete_item.to_send(target, self.given) if self.given and self.ask_first is not None else None
-        answers = await self._unless_held(self.ask_first.about_delete(delete_item.questions(target, sent))) if sent else None
-        plan = delete_item.plan(target, answers, for_good, self._gate.safe_mode or not self.given, self._sent_input)
+        asks = delete_item.questions(target, sent) if sent else ()
+        answers = await self._unless_held(self.ask_first.about_delete(
+            (*asks, *delete_item.place_questions(target, sent)))) if sent else None
+        there, above = delete_item.said_folder(target, answers and answers[len(asks):], sent or words)
+        path = target.item["path"]
+        if told_apart and (not answers or there is not True):
+            return False, delete_item.which(several)
+        if answers and target.by_folder:
+            target = replace(target, sure=target.alone)
+        if there is False and self._not_where_said.setdefault(path, list(words)) != words:
+            there = None  # they were told, and have said something new since: it may be this one after all
+        plan = delete_item.plan(target, answers and answers[:len(asks)], for_good, self._gate.safe_mode or not self.given, self._sent_input, there)
         if isinstance(plan, str):
             return False, plan
         if self._not_to_delete.get(plan.item["path"]) == words:
             return False, delete_item.DECLINED  # they have said nothing new since
+        for folder in above if target.named else ():  # said too, and further up: it may have one of this name itself
+            rivals = (await self._unless_held(asyncio.to_thread(
+                worker.ask, {"do": "above", "folder": folder, "path": path, "words": "\n".join(words), "missed": self._not_there})))["rivals"]
+            if rivals and not ntpath.isabs(name):
+                return False, delete_item.which({path, *rivals})
+            if rivals is None or rivals:
+                plan = replace(plan, asks=True)
         item, about = plan.item, {"path": plan.item["path"], "id": plan.item["id"]}
 
         async def allowed(for_good: bool, no_bin: bool) -> str | None:
