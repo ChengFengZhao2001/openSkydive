@@ -1,6 +1,7 @@
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -79,10 +80,25 @@ async def test_only_inputs_from_second_escape_on_fail(offset: int, late: bool) -
 
     with patch.object(installed, "escape_pair", side_effect=send), patch.object(installed, "QUIET", 0):
         if late:
-            with pytest.raises(RuntimeError, match="input"):
+            said = f"last form input {offset:+d} ms after it, task stopped, 2 changes: [{{}}, {{'op': 'name'}}]"
+            with pytest.raises(RuntimeError, match=re.escape(said)):
                 await installed.stop(remote, page)
         else:
             await installed.stop(remote, page)
+
+
+async def test_an_input_during_the_last_status_call_does_not_count() -> None:
+    page = Mock(ops=[{}], heartbeat=2**52, last_input=1)
+    phases = ["working", "stopped", "stopped"]
+
+    async def status() -> dict[str, str]:
+        phase = phases.pop(0)
+        if not phases:
+            page.last_input = 2**52
+        return {"phase": phase}
+
+    with patch.object(installed, "escape_pair", side_effect=milliseconds), patch.object(installed, "QUIET", 0):
+        await installed.stop(Mock(task_status=status), page)
 
 
 async def test_lost_page_cannot_certify_a_stop() -> None:
