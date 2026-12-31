@@ -75,6 +75,14 @@ Pick one in Settings → Privacy and safety. A choice you saved before stays as 
   command unless the agent says it is harmless, before a step that takes over the real mouse and keyboard, and each time
   repeated clicking starts.
 
+After a no, the step stays not done until you say something new. In the same task, your model is asked whether each later step
+that clicks, types or deletes is the same thing in another way; such a step does not run, and you are not asked again. Known limits:
+
+- The model can be wrong either way, and without an answer in five seconds the step goes on.
+- In Private mode, or when no model is set up for it, steps are not compared.
+- A no to taking over the mouse and keyboard counts as a no to the step itself, also when it could be done without them. Say
+  something new, such as "do it without my mouse", and it goes on.
+
 #### Deleting in File Explorer
 
 On Windows, openSkydive deletes a file or folder of a folder that is open in File Explorer as one action. The agent only says
@@ -338,7 +346,8 @@ The bar has two sizes:
 - **The pill**, while a task runs: one line that keeps its width while the task works or is paused. A question or a
   failure is wider and takes as many lines as it needs, with its buttons under it. Nothing the agent sends makes it
   larger than that. A few seconds after a task is done or stopped, the pill folds to a small **Done** or **Stopped**; its
-  arrow opens the bar.
+  arrow opens the bar. **Answered** in its place means that the agent took no step: it only answered or
+  asked you something.
 - **The panel**, once you open it: every step with a tick, the full answer, earlier turns, and a box to follow up. When the
   task ends, open the bar and click the mic to say the follow-up. **Settings → Voice → Keep listening** (off by default) does that
   with dictation after each task of yours, until you turn the mic off; while the bar is closed nothing listens. The box says *Listening…* while dictation
