@@ -300,6 +300,11 @@ without waiting for a transcript. It skips pending clicks and keystrokes that an
 queued before the interruption. Input already delivered to the operating system cannot be undone.
 Check the screen before resuming the task.
 
+A pause while no tool call runs keeps the driver, and with it the element numbers the model was given; only the Python
+variables of earlier calls are dropped. Before the first input after the pause the app reads that window once. If it is
+not as the model last saw it, the step does not run and the model gets the window as it is now. A realtime model that
+runs the task itself (`live_brain.py`) has the driver reset at every pause instead.
+
 While a task runs or a request waits, Gemini, Qwen, GPT Realtime and OpenRouter get every sound under 0.6 seconds
 that you make over a reply, unless it is a holding word. No next step starts until the voice model has said what it was.
 These four voices stop making their own reply when they receive speech. You then hear the part that had arrived, and the
@@ -434,7 +439,8 @@ memory for the speaker (under 10 MB). A reply that would need more ends there, a
 with no words). The connection is not closed for being idle, or renewed, while a reply still plays. When a new
 question card opens, the voice stops what it is saying, also an answer to a question of yours, and nothing on the screen says
 that it was cut: ask again for the rest. Gemini then reads the new question, unless its last reply is still being made; Qwen,
-GPT Realtime and OpenRouter only show it. In Chinese the voice is told to say no "确认" of its own, so that your "确认" is not taken
+GPT Realtime and OpenRouter only show it. The voice names the folder in a question about deleting without the path to it; the
+card shows all of the path. In Chinese the voice is told to say no "确认" of its own, so that your "确认" is not taken
 for its echo. A question that has the word itself is read out as it stands, with nothing said against the word. The reading of a question also stops when its card closes. A number being read back is
 heard to its end also when a card opens, and a yes then counts for the number. Audio stays out of
 webviews, MCP and history. The live voice stream has no capture of its own and no stream of the screen. Two
