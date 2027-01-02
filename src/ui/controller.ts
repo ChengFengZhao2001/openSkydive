@@ -15,6 +15,7 @@ import {
   reduce,
   SETTINGS_UNREAD,
   picturesOf,
+  dictationReady,
   takesDictation,
   talksThrough,
   type Talk,
@@ -577,7 +578,7 @@ export class Controller {
   /** Whether cloud voice may take over from dictation: the bar starts it, it listens, and nothing was said to it yet. */
   private awaitsVoice(): boolean {
     const { liveVoice, sharing, draft } = this.state;
-    return this.state.micAtOpen && !this.voiceDeclined && takesDictation(this.state) && liveVoice.opening === undefined && sharing.kind === "all" && draft === "";
+    return this.state.micAtOpen && !this.voiceDeclined && dictationReady(this.state) && liveVoice.opening === undefined && sharing.kind === "all" && draft === "";
   }
 
   /** Turns on the voice that starts with the bar, if there is one and dictation still waits for the first word. */
