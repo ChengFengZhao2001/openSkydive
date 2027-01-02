@@ -1860,7 +1860,9 @@ class Panel {
   update(state: OverlayState, labels: KeyLabels): void {
     const as = state.earlier === null ? endingOf(state) ?? state.phase : state.earlier.as; // the line is about the task that ended
     setAttr(this.dot, "data-tone", TONES[as]);
-    setText(this.status, statusText(state, as));
+    const status = statusText(state, as);
+    setText(this.status, status);
+    setAttr(this.status, "title", status || null);
     // Before a task the box says it all; the confirmation control still has a small top row of its own.
     const headShown = state.phase !== "prompt" || state.earlier !== null;
     setShown(this.head, headShown);

@@ -446,6 +446,7 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## Esc lost, panel
+title: Working
 Working
 Act
 title: Confirmation level: No confirmations. Click to change.
@@ -596,6 +597,7 @@ data-chip: Collapse · K1
 + Edit and run again
 
 ## question out of sight
+title: Waiting for you
 Waiting for you
 Act
 title: Confirmation level: No confirmations. Click to change.
@@ -679,7 +681,6 @@ data-chip: Expand · K1
 
 ## paused: Holding…
 (as before, but)
-- title: Paused
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
@@ -783,6 +784,7 @@ aria-label: Collapse
 data-chip: Collapse
 
 ## change read by the agent
+title: Working
 Working
 Act
 title: Confirmation level: No confirmations. Click to change.
@@ -922,6 +924,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Failed
 + Failed
 + title: export the report
 + ↳ export the report
@@ -988,6 +991,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Failed
 + Failed
 + title: export the report
 + ↳ export the report
@@ -1054,6 +1058,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Failed
 + Failed
 + title: export the report
 + ↳ export the report
@@ -1120,6 +1125,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Failed
 + Failed
 + title: export the report
 + ↳ export the report
@@ -1186,6 +1192,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Failed
 + Failed
 + title: export the report
 + ↳ export the report
@@ -1338,6 +1345,7 @@ data-chip: Expand · K1
 + Heard “改成蓝色” but the request did not run. Repeat or type the full request.
 
 ## private mode, no app
+title: Failed
 Failed
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -1425,6 +1433,7 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## settings unread, replaced, panel
+title: Failed
 Failed
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -1484,6 +1493,7 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## settings unread, copied, panel
+title: Failed
 Failed
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -1543,6 +1553,7 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## settings unread, blocked, panel
+title: Failed
 Failed
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -1614,6 +1625,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Thinking
 + Thinking
 + Act
 + placeholder: Change course: type and press Enter
@@ -1655,6 +1667,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Change course: type and press Enter
@@ -1690,7 +1703,6 @@ data-chip: Expand · K1
 
 ## working without a step, panel
 (as before, but)
-- title: Working
 - title: Not listening while this task runs. Show the steps to type a change.
 - aria-label: Not listening
 - data-chip: Not listening
@@ -1740,6 +1752,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + placeholder: Change course: type and press Enter
 + aria-label: What to do
@@ -1778,6 +1791,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Done
 + Done
 + title: export the report
 + ↳ export the report
@@ -1848,6 +1862,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Change course: type and press Enter
@@ -1892,6 +1907,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Change course: type and press Enter
@@ -1938,6 +1954,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Waiting for you
 + Waiting for you
 + Act
 + placeholder: Change course: type and press Enter
@@ -1986,6 +2003,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Waiting for you
 + Waiting for you
 + Act
 + placeholder: Wait for the microphone or type
@@ -2038,6 +2056,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Change course: type and press Enter
@@ -2082,6 +2101,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Change course: type and press Enter
@@ -2126,6 +2146,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Change course: type and press Enter
@@ -2171,6 +2192,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Guide
 + Guide
 + placeholder: Change course: type and press Enter
 + aria-label: What to do
@@ -2213,6 +2235,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Guide
 + Guide
 + Not listening while the task runs.
 + title: export the report
@@ -2245,6 +2268,7 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## guide finished
+title: Done
 Done
 title: export the report
 ↳ export the report
@@ -2310,7 +2334,6 @@ data-chip: Expand · K1
 
 ## paused, panel
 (as before, but)
-- title: Paused
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
@@ -2359,6 +2382,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Waiting for you
 + Waiting for you
 + Act
 + placeholder: Change course: type and press Enter
@@ -2408,6 +2432,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Waiting for you
 + Waiting for you
 + Act
 + placeholder: Change course: type and press Enter
@@ -2540,6 +2565,7 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## done, panel
+title: Done
 Done
 title: export the report
 ↳ export the report
@@ -2612,7 +2638,6 @@ data-chip: Expand · K1
 
 ## stopped, panel
 (as before, but)
-- title: Stopped
 - title: Dismiss: Closes this. A finished task stays in History.
 - aria-label: Dismiss
 - data-chip: Dismiss
@@ -2688,7 +2713,6 @@ data-chip: Expand · K1
 
 ## a request that was changed
 (as before, but)
-- title: Stopped
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
@@ -2751,6 +2775,7 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## stopped, opened
+title: Stopped
 Stopped
 title: export the report
 export the report
@@ -2797,6 +2822,7 @@ data-chip: Collapse · K1
 
 ## done, opened
 (as before, but)
+- title: Stopped
 - Stopped
 - title: Resume: Goes on from where it was.
 - aria-label: Resume
@@ -2804,6 +2830,7 @@ data-chip: Collapse · K1
 - title: Goes on from this task. It remembers what was asked.
 - ↪ Follow up
 - placeholder: Listening… try “list my windows”
++ title: Done
 + Done
 + ↳ export the report
 + title: Starts fresh. The last task is not passed on.
@@ -2832,7 +2859,9 @@ data-chip: Collapse · K1
 
 ## failed, new task
 (as before, but)
+- title: Done
 - Done
++ title: Failed
 + Failed
 
 ## failed, pill
@@ -2865,6 +2894,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Failed
 + Failed
 + title: export the report
 + ↳ export the report
@@ -2933,6 +2963,7 @@ data-chip: Expand · K1
 + Open Permissions
 
 ## change being sent
+title: Working
 Working
 Act
 title: Confirmation level: No confirmations. Click to change.
@@ -2965,8 +2996,10 @@ data-chip: Collapse · K1
 
 ## change taken, paused
 (as before, but)
+- title: Working
 - Working
 - Got it. The agent changes course before its next step.
++ title: Paused
 + Paused
 + Got it. The agent reads this once it goes on.
 + Paused
@@ -2976,12 +3009,14 @@ data-chip: Collapse · K1
 
 ## change read
 (as before, but)
+- title: Paused
 - Paused
 - Got it. The agent reads this once it goes on.
 - Paused
 - title: Resume: Goes on from where it was.
 - aria-label: Resume
 - data-chip: Resume
++ title: Working
 + Working
 + Sending your change…
 
@@ -3000,6 +3035,7 @@ data-chip: Collapse · K1
 
 ## change after the end
 (as before, but)
+- title: Working
 - Working
 - placeholder: Change course: type and press Enter
 - title: Gives the running task your change.
@@ -3012,6 +3048,7 @@ data-chip: Collapse · K1
 - title: Stop: Ends the task at once. Its key works in any app.
 - aria-label: Stop
 - data-chip: Stop
++ title: Done
 + Done
 + ↳ export the report
 + title: Starts fresh. The last task is not passed on.
@@ -3045,6 +3082,7 @@ data-chip: Collapse · K1
 
 ## cloud voice opening
 (as before, but)
+- title: Done
 - Done
 - title: export the report
 - ↳ export the report
@@ -3152,6 +3190,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Speak or type, like “list my windows”
@@ -3196,6 +3235,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Speak or type, like “list my windows”
@@ -3240,6 +3280,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Speak or type, like “list my windows”
@@ -3284,6 +3325,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Speak or type, like “list my windows”
@@ -3491,6 +3533,7 @@ data-chip: Collapse · K1
 + Speech goes to Qwen, billed to your DashScope key, $0.25 so far. next request cancelled
 
 ## a change that was lost
+title: Paused
 Paused
 Act
 title: Confirmation level: No confirmations. Click to change.
@@ -3555,6 +3598,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Working
 + Working
 + Act
 + placeholder: Wait for the microphone or type
@@ -3602,7 +3646,6 @@ data-chip: Expand · K1
 
 ## request waiting, paused, panel
 (as before, but)
-- title: Paused
 - title: Request queued. Open the panel for options.
 - Request queued. Open the panel for options.
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
@@ -3662,6 +3705,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Paused
 + Paused
 + Act
 + placeholder: Wait for the microphone or type
@@ -3718,6 +3762,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Paused
 + Paused
 + Act
 + placeholder: Wait for the microphone or type
@@ -3746,6 +3791,7 @@ data-chip: Expand · K1
 
 ## number read back, no task
 (as before, but)
+- title: Paused
 - Paused
 - I heard 129312, 1231. Is that right?
 - title: export the report
@@ -3826,6 +3872,7 @@ data-chip: Expand · K1
 - title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 - aria-label: Expand
 - data-chip: Expand · K1
++ title: Paused
 + Paused
 + Act
 + placeholder: Wait for the microphone or type
@@ -3854,6 +3901,7 @@ data-chip: Expand · K1
 
 ## number read back under a question
 (as before, but)
+- title: Paused
 - Paused
 - I heard “حوّل ألفًا وخمسمئة إلى آنا”. Is that right?
 - step 1
@@ -3861,6 +3909,7 @@ data-chip: Expand · K1
 - title: Resume: Goes on from where it was.
 - aria-label: Resume
 - data-chip: Resume
++ title: Waiting for you
 + Waiting for you
 + I heard 1500. Is that right?
 + Show all 2 steps
@@ -3985,6 +4034,7 @@ data-chip: Collapse · K1
 + Runs in a moment. To add to it, keep talking.
 
 ## voice picked, task runs
+title: Working
 Working
 Act
 title: Confirmation level: No confirmations. Click to change.
@@ -4010,6 +4060,7 @@ data-chip: Collapse · K1
 
 ## star prompt
 (as before, but)
+- title: Working
 - Working
 - placeholder: Change course: type and press Enter
 - title: Esc Esc to stop
@@ -4017,6 +4068,7 @@ data-chip: Collapse · K1
 - title: Stop: Ends the task at once. Its key works in any app.
 - aria-label: Stop
 - data-chip: Stop
++ title: Done
 + Done
 + ↳ export the report
 + title: Starts fresh. The last task is not passed on.
@@ -4069,6 +4121,7 @@ aria-label: openSkydive: mark 1
 aria-label: openSkydive: Guiding
 
 ## failed.agentStopped, panel
+title: Failed
 Failed
 title: export the report
 ↳ export the report
@@ -5102,6 +5155,7 @@ data-chip: Expand · K1
 + openSkydive cannot tell whether the browser scrolled to “E1”. Look at the page before you try again.
 
 ## nothing changed
+title: Failed
 Failed
 title: export the report
 ↳ export the report
@@ -5151,6 +5205,7 @@ data-chip: Collapse · K1
 
 ## voiceOff.private
 (as before, but)
+- title: Failed
 - Failed
 - title: export the report
 - ↳ export the report
@@ -6058,6 +6113,7 @@ aria-label: Collapse
 data-chip: Collapse · K1
 
 ## ask.question, panel
+title: Waiting for you
 Waiting for you
 Act
 title: Confirmation level: No confirmations. Click to change.
@@ -8167,6 +8223,7 @@ data-chip: Expand · K1
 + Switch to tab 8
 
 ## done.done
+title: Done
 Done
 title: export the report
 ↳ export the report

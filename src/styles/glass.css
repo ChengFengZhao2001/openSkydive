@@ -98,7 +98,7 @@ body {
 .pill[data-full] :is(.asked, .meta) { order: 6; flex: 1 1 100%; box-sizing: border-box; margin: -3px 0 2px; padding-left: 31px; font-size: 13px; line-height: 19px; }
 .pill[data-full] .actions { order: 7; flex: 1 1 100%; box-sizing: border-box; padding-left: 31px; }
 /* A question longer than this is read in the panel. */
-.pill[data-full] .title { flex: 1 1 0; min-width: 120px; max-height: 300px; padding-block: 6px; line-height: 20px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pill[data-full] .title { flex: 1 1 0; min-width: 90px; max-height: 300px; padding-block: 6px; line-height: 20px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pill[data-full] .grip { margin-top: 9px; }
 .pill[data-full] .dot { margin-top: 11.5px; }
 .pill[data-full] .cloud-badge { margin-top: 6px; }
@@ -407,14 +407,14 @@ button[data-missed] { outline: 2px solid var(--amber); outline-offset: 1px; anim
 [hidden] { display: none !important; }
 /* Every row shares two edges: text and marks start 10 px in, buttons end flush with the panel's padding. */
 .panel-head { display: flex; align-items: center; gap: 10px; box-sizing: border-box; height: 34px; margin-bottom: 5px; padding-left: 10px; }
-.panel-head .status { font-size: 13px; font-weight: 600; }
+.panel-head .status { min-width: 2.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
 /* Without that row the box is the first, and its words stand level with the arrow. */
 .panel-head[hidden] + .ask-row { margin-top: -3px; }
 .panel-head .btn { height: 26px; }
 .panel-head .btn.icon { width: 26px; }
 .panel-head .btn.icon .glyph { width: 12px; height: 12px; }
 .panel-head .confirm-level { margin-left: auto; }
-.panel[data-running] > .panel-head { padding-right: 168px; }
+.panel[data-running] > .panel-head { padding-right: 196px; }
 .panel-confirm { display: flex; justify-content: flex-end; align-items: center; box-sizing: border-box; height: 32px; margin: 0 50px 4px 0; padding-left: 10px; }
 .panel > .confirm-sheet { margin: -2px 0 6px; padding: 8px 10px 10px; }
 @media (max-width: 420px) {
