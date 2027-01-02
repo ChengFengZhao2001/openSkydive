@@ -44,10 +44,11 @@ export function detectLanguage(text: string, fallback: string): string {
   if (/[\u0600-\u06ff]/.test(text)) return "ar";
   const words = new Set(text.toLowerCase().match(/[a-zà-ÿ]+/g) ?? []);
   const common: Record<string, string[]> = {
+    en: ["the","and","is","are","was","were","of","to","in","on","for","with","as","a","an","this","that","it","be","by","from","at","or","not"],
     de: ["der","die","das","und","ist","nicht","ein","eine","wurde","bericht"],
     fr: ["le","la","les","et","est","une","des","rapport","terminé"],
     es: ["el","la","los","las","una","informe","terminado"],
-    pt: ["o","a","os","as","uma","relatório","concluído"],
+    pt: ["uma","relatório","concluído","não","com","foi","para","está","como"],
     it: ["il","lo","gli","una","rapporto","completato"],
     nl: ["het","een","van","rapport","klaar"],
     sv: ["och","det","en","rapporten","klar"],
@@ -81,7 +82,24 @@ export function systemSpeaker(
   let voices = synth?.getVoices() ?? [];
   const refresh = (): void => { voices = synth?.getVoices() ?? voices; };
   synth?.addEventListener?.("voiceschanged", refresh);
-  let pending: (() => void) | null = null;
+  let pending: { wait: () => void; timer: ReturnType<typeof setTimeout>; end: () => void } | null = null;
+  let active: (() => void) | null = null;
+  const clearPending = (): void => {
+    if (pending === null) return;
+    synth?.removeEventListener?.("voiceschanged", pending.wait);
+    clearTimeout(pending.timer);
+    pending = null;
+  };
+  const stopCurrent = (): void => {
+    const waiting = pending;
+    const reading = active;
+    if (waiting === null && reading === null) return;
+    if (waiting !== null) clearPending();
+    active = null;
+    synth?.cancel();
+    waiting?.end();
+    reading?.();
+  };
   const start = (words: string, lang: string, onEnd: () => void): boolean => {
     if (synth === undefined) return false;
     refresh();
@@ -91,8 +109,16 @@ export function systemSpeaker(
     const said = utterance(words);
     said.lang = lang;
     said.voice = voice;
-    said.onend = onEnd;
-    said.onerror = onEnd;
+    let finished = false;
+    const finish = (): void => {
+      if (finished) return;
+      finished = true;
+      if (active === finish) active = null;
+      onEnd();
+    };
+    said.onend = finish;
+    said.onerror = finish;
+    active = finish;
     synth.speak(said);
     return true;
   };
@@ -100,22 +126,33 @@ export function systemSpeaker(
     speak(text, lang, onEnd) {
       const words = text.trim();
       if (synth === undefined || words === "") return false;
+      stopCurrent();
       refresh();
       if (voices.length > 0) return start(words, lang, onEnd);
       if (synth.addEventListener === undefined) return false;
       // Voices not loaded yet: wait for them once, then read (or stay silent if none matches).
-      const wait = (): void => {
-        synth.removeEventListener?.("voiceschanged", wait);
-        if (pending === wait) pending = null;
-        if (!start(words, lang, onEnd)) onEnd();
+      let ended = false;
+      const end = (): void => {
+        if (ended) return;
+        ended = true;
+        onEnd();
       };
-      pending = wait;
+      const wait = (): void => {
+        if (pending?.wait !== wait) return;
+        clearPending();
+        if (!start(words, lang, end)) end();
+      };
+      const timer = setTimeout(() => {
+        if (pending?.wait !== wait) return;
+        clearPending();
+        end();
+      }, 2000);
+      pending = { wait, timer, end };
       synth.addEventListener("voiceschanged", wait);
       return true;
     },
     stop() {
-      if (pending !== null) { synth?.removeEventListener?.("voiceschanged", pending); pending = null; }
-      synth?.cancel();
+      stopCurrent();
     },
   };
 }
