@@ -101,7 +101,7 @@ Changes apply from the next task.
 + Lower the confirmation level?
 + Changing from “Risky actions only” to “No confirmations” stops asking at that level before acting, so it may click, type or run commands directly. The current task keeps its old level.
 + Cancel
-+ Change to “No confirmations”
++ Use “No confirmations”
 
 ## empty box, microphone off
 title: Confirmation level: No confirmations. Click to change.

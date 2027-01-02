@@ -452,7 +452,7 @@
       "name": "Confirmation level",
       "trigger": "Confirmation level: {level}. Click to change.",
       "close": "Close",
-      "change": "Change to “{level}”",
+      "change": "Use “{level}”",
       "note": "Changes apply from the next task.",
       "levels": {
         "off": {

@@ -193,8 +193,8 @@ body {
 .confirm-option[aria-pressed="true"] { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.32); }
 .confirm-option:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .confirm-option:disabled { opacity: 0.55; cursor: default; }
-.confirm-option-label { max-width: 100%; padding-right: 12px; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.confirm-option-help { max-width: 100%; font-size: 11px; line-height: 1.3; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.confirm-option-label { max-width: 100%; padding-right: 12px; font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+.confirm-option-help { max-width: 100%; font-size: 11px; line-height: 1.3; color: var(--meta); overflow-wrap: anywhere; }
 .confirm-option-check { position: absolute; top: 6px; right: 6px; display: none; }
 .confirm-option-check .glyph { width: 12px; height: 12px; }
 .confirm-option[aria-pressed="true"] .confirm-option-check { display: inline-flex; }
@@ -203,7 +203,7 @@ body {
   .confirm-option { min-height: 40px; }
 }
 .confirm-warning-text { margin: 0; font-size: 12.5px; line-height: 19px; color: rgba(255, 255, 255, 0.86); }
-.confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 .confirm-actions .btn { height: 32px; font-size: 13px; }
 .confirm-apply { color: var(--text); background: rgba(255, 197, 102, 0.16); border-color: rgba(255, 197, 102, 0.55); }
 .confirm-apply:hover:not(:disabled) { background: rgba(255, 197, 102, 0.24); }
