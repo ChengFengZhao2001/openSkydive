@@ -705,6 +705,7 @@ export class Controller {
     }
     if (this.state.sharing.kind !== "all" || isRunning(this.state.phase)) return;
     if (provider === "gpt-live" && (continuous !== true || this.state.phase === "idle")) return;
+    this.stopReading();
     this.wantVoice();
     this.barVoice = null;
     this.apply({ type: "ui/openingVoice", provider: opening, note: textIn(this.state.uiLocale).cloudVoice.waitsForQuiet });
@@ -841,12 +842,12 @@ export class Controller {
 
   /**
    * With "Speak answers aloud" on, the final answer and each question are read in the words on screen, with this
-   * computer's own voice. Silent in Private mode, and while Cloud voice can be heard: it says them itself.
+   * computer's own voice. Silent in Private mode, and while Cloud voice is on or opening: it says them itself.
    * Only an event the bar took up is read: a stale task's ending or question changes nothing and says nothing.
    */
   private speakEvent(event: AgentEvent): void {
     const { speakAnswers, sharing, liveVoice, uiLocale } = this.state;
-    if (!speakAnswers || sharing.kind !== "all" || liveVoice.on) return;
+    if (!speakAnswers || sharing.kind !== "all" || liveVoice.on || liveVoice.opening) return;
     if (event.type === "done" && (this.state.phase === "done" || this.state.phase === "guiding") && this.state.task === event.task) {
       const words = messageWords(this.state);
       if (words.trim() === "") this.stopReading(); else this.readAloud(words, this.deps.speakLanguage?.() ?? detectLanguage(words, uiLocale));
@@ -863,6 +864,7 @@ export class Controller {
       if (this.reading === reading) this.apply({ type: "ui/speaking", on: false });
     });
     if (started) this.apply({ type: "ui/speaking", on: true });
+    else this.apply({ type: "ui/speaking", on: false });
   }
 
   private stopReading(): void {
