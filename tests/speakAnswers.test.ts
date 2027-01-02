@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { AgentCommand, AgentEvent } from "../src/core/protocol";
 import { takesDictation, type Preferences } from "../src/core/overlayState";
 import { Controller } from "../src/ui/controller";
@@ -291,5 +291,88 @@ describe("the system speaker", () => {
     );
     expect(empty.speak("  ", "en", () => {})).toBe(false);
     expect(calls).toEqual([]);
+  });
+
+  it("gives up after about 2 s when voices never arrive, ending once and removing its listener", () => {
+    vi.useFakeTimers();
+    try {
+      let listener: (() => void) | null = null;
+      let removed = 0;
+      const speaker = systemSpeaker({
+        speak: () => {},
+        cancel: () => {},
+        getVoices: () => [],
+        addEventListener: (_t, l) => { listener = l; },
+        removeEventListener: () => { removed++; },
+      }, utterance);
+      let ended = 0;
+      expect(speaker.speak("Done.", "en", () => { ended++; })).toBe(true);
+      expect(listener).not.toBeNull();
+      vi.advanceTimersByTime(2000);
+      expect(ended).toBe(1);
+      expect(removed).toBe(1);
+      (listener as (() => void) | null)?.();
+      expect(ended).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops an earlier wait when a second speak starts, so only the second text can be read", () => {
+    const calls: string[] = [];
+    let voices: SpeechVoice[] = [];
+    const listeners = new Set<() => void>();
+    const speaker = systemSpeaker({
+      speak: (said) => calls.push(`speak ${said.text}`),
+      cancel: () => calls.push("cancel"),
+      getVoices: () => voices,
+      addEventListener: (_t, l) => { listeners.add(l); },
+      removeEventListener: (_t, l) => { listeners.delete(l); },
+    }, utterance);
+    let firstEnded = 0;
+    let secondEnded = 0;
+    expect(speaker.speak("First.", "en", () => { firstEnded++; })).toBe(true);
+    expect(speaker.speak("Second.", "en", () => { secondEnded++; })).toBe(true);
+    expect(firstEnded).toBe(1);
+    expect(listeners.size).toBe(2);
+    speaker.stop();
+    expect(secondEnded).toBe(1);
+    expect(listeners.size).toBe(1);
+    voices = [voice("en-US", true)];
+    for (const listener of listeners) listener();
+    expect(calls.filter((call) => call.startsWith("speak"))).toEqual([]);
+  });
+});
+
+describe("language detection for speak answers", () => {
+  it("reads an English answer with 'as a' as English, also when the app is in Chinese", () => {
+    expect(detectLanguage("Saved the report as a PDF", "en")).toBe("en");
+    expect(detectLanguage("Saved the report as a PDF", "zh-CN")).toBe("en");
+    expect(detectLanguage("as a", "en")).toBe("en");
+  });
+
+  it("still detects Portuguese without the short words", () => {
+    expect(detectLanguage("O relatório foi concluído", "en")).toBe("pt");
+  });
+});
+
+describe("speak answers with Cloud voice", () => {
+  it("stops a reading when Cloud voice is turned on", () => {
+    const { transport, speaker, controller } = bar({ speakAnswers: true });
+    transport.deliver(done);
+    expect(controller.current.speaking).toBe(true);
+    controller.handle({ type: "toggleLiveVoice", provider: "gemini" });
+    expect(speaker.stops).toBe(1);
+    expect(controller.current.speaking).toBe(false);
+  });
+
+  it("does not read an answer while Cloud voice is opening", () => {
+    const { transport, speaker, controller } = bar({ speakAnswers: true });
+    transport.deliver(done);
+    expect(speaker.said.length).toBe(1);
+    controller.handle({ type: "toggleLiveVoice", provider: "gemini" });
+    expect(controller.current.liveVoice.opening).toBe("gemini");
+    transport.deliver(done);
+    expect(speaker.said.length).toBe(1);
   });
 });
