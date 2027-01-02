@@ -1,7 +1,7 @@
 ## empty box
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Listening… try “list my windows”
@@ -43,9 +43,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -58,8 +58,8 @@ Confirmation level
 title: Close
 aria-label: Close
 aria-label: Confirmation level
-No confirmations
-Acts directly
+No extra confirmations
+Acts directly; still asks before deleting for good, and before paying when the amount or recipient is unclear
 Risky actions only
 Sending, deleting, paying…
 Confirm everything
@@ -68,9 +68,9 @@ Changes apply from the next task.
 
 ## confirmation level choices, all
 (as before, but)
-- title: Confirmation level: No confirmations. Click to change.
-- aria-label: Confirmation level: No confirmations. Click to change.
-- data-chip: Confirmation level: No confirmations. Click to change.
+- title: Confirmation level: No extra confirmations. Click to change.
+- aria-label: Confirmation level: No extra confirmations. Click to change.
+- data-chip: Confirmation level: No extra confirmations. Click to change.
 - Off
 - Off
 + title: Confirmation level: Confirm everything. Click to change.
@@ -88,8 +88,8 @@ Changes apply from the next task.
 - All
 - Confirmation level
 - aria-label: Confirmation level
-- No confirmations
-- Acts directly
+- No extra confirmations
+- Acts directly; still asks before deleting for good, and before paying when the amount or recipient is unclear
 - Risky actions only
 - Sending, deleting, paying…
 - Confirm everything
@@ -100,14 +100,14 @@ Changes apply from the next task.
 + Risky
 + Risky
 + Lower the confirmation level?
-+ Changing from “Risky actions only” to “No confirmations” stops asking at that level before acting, so it may click, type or run commands directly. The current task keeps its old level.
++ Changing from “Risky actions only” to “No extra confirmations” stops asking at that level before acting, so it may click, type or run commands directly. It still asks before deleting for good, or before paying when the request did not say how much and to whom. The current task keeps its old level.
 + Cancel
-+ Use “No confirmations”
++ Use “No extra confirmations”
 
 ## empty box, microphone off
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Type what to do, or click the mic to talk
@@ -433,9 +433,9 @@ step 2
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -449,9 +449,9 @@ data-chip: Expand · K1
 title: Working
 Working
 Act
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Change course: type and press Enter
@@ -471,9 +471,9 @@ aria-label: Collapse
 data-chip: Collapse · K1
 
 ## model gap
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Listening… try “list my windows”
@@ -600,9 +600,9 @@ data-chip: Collapse · K1
 title: Waiting for you
 Waiting for you
 Act
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Change course: type and press Enter
@@ -664,9 +664,9 @@ title: Paused
 Paused
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Resume: Goes on from where it was.
@@ -713,9 +713,9 @@ title: Paused: a step may have clicked 'E1' (text on the screen), which you were
 Paused: a step may have clicked 'E1' (text on the screen), which you were not asked about. Look at the app, then resume or stop.
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Resume: Goes on from where it was.
@@ -749,9 +749,9 @@ data-chip: Expand · K1
 + data-chip: Not listening
 
 ## not listening, no key
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Type a task, like “list my windows”
@@ -787,9 +787,9 @@ data-chip: Collapse
 title: Working
 Working
 Act
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Change course: type and press Enter
@@ -813,9 +813,9 @@ aria-label: Collapse
 data-chip: Collapse · K1
 
 ## GPT-Live asks, task window
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Type what to do, or click the mic to talk
@@ -900,9 +900,9 @@ data-chip: Collapse · K1
 ## the core ended the task, seesLess, pill
 title: You changed what the agent may see, so this task was ended.
 You changed what the agent may see, so this task was ended.
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Retry: Runs the same request again.
@@ -967,9 +967,9 @@ data-chip: Expand · K1
 ## the core ended the task, callerLeft, pill
 title: The agent that asked for this task left or gave it up, so it was ended.
 The agent that asked for this task left or gave it up, so it was ended.
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Retry: Runs the same request again.
@@ -1034,9 +1034,9 @@ data-chip: Expand · K1
 ## the core ended the task, updating, pill
 title: openSkydive is installing an update
 openSkydive is installing an update
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Retry: Runs the same request again.
@@ -1101,9 +1101,9 @@ data-chip: Expand · K1
 ## the core ended the task, notStarted, pill
 title: Couldn't start the agent: HTTP 401
 Couldn't start the agent: HTTP 401
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Retry: Runs the same request again.
@@ -1168,9 +1168,9 @@ data-chip: Expand · K1
 ## the core ended the task, notReached, pill
 title: Couldn't reach the agent: HTTP 401
 Couldn't reach the agent: HTTP 401
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Retry: Runs the same request again.
@@ -1237,9 +1237,9 @@ title: openSkydive could not be made clickable again: the bar may not take click
 openSkydive could not be made clickable again: the bar may not take clicks (HTTP 401); Esc may still be held (HTTP 401). Restart it if it stays so.
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1250,9 +1250,9 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## the audio device stopped voice, echoNotStarted
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Listening… try “list my windows”
@@ -1319,9 +1319,9 @@ title: Cloud voice on
 Cloud voice on
 title: Heard “改成蓝色” but it was not carried out. Paused: repeat it or press Resume.
 Heard “改成蓝色” but it was not carried out. Paused: repeat it or press Resume.
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Resume: Goes on from where it was.
@@ -1347,9 +1347,9 @@ data-chip: Expand · K1
 ## private mode, no app
 title: Failed
 Failed
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Type a task, like “list my windows”
@@ -1420,9 +1420,9 @@ title: Your settings could not be read
 Your settings could not be read
 title: settings.json could not be read in full (line 12, column 7). Your last change replaced it, and the replaced file is kept as settings-unreadable.json. Check your choices in Settings. To use the replaced file again, repair that copy, put it back as settings.json, then open the bar.
 settings.json could not be read in full (line 12, column 7). Your last change replaced it, and the replaced file is kept as settings-unreadable.json. Check your choices in Settings. To use the replaced file again, repair that copy, put it back as settings.json, then open the bar.
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Dismiss: Closes this. A finished task stays in History.
@@ -1435,9 +1435,9 @@ data-chip: Expand · K1
 ## settings unread, replaced, panel
 title: Failed
 Failed
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Listening… try “list my windows”
@@ -1480,9 +1480,9 @@ title: Your settings could not be read
 Your settings could not be read
 title: openSkydive goes on with the choices it had before. settings.json could not be read in full (line 12, column 7). A copy of it is kept as settings-unreadable.json, and saving a change replaces it. If you repair the file, openSkydive uses it the next time you open the bar.
 openSkydive goes on with the choices it had before. settings.json could not be read in full (line 12, column 7). A copy of it is kept as settings-unreadable.json, and saving a change replaces it. If you repair the file, openSkydive uses it the next time you open the bar.
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Dismiss: Closes this. A finished task stays in History.
@@ -1495,9 +1495,9 @@ data-chip: Expand · K1
 ## settings unread, copied, panel
 title: Failed
 Failed
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Listening… try “list my windows”
@@ -1540,9 +1540,9 @@ title: Your settings could not be read
 Your settings could not be read
 title: openSkydive started with Private mode on, and no task starts until you change that in Settings → Privacy and safety. Check your model and other choices too. No change can be saved yet: openSkydive cannot read and replace settings.json (Permission denied (os error 13)). Give your account access to the file and its folder, then start openSkydive again. Or move the file away and choose again in Settings, which makes a new file. If you start openSkydive again before that, it uses its defaults: Private mode off, “Ask before every click” off and History on.
 openSkydive started with Private mode on, and no task starts until you change that in Settings → Privacy and safety. Check your model and other choices too. No change can be saved yet: openSkydive cannot read and replace settings.json (Permission denied (os error 13)). Give your account access to the file and its folder, then start openSkydive again. Or move the file away and choose again in Settings, which makes a new file. If you start openSkydive again before that, it uses its defaults: Private mode off, “Ask before every click” off and History on.
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Dismiss: Closes this. A finished task stays in History.
@@ -1555,9 +1555,9 @@ data-chip: Expand · K1
 ## settings unread, blocked, panel
 title: Failed
 Failed
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Listening… try “list my windows”
@@ -1603,9 +1603,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1646,9 +1646,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1689,9 +1689,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1730,9 +1730,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1768,9 +1768,9 @@ data-chip: Expand · K1
 ## plan done, pill
 title: saved
 saved
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Run it for real: Does the same request in Act mode.
@@ -1841,9 +1841,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1886,9 +1886,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1930,9 +1930,9 @@ title: Esc Esc to stop
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: send
@@ -1979,9 +1979,9 @@ title: send it?
 send it?
 title: You asked: export the report
 You asked: export the report
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: send
@@ -2035,9 +2035,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -2080,9 +2080,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -2125,9 +2125,9 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -2169,9 +2169,9 @@ title: Esc Esc to stop
 Esc Esc to stop
 title: Guide · 1 of 2
 Guide · 1 of 2
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Next: You did this one: go on.
@@ -2212,9 +2212,9 @@ title: Esc Esc to stop
 Esc Esc to stop
 title: Guide · Step 1
 Guide · Step 1
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Done: You did this one: go on.
@@ -2253,9 +2253,9 @@ title: mark 1
 mark 1
 title: Request waits for Done
 Request waits for Done
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Done: You did this one: go on.
@@ -2274,9 +2274,9 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Follow up
@@ -2317,9 +2317,9 @@ title: Paused
 Paused
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Resume: Goes on from where it was.
@@ -2358,9 +2358,9 @@ title: Esc Esc to stop
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: send
@@ -2405,9 +2405,9 @@ title: Esc Esc to stop
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Review: Shows the whole question. You can allow it there.
@@ -2472,9 +2472,9 @@ title: Not allowed yet: the whole question was not in view. Read it, then say ye
 Not allowed yet: the whole question was not in view. Read it, then say yes again or press send
 title: You asked: export the report
 You asked: export the report
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Review: Shows the whole question. You can allow it there.
@@ -2552,9 +2552,9 @@ Clicking in the area: press Esc to stop (moving the mouse also stops it)
 ## done, pill
 title: saved
 saved
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Dismiss: Closes this. A finished task stays in History.
@@ -2571,9 +2571,9 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Follow up
@@ -2614,9 +2614,9 @@ data-chip: Collapse · K1
 ## done, folded
 title: saved
 Done
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
@@ -2677,9 +2677,9 @@ data-chip: Expand · K1
 ## stopped with cloud voice
 title: Stopped. Cloud voice is off
 Stopped. Cloud voice is off
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Resume: Goes on from where it was.
@@ -2695,9 +2695,9 @@ data-chip: Expand · K1
 ## answered, folded
 title: saved
 Answered
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
@@ -2759,9 +2759,9 @@ data-chip: Expand · K1
 ## stopped, a plan run for real
 title: Stopped
 Stopped
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Resume in Act: Goes on from where it was.
@@ -2784,9 +2784,9 @@ aria-label: Resume
 data-chip: Resume
 title: Goes on from this task. It remembers what was asked.
 ↪ Follow up
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Listening… try “list my windows”
@@ -2869,9 +2869,9 @@ title: E1
 E1
 title: why
 why
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Retry: Runs the same request again.
@@ -2966,9 +2966,9 @@ data-chip: Expand · K1
 title: Working
 Working
 Act
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Change course: type and press Enter
@@ -3172,9 +3172,9 @@ title: step 2
 step 2
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -3217,9 +3217,9 @@ title: step 2
 step 2
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -3262,9 +3262,9 @@ title: step 2
 step 2
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -3307,9 +3307,9 @@ title: step 2
 step 2
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -3352,9 +3352,9 @@ title: step 2
 step 2
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -3365,9 +3365,9 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## cloud voice connecting
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Wait for the microphone or type
@@ -3536,9 +3536,9 @@ data-chip: Collapse · K1
 title: Paused
 Paused
 Act
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Wait for the microphone or type
@@ -3580,9 +3580,9 @@ title: step 2
 step 2
 title: Esc Esc to stop
 Esc Esc to stop
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -3629,9 +3629,9 @@ title: Paused
 Paused
 title: Request queued. Open the panel for options.
 Request queued. Open the panel for options.
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Resume: Goes on from where it was.
@@ -3683,9 +3683,9 @@ title: Cloud voice on
 Cloud voice on
 title: I heard 1500. Is that right?
 I heard 1500. Is that right?
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Yes, that is right
@@ -3739,9 +3739,9 @@ title: I heard 129312, 1231. Is that right?
 I heard 129312, 1231. Is that right?
 title: Nothing was sent. Press a button, or say the number again
 Nothing was sent. Press a button, or say the number again
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Yes, that is right
@@ -3835,9 +3835,9 @@ title: I heard “open the report from last week and copy the total of every mon
 I heard “open the report from last week and copy the total of every month into the table that I sent to Anna”. Is that right?
 title: Nothing was sent. Press a button, or say the number again
 Nothing was sent. Press a button, or say the number again
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Yes, that is right
@@ -3925,9 +3925,9 @@ title: Cloud voice on · Listening
 Listening
 title: Paused. Repeat your change, or Resume
 Paused. Repeat your change, or Resume
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Resume: Goes on from where it was.
@@ -3963,9 +3963,9 @@ data-chip: Expand · K1
 + Paused. Say “continue” or press Resume
 
 ## dictation, held
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Listening… try “list my windows”
@@ -4037,9 +4037,9 @@ data-chip: Collapse · K1
 title: Working
 Working
 Act
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Change course: type and press Enter
@@ -4127,9 +4127,9 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Follow up
@@ -4586,9 +4586,9 @@ title: The agent stopped unexpectedly
 The agent stopped unexpectedly
 title: Something may have changed; check the app
 Something may have changed; check the app
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Retry: Runs the same request again.
@@ -5161,9 +5161,9 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Follow up
@@ -5472,9 +5472,9 @@ title: Cloud voice on
 Cloud voice on
 title: allowed
 allowed
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: Stop: Ends the task at once. Its key works in any app.
@@ -6073,9 +6073,9 @@ data-chip: Expand · K1
 + E1: “E1”
 
 ## voice did not do it, in the bridge's words
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Wait for the microphone or type
@@ -6116,9 +6116,9 @@ data-chip: Collapse · K1
 title: Waiting for you
 Waiting for you
 Act
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Change course: type and press Enter
@@ -6576,9 +6576,9 @@ title: Esc Esc to stop
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 title: send
@@ -8229,9 +8229,9 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
-title: Confirmation level: No confirmations. Click to change.
-aria-label: Confirmation level: No confirmations. Click to change.
-data-chip: Confirmation level: No confirmations. Click to change.
+title: Confirmation level: No extra confirmations. Click to change.
+aria-label: Confirmation level: No extra confirmations. Click to change.
+data-chip: Confirmation level: No extra confirmations. Click to change.
 Off
 Off
 placeholder: Follow up

@@ -53,7 +53,7 @@ import { bridgeTextOf, messageWords, ownWords, questionOf, saidWords, titleOf } 
 import { picturesSeen, TalkLine } from "./talkLine";
 import { CLOUD_SOURCES, makerOf, speechGoes, voiceName, type CloudSource } from "./voiceChecklist";
 import type { VoiceInfo } from "./voice";
-import { ConfirmLevelControl, type SaveConfirmation } from "./confirmLevel";
+import { ConfirmLevelControl, type SaveConfirmation, type SheetOpenChange } from "./confirmLevel";
 
 export type { Intent };
 
@@ -1241,8 +1241,9 @@ class Pill {
     aim: Aim,
     root: HTMLElement,
     saveConfirmation?: SaveConfirmation,
+    onConfirmSheet?: SheetOpenChange,
   ) {
-    this.confirm = new ConfirmLevelControl(saveConfirmation);
+    this.confirm = new ConfirmLevelControl(saveConfirmation, onConfirmSheet);
     this.cloud = cloudBadge();
     this.cloud.setAttribute("role", "status");
     this.dot = el("span", { class: "dot" });
@@ -1618,8 +1619,9 @@ class Panel {
     starRow: HTMLElement,
     private readonly firstUse: FirstUse,
     saveConfirmation?: SaveConfirmation,
+    onConfirmSheet?: SheetOpenChange,
   ) {
-    this.confirm = new ConfirmLevelControl(saveConfirmation);
+    this.confirm = new ConfirmLevelControl(saveConfirmation, onConfirmSheet);
     this.promptConfirm = el("div", { class: "panel-confirm", hidden: "" });
     this.dot = el("span", { class: "dot" });
     this.status = el("span", { class: "status", "data-part": "status" });
@@ -2493,6 +2495,7 @@ export function createView(
   seeing: Seeing = PAGE_SEEING,
   openRepository?: () => Promise<void>,
   saveConfirmation?: SaveConfirmation,
+  onConfirmSheet?: SheetOpenChange,
 ): Show {
   const stars = starPrompt(openRepository);
   const firstUse = new FirstUse(localStorage);
@@ -2523,13 +2526,13 @@ export function createView(
       return;
     }
     if (state.phase === "prompt" || state.view === "panel") {
-      panel ??= new Panel(emit, info, readHistory, seeing, aim, stars.node, firstUse, saveConfirmation);
+      panel ??= new Panel(emit, info, readHistory, seeing, aim, stars.node, firstUse, saveConfirmation, onConfirmSheet);
       pill?.closeConfirm();
       put(panel.node);
       panel.update(state, keys());
       if (state.focused && !focused) panel.focus();
     } else {
-      pill ??= new Pill(emit, info, aim, root, saveConfirmation);
+      pill ??= new Pill(emit, info, aim, root, saveConfirmation, onConfirmSheet);
       panel?.closeConfirm();
       put(pill.node);
       pill.update(state, keys());

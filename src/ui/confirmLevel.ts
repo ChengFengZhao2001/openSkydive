@@ -7,6 +7,12 @@ import { icon } from "./icons";
 /** Saves one confirmation level through the app's settings path; rejects with what could not be saved. */
 export type SaveConfirmation = (level: ConfirmLevel) => Promise<void>;
 
+/** Tells the shell whether the sheet holds the keyboard's Escape handling. */
+export type SheetOpenChange = (open: boolean) => void;
+
+/** The shell forwards an Escape press it took as a global shortcut to the open sheet with this event. */
+export const CONFIRM_SHEET_ESCAPE = "openskydive:confirm-sheet-escape";
+
 const LEVELS: readonly ConfirmLevel[] = ["off", "risky", "all"];
 const rank = (level: ConfirmLevel): number => LEVELS.indexOf(level);
 
@@ -54,7 +60,10 @@ export class ConfirmLevelControl {
   private triggerHost: HTMLElement | null = null;
   private triggerBefore: Node | null = null;
 
-  constructor(private readonly save: SaveConfirmation | undefined) {
+  constructor(
+    private readonly save: SaveConfirmation | undefined,
+    private readonly onSheetOpen?: SheetOpenChange,
+  ) {
     const id = `confirm-level-${++nextId}`;
     const titleId = `${id}-title`;
     const sheetId = `${id}-sheet`;
@@ -74,7 +83,7 @@ export class ConfirmLevelControl {
       if (event.key === "Escape" && this.open) {
         event.preventDefault();
         event.stopPropagation();
-        this.close(true);
+        this.dismissOnEscape();
       }
     });
 
@@ -110,15 +119,14 @@ export class ConfirmLevelControl {
       this.downgrade,
       this.note,
       this.error,
-      this.said,
     ]);
     this.sheet.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
       event.stopPropagation();
-      if (this.pending !== null) this.cancelDowngrade(true);
-      else this.close(true);
+      this.dismissOnEscape();
     });
+    window.addEventListener(CONFIRM_SHEET_ESCAPE, () => this.dismissOnEscape());
     this.render();
   }
 
@@ -133,6 +141,7 @@ export class ConfirmLevelControl {
   mountSheet(host: HTMLElement, before: Node | null = null): void {
     this.sheetHost = host;
     this.sheetBefore = before;
+    this.attachSaid();
     if (this.open) this.attachSheet();
   }
 
@@ -165,7 +174,7 @@ export class ConfirmLevelControl {
   /** Closes the sheet, optionally returning the keyboard to the trigger. */
   close(returnFocus: boolean): void {
     const wasOpen = this.open;
-    this.open = false;
+    this.setOpen(false);
     this.pending = null;
     this.errorText = "";
     this.clearArm();
@@ -175,13 +184,25 @@ export class ConfirmLevelControl {
 
   private openSheet(): void {
     if (this.save === undefined) return;
-    this.open = true;
+    this.setOpen(true);
     this.pending = null;
     this.errorText = "";
     this.clearArm();
     this.render();
     this.attachSheet();
     this.optionParts.get(this.level)?.button.focus();
+  }
+
+  private setOpen(open: boolean): void {
+    if (this.open === open) return;
+    this.open = open;
+    this.onSheetOpen?.(open);
+  }
+
+  private dismissOnEscape(): void {
+    if (!this.open) return;
+    if (this.pending !== null) this.cancelDowngrade(true);
+    else this.close(true);
   }
 
   private choose(level: ConfirmLevel): void {
@@ -230,7 +251,7 @@ export class ConfirmLevelControl {
       await this.save(target);
       this.saving = false;
       this.pending = null;
-      this.open = false;
+      this.setOpen(false);
       this.clearArm();
       this.render();
       const t = textIn(this.locale).bar.confirmLevel;
@@ -309,6 +330,12 @@ export class ConfirmLevelControl {
     if (host === null || this.sheet.parentElement === host) return;
     const before = this.sheetBefore !== null && this.sheetBefore.parentElement === host ? this.sheetBefore : null;
     host.insertBefore(this.sheet, before);
+  }
+
+  private attachSaid(): void {
+    const host = this.sheetHost;
+    if (host === null || this.said.parentElement === host) return;
+    host.append(this.said);
   }
 
   private detachSheet(): void {

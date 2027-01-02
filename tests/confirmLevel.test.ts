@@ -10,7 +10,7 @@ import {
   type OverlayState,
 } from "../src/core/overlayState";
 import { NO_KEY_LABELS } from "../src/core/shortcuts";
-import { DOWNGRADE_ARM_MS } from "../src/ui/confirmLevel";
+import { CONFIRM_SHEET_ESCAPE, DOWNGRADE_ARM_MS } from "../src/ui/confirmLevel";
 import { createView, PAGE_SEEING } from "../src/ui/view";
 import { DEFAULTS } from "./fakeSettingsApi";
 
@@ -19,6 +19,7 @@ let show: (state: OverlayState) => void;
 let saved: ConfirmLevel[];
 let save: ReturnType<typeof vi.fn<(level: ConfirmLevel) => Promise<void>>>;
 let fail: Error | null;
+let sheetOpen: boolean[];
 
 const state = (inputs: OverlayInput[], preferences = {}): OverlayState => inputs.reduce(reduce, initialState(preferences));
 const started = (preferences = {}): OverlayState =>
@@ -40,11 +41,12 @@ beforeEach(() => {
   root = document.getElementById("root") as HTMLElement;
   saved = [];
   fail = null;
+  sheetOpen = [];
   save = vi.fn(async (level: ConfirmLevel) => {
     if (fail !== null) throw fail;
     saved.push(level);
   });
-  show = createView(root, () => {}, () => NO_KEY_LABELS, true, async () => [], PAGE_SEEING, undefined, save);
+  show = createView(root, () => {}, () => NO_KEY_LABELS, true, async () => [], PAGE_SEEING, undefined, save, (open) => sheetOpen.push(open));
 });
 
 afterEach(() => {
@@ -131,7 +133,7 @@ describe("the confirmation-level control on the bar", () => {
     expect(sheet().querySelector(".confirm-title")?.textContent).toBe("降低确认级别？");
     expect(option("off").closest(".confirm-options")?.hasAttribute("hidden")).toBe(true);
     const apply = sheet().querySelector<HTMLButtonElement>(".confirm-apply") as HTMLButtonElement;
-    expect(apply.textContent).toBe("改为“不确认”");
+    expect(apply.textContent).toBe("改为“不额外确认”");
     expect(document.activeElement).toBe(sheet().querySelector(".confirm-cancel"));
 
     apply.click();
@@ -159,6 +161,76 @@ describe("the confirmation-level control on the bar", () => {
     sheet().dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
     expect(hasSheet()).toBe(false);
     expect(saved).toEqual([]);
+  });
+
+  it("says in the label, help and warning that the lowest level still asks for permanent deletion and unclear payments", () => {
+    for (const [locale, label, help, first, second] of [
+      [
+        "en",
+        "No extra confirmations",
+        "Acts directly; still asks before deleting for good, and before paying when the amount or recipient is unclear",
+        "deleting for good",
+        "how much and to whom",
+      ],
+      [
+        "zh-CN",
+        "不额外确认",
+        "直接执行；永久删除前，或付款时没说清金额和收款人，仍会先问",
+        "永久删除",
+        "金额和收款人",
+      ],
+    ] as const) {
+      show(started({ confirmRisky: true, confirmAll: false, uiLocale: locale }));
+      trigger().click();
+      const off = option("off");
+      expect(off.querySelector(".confirm-option-label")?.textContent).toBe(label);
+      expect(off.querySelector(".confirm-option-help")?.textContent).toBe(help);
+      off.click();
+      const body = sheet().querySelector(".confirm-warning-text")?.textContent ?? "";
+      expect(body).toContain(first);
+      expect(body).toContain(second);
+      trigger().click();
+    }
+  });
+
+  it("tells the shell when the sheet opens and closes, including through state changes", () => {
+    const working = started({ confirmRisky: false, confirmAll: false, uiLocale: "zh-CN" });
+    show(working);
+    trigger().click();
+    expect(sheetOpen).toEqual([true]);
+    trigger().click();
+    expect(sheetOpen).toEqual([true, false]);
+
+    trigger().click();
+    expect(sheetOpen).toEqual([true, false, true]);
+    show(reduce(working, { type: "done", task: "t1", summary: "ok", steps: 0 }));
+    expect(sheetOpen.at(-1)).toBe(false);
+  });
+
+  it("closes or cancels the sheet when the shell forwards a global Esc press", () => {
+    show(started({ confirmRisky: true, confirmAll: false, uiLocale: "zh-CN" }));
+    trigger().click();
+    option("off").click();
+    window.dispatchEvent(new Event(CONFIRM_SHEET_ESCAPE));
+    expect(sheet().querySelector(".confirm-options")?.hasAttribute("hidden")).toBe(false);
+    expect(hasSheet()).toBe(true);
+    window.dispatchEvent(new Event(CONFIRM_SHEET_ESCAPE));
+    expect(hasSheet()).toBe(false);
+    expect(saved).toEqual([]);
+  });
+
+  it("announces the saved level in the page after the sheet closes", async () => {
+    show(started({ confirmRisky: false, confirmAll: false, uiLocale: "zh-CN" }));
+    trigger().click();
+    const said = (): HTMLElement | null => root.querySelector<HTMLElement>('[data-part="confirm-level-said"]');
+    expect(said()).not.toBeNull();
+    expect(sheet().contains(said())).toBe(false);
+
+    option("all").click();
+    await settle();
+    expect(hasSheet()).toBe(false);
+    expect(said()?.getAttribute("role")).toBe("status");
+    expect(said()?.textContent).toBe("确认级别已改为“全部确认”。从下一个任务开始生效。");
   });
 
   it("keeps the old level and shows the reason when saving fails", async () => {

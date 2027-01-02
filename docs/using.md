@@ -182,8 +182,9 @@ every click or keystroke*. With it on, every step that changes anything waits fo
 submit or send that an edit request does not name asks as well.
 
 The shield button on the bar beside the status shows the current level. Click it for three choices on a second row:
-No confirmations, Risky actions only, or Confirm everything. Raising the level saves at once; lowering it asks you to
-confirm again. A change applies from the next task.
+No extra confirmations, Risky actions only, or Confirm everything. Raising the level saves at once; lowering it asks you to
+confirm again. A change applies from the next task. With No extra confirmations it still asks before deleting for good,
+and before paying when you did not say how much and to whom.
 
 Normal mode closes a window without asking. If the app has several and you asked for one, it closes the one used
 last, leaves the others open and tells you how many are left. In Safe mode openSkydive asks before every close it
@@ -578,7 +579,7 @@ If both players are open or neither is running, the request goes to the model.
 On Windows and Linux, try `pause the music`, `play music`, `next song` or `previous song`. Windows uses the current media session. Linux checks up to four MPRIS players and gives priority to the one playing. A tie stops the command.
 Play and pause check playback status. Next and previous report that the player received the request. Use a separate task after a model reply.
 
-Use `open GitHub`, `open example.org` or `search YouTube for night trains` to open the default browser. The browser sends the search words to the named site. A request to search the web uses Google. Search words keep their capitalization. Say `search Google for trains` to search directly. The planner receives requests such as `Google trains` because Google also names apps and services.
+Use `open GitHub`, `open example.org` or `search YouTube for night trains` to open the default browser. A name or address in quotes, like `open "example.org"`, opens the same way. The browser sends the search words to the named site. A request to search the web uses Google. Search words keep their capitalization. Say `search Google for trains` to search directly. The planner receives requests such as `Google trains` because Google also names apps and services.
 In Background or Private mode, with one shared app or with confirmation required for every step, the local command does not open the browser. Guide and Dry run leave the browser unchanged.
 
 On Linux, Windows and macOS, use `louder`, `quieter`, `volume to 30`, `mute` or `unmute` to change the computer’s audio output. Chinese commands include `大声点`, `小声一点`, `音量调到30`, `静音` and `取消静音`.

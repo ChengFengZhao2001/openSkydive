@@ -32,6 +32,7 @@ import { keyboardNow, PanelKeys, previewShortcuts, shellShortcuts, type Shortcut
 import { SetupWatch } from "./ui/setupWatch";
 import { TalkReader } from "./ui/talk";
 import { createView, PAGE_SEEING } from "./ui/view";
+import { CONFIRM_SHEET_ESCAPE } from "./ui/confirmLevel";
 import { speechLocale, speechSourceFor, VoiceLink, WebSpeechSource, type VoiceSink } from "./ui/voice";
 import type { VoiceSetupApi } from "./ui/voiceChecklist";
 import { loadVoiceSound, saveVoiceSound } from "./ui/voiceSound";
@@ -149,6 +150,9 @@ async function startBar(): Promise<void> {
     PAGE_SEEING,
     openRepository,
     saveConfirmation,
+    (open) => {
+      if (tauri) void tauriShell.invoke("set_confirm_sheet_open", { open });
+    },
   );
   const redraw = (): void => {
     if (controller !== null) show(controller.current);
@@ -243,6 +247,10 @@ async function startBar(): Promise<void> {
       // on their own, and nothing starts late.
       .catch((error: unknown) => console.error("openSkydive: the bar could not listen for other agents", error));
     tauriShell.listen("shortcut", (action) => {
+      if (action === "confirm-sheet-escape") {
+        window.dispatchEvent(new Event(CONFIRM_SHEET_ESCAPE));
+        return;
+      }
       const intent = routeShortcut(action, active.current);
       if (intent !== null) active.handle(intent);
     });

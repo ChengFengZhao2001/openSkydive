@@ -456,10 +456,10 @@
       "note": "Changes apply from the next task.",
       "levels": {
         "off": {
-          "label": "No confirmations",
+          "label": "No extra confirmations",
           "wide": "Off",
           "short": "Off",
-          "help": "Acts directly"
+          "help": "Acts directly; still asks before deleting for good, and before paying when the amount or recipient is unclear"
         },
         "risky": {
           "label": "Risky actions only",
@@ -476,7 +476,7 @@
       },
       "downgrade": {
         "title": "Lower the confirmation level?",
-        "body": "Changing from “{from}” to “{to}” stops asking at that level before acting, so it may click, type or run commands directly. The current task keeps its old level.",
+        "body": "Changing from “{from}” to “{to}” stops asking at that level before acting, so it may click, type or run commands directly. It still asks before deleting for good, or before paying when the request did not say how much and to whom. The current task keeps its old level.",
         "cancel": "Cancel"
       },
       "saved": "Confirmation level changed to “{level}”.",

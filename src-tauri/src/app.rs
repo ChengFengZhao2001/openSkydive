@@ -28,7 +28,7 @@ use crate::doctor::Options;
 use crate::said::Said;
 use crate::hands::{self, Hands, Received};
 use crate::history::{History, HistoryEntry};
-use crate::key_hold::{self, KeyLine};
+use crate::key_hold::{self, EscapeOwner, KeyLine};
 use crate::keys::{self, key_variable, KeyVault, ServerVault, SystemVault};
 use crate::layout::{
     area_of, bar_origin, bar_room_in_css, clamp_size, dragged, first_stop, mascot_area,
@@ -71,6 +71,8 @@ struct Core {
     commands: Mutex<mpsc::Sender<String>>,
     /// Whether a task runs, so Esc should be held as a global shortcut.
     escape_on: AtomicBool,
+    /// Whether the bar's confirmation-level sheet is open, so Esc closes it instead of arming the stop shortcut.
+    confirm_sheet_open: AtomicBool,
     /// What the bar last said with `set_voice_busy`.
     voice_busy: AtomicBool,
     /// Whether a step of the agent is pressing keys, so Esc is let go until it is over.
@@ -770,6 +772,11 @@ fn set_escape(app: AppHandle, on: bool) {
         core.esc.lock().unwrap().reset();
     }
     sync_escape(&app);
+}
+
+#[tauri::command]
+fn set_confirm_sheet_open(core: tauri::State<'_, Core>, open: bool) {
+    core.confirm_sheet_open.store(open, Ordering::SeqCst);
 }
 
 /// Whether Esc should be held: for an area agreement always, for a running task unless a step presses keys.
@@ -2815,6 +2822,17 @@ fn bind_shortcuts(app: &AppHandle, settings: &Settings) {
 fn shortcut_fired(app: &AppHandle, action: &str) {
     match action {
         "escape" => {
+            let core = app.state::<Core>();
+            let bar_focused = window(app, BAR).and_then(|bar| bar.is_focused().ok()).unwrap_or(false);
+            if key_hold::escape_owner(
+                core.confirm_sheet_open.load(Ordering::SeqCst),
+                bar_focused,
+                core.hands_esc.load(Ordering::SeqCst),
+            ) == EscapeOwner::Sheet
+            {
+                let _ = app.emit_to(BAR, "shortcut", "confirm-sheet-escape");
+                return;
+            }
             // While the bar lets clicks through, Esc is the stop key the pill names: one press puts the bar back and
             // stops the bridge from here; the overlay hears it too, to show the stop.
             let handle = app.clone();
@@ -3069,6 +3087,7 @@ pub fn run() {
                 agent,
                 commands: Mutex::new(commands),
                 escape_on: AtomicBool::new(false),
+                confirm_sheet_open: AtomicBool::new(false),
                 voice_busy: AtomicBool::default(),
                 agent_keys: AtomicBool::new(false),
                 hands_esc: AtomicBool::new(false),
@@ -3141,6 +3160,7 @@ pub fn run() {
             take_focus,
             return_focus,
             set_escape,
+            set_confirm_sheet_open,
             permission_status,
             list_running_apps,
             local_model_status,
