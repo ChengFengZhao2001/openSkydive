@@ -1827,6 +1827,32 @@ fn keep_mode(app: AppHandle, core: tauri::State<'_, Core>, mode: OverlayMode) ->
     change_settings(app, core, |settings| settings.mode = mode)
 }
 
+/// The three effective confirmation levels the bar offers. Confirm-all includes risky actions.
+#[derive(Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+enum ConfirmLevel {
+    Off,
+    Risky,
+    All,
+}
+
+/// Writes the two switches for one level; confirm-all keeps risky confirmations as its base.
+fn apply_confirmation(settings: &mut Settings, level: ConfirmLevel) {
+    let (risky, all) = match level {
+        ConfirmLevel::Off => (false, false),
+        ConfirmLevel::Risky => (true, false),
+        ConfirmLevel::All => (true, true),
+    };
+    settings.confirm_risky = risky;
+    settings.confirm_all = all;
+}
+
+/// Keeps the confirmation level picked on the bar, changing only its two switches.
+#[tauri::command]
+fn set_confirmation(app: AppHandle, core: tauri::State<'_, Core>, level: ConfirmLevel) -> Result<(), Said> {
+    change_settings(app, core, |settings| apply_confirmation(settings, level))
+}
+
 /// Keeps the picture boxes ticked for one provider.
 #[tauri::command]
 fn keep_voice_pictures(
@@ -3133,6 +3159,7 @@ pub fn run() {
             get_settings,
             unread_settings,
             keep_mode,
+            set_confirmation,
             save_settings,
             get_bindings,
             key_trouble,
@@ -3361,6 +3388,19 @@ mod tests {
         assert!(args(&Settings::default()).iter().any(|arg| arg == "--no-confirm"));
         let safe = Settings { confirm_risky: true, ..Settings::default() };
         assert!(!args(&safe).iter().any(|arg| arg == "--no-confirm"));
+    }
+
+    #[test]
+    fn confirmation_levels_write_only_the_two_switches() {
+        let mut settings = Settings { mode: crate::settings::OverlayMode::Dry, ..Settings::default() };
+        apply_confirmation(&mut settings, ConfirmLevel::Risky);
+        assert!(settings.confirm_risky && !settings.confirm_all);
+        assert_eq!(settings.mode, crate::settings::OverlayMode::Dry);
+        apply_confirmation(&mut settings, ConfirmLevel::All);
+        assert!(settings.confirm_risky && settings.confirm_all);
+        apply_confirmation(&mut settings, ConfirmLevel::Off);
+        assert!(!settings.confirm_risky && !settings.confirm_all);
+        assert_eq!(settings.mode, crate::settings::OverlayMode::Dry);
     }
 
     #[test]

@@ -1,5 +1,5 @@
 // Starts the view this window was opened for. Wiring only: each part is tested on its own.
-import { chosenIn, initialState, isRunning, preferencesIn, voiceActive, type Chosen, type OverlayState, type SetupGaps } from "./core/overlayState";
+import { chosenIn, confirmationSwitches, initialState, isRunning, preferencesIn, voiceActive, type Chosen, type ConfirmLevel, type OverlayState, type SetupGaps } from "./core/overlayState";
 import { routeRemote, type RemoteRequest } from "./core/remoteRouter";
 import { routeShortcut } from "./core/shortcutRouter";
 import type { OverlayMode, VoiceProvider } from "./core/protocol";
@@ -115,6 +115,14 @@ async function startBar(): Promise<void> {
   let uiLocale = uiLocaleOf(settings);
   const speech = await speechSourceFor(platform, tauri ? tauriShell : null, locale, () => uiLocale);
   let voice: VoiceLink | null = null;
+  const saveConfirmation = async (level: ConfirmLevel): Promise<void> => {
+    if (tauri) {
+      await readable(tauriShell.invoke("set_confirmation", { level }));
+      return;
+    }
+    // The browser preview has no settings file: keep the choice in the page's state.
+    if (controller !== null) controller.handle({ type: "setPreferences", chosen: { sharing: controller.current.sharing, ...confirmationSwitches(level) } });
+  };
   const show = createView(
     root,
     (intent) => controller?.handle(intent),
@@ -140,6 +148,7 @@ async function startBar(): Promise<void> {
     readHistory,
     PAGE_SEEING,
     openRepository,
+    saveConfirmation,
   );
   const redraw = (): void => {
     if (controller !== null) show(controller.current);

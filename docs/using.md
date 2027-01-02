@@ -181,6 +181,10 @@ only Replace does not, as in find and replace. For a hard guarantee, turn on Set
 every click or keystroke*. With it on, every step that changes anything waits for you. On macOS and Windows, a save,
 submit or send that an edit request does not name asks as well.
 
+The shield button on the bar beside the status shows the current level. Click it for three choices on a second row:
+No confirmations, Risky actions only, or Confirm everything. Raising the level saves at once; lowering it asks you to
+confirm again. A change applies from the next task.
+
 Normal mode closes a window without asking. If the app has several and you asked for one, it closes the one used
 last, leaves the others open and tells you how many are left. In Safe mode openSkydive asks before every close it
 recognises, and names the app and the window's title where it can tell them. That covers a direct close, the window's own

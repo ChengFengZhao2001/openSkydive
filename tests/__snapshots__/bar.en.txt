@@ -1,4 +1,9 @@
 ## empty box
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Listening… try “list my windows”
 aria-label: What to do
 title: Stop listening
@@ -30,17 +35,107 @@ title: Collapse: Puts the bar away. A task that runs stays on screen as the smal
 aria-label: Collapse
 data-chip: Collapse · K1
 
-## empty box, microphone off
+## confirmation level choices
+title: step 2
+step 2
+Esc Esc to stop
+title: Not listening while this task runs. Show the steps to type a change.
+aria-label: Not listening
+data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
+title: Stop: Ends the task at once. Its key works in any app.
+aria-label: Stop
+data-chip: Stop
+title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+aria-label: Expand
+data-chip: Expand · K1
+Confirmation level
+title: Close
+aria-label: Close
+aria-label: Confirmation level
+No confirmations
+Acts directly
+Risky actions only
+Sending, deleting, paying…
+Confirm everything
+Every click or keystroke
+Changes apply from the next task.
+
+## confirmation level choices, all
 (as before, but)
-- placeholder: Listening… try “list my windows”
-- title: Stop listening
-- data-chip: Stop listening · K2
-- title: Runs when you stop talking
-- Runs when you stop talking
-- Listening
-+ placeholder: Type what to do, or click the mic to talk
-+ title: Start listening
-+ data-chip: Talk · K2
+- title: Confirmation level: No confirmations. Click to change.
+- aria-label: Confirmation level: No confirmations. Click to change.
+- data-chip: Confirmation level: No confirmations. Click to change.
+- Off
+- Off
++ title: Confirmation level: Confirm everything. Click to change.
++ aria-label: Confirmation level: Confirm everything. Click to change.
++ data-chip: Confirmation level: Confirm everything. Click to change.
++ All
++ All
+
+## confirmation level lowering
+(as before, but)
+- title: Confirmation level: Confirm everything. Click to change.
+- aria-label: Confirmation level: Confirm everything. Click to change.
+- data-chip: Confirmation level: Confirm everything. Click to change.
+- All
+- All
+- Confirmation level
+- aria-label: Confirmation level
+- No confirmations
+- Acts directly
+- Risky actions only
+- Sending, deleting, paying…
+- Confirm everything
+- Every click or keystroke
++ title: Confirmation level: Risky actions only. Click to change.
++ aria-label: Confirmation level: Risky actions only. Click to change.
++ data-chip: Confirmation level: Risky actions only. Click to change.
++ Risky
++ Risky
++ Lower the confirmation level?
++ Changing from “Risky actions only” to “No confirmations” stops asking at that level before acting, so it may click, type or run commands directly. The current task keeps its old level.
++ Cancel
++ Change to “No confirmations”
+
+## empty box, microphone off
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
+placeholder: Type what to do, or click the mic to talk
+aria-label: What to do
+title: Start listening
+aria-label: Microphone
+data-chip: Talk · K2
+aria-label: Mode
+title: It clicks and types for you, with the app in front.
+data-chip: Act
+Act
+title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
+data-chip: Background
+Background
+title: It plans every step and shows them, but touches nothing.
+data-chip: Dry run
+Dry run
+title: It points at where to click, and you do the clicking.
+data-chip: Guide
+Guide
+title: History: Your finished tasks. Open one to see it or run it again.
+aria-label: History
+data-chip: History
+title: Settings: Models, voice, privacy and shortcuts.
+aria-label: Settings
+data-chip: Settings
+title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
+aria-label: Collapse
+data-chip: Collapse · K1
 
 ## empty box, no voice here
 (as before, but)
@@ -337,6 +432,11 @@ step 2
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -347,6 +447,11 @@ data-chip: Expand · K1
 ## Esc lost, panel
 Working
 Act
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Change course: type and press Enter
 aria-label: What to do
 Esc Esc cannot stop this task. Another app may be using Esc. Use the Stop button.
@@ -364,6 +469,11 @@ aria-label: Collapse
 data-chip: Collapse · K1
 
 ## model gap
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Listening… try “list my windows”
 aria-label: What to do
 title: Stop listening
@@ -487,6 +597,11 @@ data-chip: Collapse · K1
 ## question out of sight
 Waiting for you
 Act
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Change course: type and press Enter
 aria-label: What to do
 Not listening while the task runs.
@@ -544,6 +659,11 @@ data-chip: Collapse · K1
 title: Paused
 Paused
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Resume: Goes on from where it was.
 aria-label: Resume
 data-chip: Resume
@@ -588,6 +708,11 @@ data-chip: Expand · K1
 title: Paused: a step may have clicked 'E1' (text on the screen), which you were not asked about. Look at the app, then resume or stop.
 Paused: a step may have clicked 'E1' (text on the screen), which you were not asked about. Look at the app, then resume or stop.
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Resume: Goes on from where it was.
 aria-label: Resume
 data-chip: Resume
@@ -619,6 +744,11 @@ data-chip: Expand · K1
 + data-chip: Not listening
 
 ## not listening, no key
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Type a task, like “list my windows”
 aria-label: What to do
 title: Start listening
@@ -651,6 +781,11 @@ data-chip: Collapse
 ## change read by the agent
 Working
 Act
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Change course: type and press Enter
 aria-label: What to do
 Not listening while the task runs.
@@ -671,6 +806,11 @@ aria-label: Collapse
 data-chip: Collapse · K1
 
 ## GPT-Live asks, task window
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Type what to do, or click the mic to talk
 aria-label: What to do
 title: Talk. Speech goes to OpenAI
@@ -753,6 +893,11 @@ data-chip: Collapse · K1
 ## the core ended the task, seesLess, pill
 title: You changed what the agent may see, so this task was ended.
 You changed what the agent may see, so this task was ended.
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Retry: Runs the same request again.
 aria-label: Retry
 data-chip: Retry
@@ -764,52 +909,61 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## the core ended the task, seesLess, panel
-Failed
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Follow up
-aria-label: What to do
-title: Start listening
-aria-label: Microphone
-data-chip: Talk · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Not listening. Click the mic or press K1 to talk.
-title: export the report
-export the report
-0:00
-step 1
-step 2
-You changed what the agent may see, so this task was ended.
-title: Retry: Runs the same request again.
-aria-label: Retry
-data-chip: Retry
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: You changed what the agent may see, so this task was ended.
+- title: Dismiss: Closes this. A finished task stays in History.
+- aria-label: Dismiss
+- data-chip: Dismiss
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Failed
++ title: export the report
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Follow up
++ aria-label: What to do
++ title: Start listening
++ aria-label: Microphone
++ data-chip: Talk · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Not listening. Click the mic or press K1 to talk.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ step 2
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## the core ended the task, callerLeft, pill
 title: The agent that asked for this task left or gave it up, so it was ended.
 The agent that asked for this task left or gave it up, so it was ended.
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Retry: Runs the same request again.
 aria-label: Retry
 data-chip: Retry
@@ -821,52 +975,61 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## the core ended the task, callerLeft, panel
-Failed
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Follow up
-aria-label: What to do
-title: Start listening
-aria-label: Microphone
-data-chip: Talk · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Not listening. Click the mic or press K1 to talk.
-title: export the report
-export the report
-0:00
-step 1
-step 2
-The agent that asked for this task left or gave it up, so it was ended.
-title: Retry: Runs the same request again.
-aria-label: Retry
-data-chip: Retry
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: The agent that asked for this task left or gave it up, so it was ended.
+- title: Dismiss: Closes this. A finished task stays in History.
+- aria-label: Dismiss
+- data-chip: Dismiss
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Failed
++ title: export the report
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Follow up
++ aria-label: What to do
++ title: Start listening
++ aria-label: Microphone
++ data-chip: Talk · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Not listening. Click the mic or press K1 to talk.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ step 2
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## the core ended the task, updating, pill
 title: openSkydive is installing an update
 openSkydive is installing an update
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Retry: Runs the same request again.
 aria-label: Retry
 data-chip: Retry
@@ -878,52 +1041,61 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## the core ended the task, updating, panel
-Failed
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Follow up
-aria-label: What to do
-title: Start listening
-aria-label: Microphone
-data-chip: Talk · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Not listening. Click the mic or press K1 to talk.
-title: export the report
-export the report
-0:00
-step 1
-step 2
-openSkydive is installing an update
-title: Retry: Runs the same request again.
-aria-label: Retry
-data-chip: Retry
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: openSkydive is installing an update
+- title: Dismiss: Closes this. A finished task stays in History.
+- aria-label: Dismiss
+- data-chip: Dismiss
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Failed
++ title: export the report
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Follow up
++ aria-label: What to do
++ title: Start listening
++ aria-label: Microphone
++ data-chip: Talk · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Not listening. Click the mic or press K1 to talk.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ step 2
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## the core ended the task, notStarted, pill
 title: Couldn't start the agent: HTTP 401
 Couldn't start the agent: HTTP 401
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Retry: Runs the same request again.
 aria-label: Retry
 data-chip: Retry
@@ -935,52 +1107,61 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## the core ended the task, notStarted, panel
-Failed
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Follow up
-aria-label: What to do
-title: Start listening
-aria-label: Microphone
-data-chip: Talk · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Not listening. Click the mic or press K1 to talk.
-title: export the report
-export the report
-0:00
-step 1
-step 2
-Couldn't start the agent: HTTP 401
-title: Retry: Runs the same request again.
-aria-label: Retry
-data-chip: Retry
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: Couldn't start the agent: HTTP 401
+- title: Dismiss: Closes this. A finished task stays in History.
+- aria-label: Dismiss
+- data-chip: Dismiss
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Failed
++ title: export the report
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Follow up
++ aria-label: What to do
++ title: Start listening
++ aria-label: Microphone
++ data-chip: Talk · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Not listening. Click the mic or press K1 to talk.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ step 2
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## the core ended the task, notReached, pill
 title: Couldn't reach the agent: HTTP 401
 Couldn't reach the agent: HTTP 401
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Retry: Runs the same request again.
 aria-label: Retry
 data-chip: Retry
@@ -992,53 +1173,62 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## the core ended the task, notReached, panel
-Failed
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Follow up
-aria-label: What to do
-title: Start listening
-aria-label: Microphone
-data-chip: Talk · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Not listening. Click the mic or press K1 to talk.
-title: export the report
-export the report
-0:00
-step 1
-step 2
-Couldn't reach the agent: HTTP 401
-title: Retry: Runs the same request again.
-aria-label: Retry
-data-chip: Retry
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: Couldn't reach the agent: HTTP 401
+- title: Dismiss: Closes this. A finished task stays in History.
+- aria-label: Dismiss
+- data-chip: Dismiss
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Failed
++ title: export the report
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Follow up
++ aria-label: What to do
++ title: Start listening
++ aria-label: Microphone
++ data-chip: Talk · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Not listening. Click the mic or press K1 to talk.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ step 2
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## the bar stays unclickable
 title: openSkydive could not be made clickable again: the bar may not take clicks (HTTP 401); Esc may still be held (HTTP 401). Restart it if it stays so.
 openSkydive could not be made clickable again: the bar may not take clicks (HTTP 401); Esc may still be held (HTTP 401). Restart it if it stays so.
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1047,6 +1237,11 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## the audio device stopped voice, echoNotStarted
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Listening… try “list my windows”
 aria-label: What to do
 title: Stop listening
@@ -1111,6 +1306,11 @@ title: Cloud voice on
 Cloud voice on
 title: Heard “改成蓝色” but it was not carried out. Paused: repeat it or press Resume.
 Heard “改成蓝色” but it was not carried out. Paused: repeat it or press Resume.
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Resume: Goes on from where it was.
 aria-label: Resume
 data-chip: Resume
@@ -1133,6 +1333,11 @@ data-chip: Expand · K1
 
 ## private mode, no app
 Failed
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Type a task, like “list my windows”
 aria-label: What to do
 title: Start listening
@@ -1201,6 +1406,11 @@ title: Your settings could not be read
 Your settings could not be read
 title: settings.json could not be read in full (line 12, column 7). Your last change replaced it, and the replaced file is kept as settings-unreadable.json. Check your choices in Settings. To use the replaced file again, repair that copy, put it back as settings.json, then open the bar.
 settings.json could not be read in full (line 12, column 7). Your last change replaced it, and the replaced file is kept as settings-unreadable.json. Check your choices in Settings. To use the replaced file again, repair that copy, put it back as settings.json, then open the bar.
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Dismiss: Closes this. A finished task stays in History.
 aria-label: Dismiss
 data-chip: Dismiss
@@ -1210,6 +1420,11 @@ data-chip: Expand · K1
 
 ## settings unread, replaced, panel
 Failed
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Listening… try “list my windows”
 aria-label: What to do
 title: Stop listening
@@ -1250,6 +1465,11 @@ title: Your settings could not be read
 Your settings could not be read
 title: openSkydive goes on with the choices it had before. settings.json could not be read in full (line 12, column 7). A copy of it is kept as settings-unreadable.json, and saving a change replaces it. If you repair the file, openSkydive uses it the next time you open the bar.
 openSkydive goes on with the choices it had before. settings.json could not be read in full (line 12, column 7). A copy of it is kept as settings-unreadable.json, and saving a change replaces it. If you repair the file, openSkydive uses it the next time you open the bar.
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Dismiss: Closes this. A finished task stays in History.
 aria-label: Dismiss
 data-chip: Dismiss
@@ -1259,6 +1479,11 @@ data-chip: Expand · K1
 
 ## settings unread, copied, panel
 Failed
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Listening… try “list my windows”
 aria-label: What to do
 title: Stop listening
@@ -1299,6 +1524,11 @@ title: Your settings could not be read
 Your settings could not be read
 title: openSkydive started with Private mode on, and no task starts until you change that in Settings → Privacy and safety. Check your model and other choices too. No change can be saved yet: openSkydive cannot read and replace settings.json (Permission denied (os error 13)). Give your account access to the file and its folder, then start openSkydive again. Or move the file away and choose again in Settings, which makes a new file. If you start openSkydive again before that, it uses its defaults: Private mode off, “Ask before every click” off and History on.
 openSkydive started with Private mode on, and no task starts until you change that in Settings → Privacy and safety. Check your model and other choices too. No change can be saved yet: openSkydive cannot read and replace settings.json (Permission denied (os error 13)). Give your account access to the file and its folder, then start openSkydive again. Or move the file away and choose again in Settings, which makes a new file. If you start openSkydive again before that, it uses its defaults: Private mode off, “Ask before every click” off and History on.
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Dismiss: Closes this. A finished task stays in History.
 aria-label: Dismiss
 data-chip: Dismiss
@@ -1308,6 +1538,11 @@ data-chip: Expand · K1
 
 ## settings unread, blocked, panel
 Failed
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Listening… try “list my windows”
 aria-label: What to do
 title: Stop listening
@@ -1350,6 +1585,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1358,21 +1598,26 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## thinking, panel
-Thinking
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: Thinking: export the report
+- Thinking: export the report
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Thinking
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## working, pill
 title: step 2
@@ -1381,6 +1626,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1389,23 +1639,26 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## working, panel
-Working
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-step 1
-step 2
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: step 2
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Working
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## working without a step, pill
 title: Working
@@ -1414,6 +1667,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1422,21 +1680,24 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## working without a step, panel
-Working
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: Working
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## dry run, pill
 title: Dry run
@@ -1447,6 +1708,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1455,27 +1721,35 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## dry run, panel
-Working
-Dry run
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-data-dry: · dry run
-step 1
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: Dry run
+- title: step 1
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Working
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ data-dry: · dry run
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## plan done, pill
 title: saved
 saved
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Run it for real: Does the same request in Act mode.
 Run it for real
 title: Dismiss: Closes this. A finished task stays in History.
@@ -1486,47 +1760,52 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## plan done, panel
-Done
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Follow up
-aria-label: What to do
-title: Start listening
-aria-label: Microphone
-data-chip: Talk · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Not listening. Click the mic or press K1 to talk.
-title: export the report
-export the report
-0:00
-data-dry: · dry run
-step 1
-saved
-title: Run it for real: Does the same request in Act mode.
-Run it for real
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: saved
+- title: Dismiss: Closes this. A finished task stays in History.
+- aria-label: Dismiss
+- data-chip: Dismiss
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Done
++ title: export the report
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Follow up
++ aria-label: What to do
++ title: Start listening
++ aria-label: Microphone
++ data-chip: Talk · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Not listening. Click the mic or press K1 to talk.
++ title: export the report
++ export the report
++ 0:00
++ data-dry: · dry run
++ step 1
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## sharing one app, pill
 title: Sharing: A1
@@ -1537,6 +1816,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1545,25 +1829,26 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## sharing one app, panel
-Working
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-title: Sharing: A1
-Sharing: A1
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-step 1
-step 2
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: step 2
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Working
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## sharing an app with a long name, pill
 title: Sharing: Microsoft PowerPoint
@@ -1574,6 +1859,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1582,25 +1872,26 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## sharing an app with a long name, panel
-Working
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-title: Sharing: Microsoft PowerPoint
-Sharing: Microsoft PowerPoint
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-step 1
-step 2
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: step 2
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Working
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## question while sharing an app with a long name, pill
 title: Sharing: Microsoft PowerPoint
@@ -1610,6 +1901,11 @@ send it?
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: send
 send
 title: Skip
@@ -1653,6 +1949,11 @@ title: send it?
 send it?
 title: You asked: export the report
 You asked: export the report
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: send
 send
 title: Skip
@@ -1701,6 +2002,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1709,25 +2015,28 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## configured model, panel
-Working
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-title: maker/m1
-m1
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-step 1
-step 2
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: step 2
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Working
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ title: maker/m1
++ m1
++ 0:00
++ step 1
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## realtime model, pill
 title: step 2
@@ -1736,6 +2045,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1744,25 +2058,28 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## realtime model, panel
-Working
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-title: gemini-live-1: a realtime model decides each step
-Streaming · Gemini Live
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-step 1
-step 2
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: step 2
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Working
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ title: gemini-live-1: a realtime model decides each step
++ Streaming · Gemini Live
++ 0:00
++ step 1
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## Qwen model, pill
 title: step 2
@@ -1771,6 +2088,11 @@ Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
 data-chip: Not listening
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -1779,25 +2101,28 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## Qwen model, panel
-Working
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-title: qwen3.8-omni-1: a realtime model decides each step
-Qwen Omni · realtime
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-step 1
-step 2
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: step 2
+- title: Not listening while this task runs. Show the steps to type a change.
+- aria-label: Not listening
+- data-chip: Not listening
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Working
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ title: qwen3.8-omni-1: a realtime model decides each step
++ Qwen Omni · realtime
++ 0:00
++ step 1
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## guiding, pill
 title: mark 1
@@ -1805,6 +2130,11 @@ mark 1
 Esc Esc to stop
 title: Guide · 1 of 2
 Guide · 1 of 2
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Next: You did this one: go on.
 Next
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1815,23 +2145,25 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## guiding, panel
-Guide
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-mark 1 · 1 of 2
-title: Next: You did this one: go on.
-Next
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: mark 1
+- mark 1
+- title: Guide · 1 of 2
+- Guide · 1 of 2
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Guide
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ mark 1 · 1 of 2
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## last guide, pill
 title: mark 1
@@ -1839,6 +2171,11 @@ mark 1
 Esc Esc to stop
 title: Guide · Step 1
 Guide · Step 1
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Done: You did this one: go on.
 Done
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1849,21 +2186,23 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## last guide, panel
-Guide
-Not listening while the task runs.
-title: export the report
-export the report
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-mark 1 · Step 1
-title: Done: You did this one: go on.
-Done
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: mark 1
+- mark 1
+- title: Guide · Step 1
+- Guide · Step 1
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Guide
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ mark 1 · Step 1
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## guide with a request waiting
 title: Cloud voice on
@@ -1872,6 +2211,11 @@ title: mark 1
 mark 1
 title: Request waits for Done
 Request waits for Done
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Done: You did this one: go on.
 Done
 title: Stop: Ends the task at once. Its key works in any app.
@@ -1887,6 +2231,11 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Follow up
 aria-label: What to do
 title: Start listening
@@ -1924,6 +2273,11 @@ data-chip: Collapse · K1
 title: Paused
 Paused
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Resume: Goes on from where it was.
 aria-label: Resume
 data-chip: Resume
@@ -1960,6 +2314,11 @@ send it?
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: send
 send
 title: Skip
@@ -2000,6 +2359,11 @@ Needs your OK
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Review: Shows the whole question. You can allow it there.
 Review
 title: Skip
@@ -2012,32 +2376,36 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## question with a picture
-Waiting for you
-Act
-placeholder: Change course: type and press Enter
-aria-label: What to do
-Not listening while the task runs.
-title: export the report
-export the report
-0:00
-Esc Esc to stop
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-step 2
-Show all 2 steps
-openSkydive
-send it?
-alt: The area the clicks are limited to
-Text in the area, as read from your window
-row
-The assistant describes it as
-“the row”
-title: Skip
-Skip
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: Needs your OK
+- Needs your OK
+- title: You asked: export the report
+- You asked: export the report
+- title: Review: Shows the whole question. You can allow it there.
+- Review
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Waiting for you
++ Act
++ placeholder: Change course: type and press Enter
++ aria-label: What to do
++ Not listening while the task runs.
++ title: export the report
++ export the report
++ 0:00
++ step 2
++ Show all 2 steps
++ openSkydive
++ send it?
++ alt: The area the clicks are limited to
++ Text in the area, as read from your window
++ row
++ The assistant describes it as
++ “the row”
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## question whose picture is missing
 (as before, but)
@@ -2057,6 +2425,11 @@ title: Not allowed yet: the whole question was not in view. Read it, then say ye
 Not allowed yet: the whole question was not in view. Read it, then say yes again or press send
 title: You asked: export the report
 You asked: export the report
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Review: Shows the whole question. You can allow it there.
 Review
 title: Skip
@@ -2091,33 +2464,38 @@ data-chip: Expand · K1
 + send
 
 ## a yes while paused
-title: Cloud voice on
-Cloud voice on
-title: Not allowed yet: the task is paused. Say “continue”, then answer the question
-Not allowed yet: the task is paused. Say “continue”, then answer the question
-title: Resume: Goes on from where it was.
-aria-label: Resume
-data-chip: Resume
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
-aria-label: Expand
-data-chip: Expand · K1
+(as before, but)
+- title: send it?
+- send it?
+- title: Not allowed yet: your new instruction is still on its way to the agent. Say yes again in a moment
+- Not allowed yet: your new instruction is still on its way to the agent. Say yes again in a moment
+- title: You asked: export the report
+- You asked: export the report
+- title: send
+- send
+- title: Skip
+- Skip
++ title: Not allowed yet: the task is paused. Say “continue”, then answer the question
++ Not allowed yet: the task is paused. Say “continue”, then answer the question
++ title: Resume: Goes on from where it was.
++ aria-label: Resume
++ data-chip: Resume
 
 ## the helper ended, no voice
-title: R1
-R1
-Esc Esc to stop
-title: Not listening while this task runs. Show the steps to type a change.
-aria-label: Not listening
-data-chip: Not listening
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
-aria-label: Expand
-data-chip: Expand · K1
+(as before, but)
+- title: Cloud voice on
+- Cloud voice on
+- title: Not allowed yet: the task is paused. Say “continue”, then answer the question
+- Not allowed yet: the task is paused. Say “continue”, then answer the question
+- title: Resume: Goes on from where it was.
+- aria-label: Resume
+- data-chip: Resume
++ title: R1
++ R1
++ Esc Esc to stop
++ title: Not listening while this task runs. Show the steps to type a change.
++ aria-label: Not listening
++ data-chip: Not listening
 
 ## clicks go through
 title: Clicking in the area: press Esc to stop (moving the mouse also stops it)
@@ -2126,6 +2504,11 @@ Clicking in the area: press Esc to stop (moving the mouse also stops it)
 ## done, pill
 title: saved
 saved
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Dismiss: Closes this. A finished task stays in History.
 aria-label: Dismiss
 data-chip: Dismiss
@@ -2139,6 +2522,11 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Follow up
 aria-label: What to do
 title: Start listening
@@ -2177,6 +2565,11 @@ data-chip: Collapse · K1
 ## done, folded
 title: saved
 Done
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 aria-label: Expand
 data-chip: Expand · K1
@@ -2195,43 +2588,52 @@ data-chip: Expand · K1
 + data-chip: Dismiss
 
 ## stopped, panel
-Stopped
-title: Resume: Goes on from where it was.
-aria-label: Resume
-data-chip: Resume
-placeholder: Type a task, like “list my windows”
-aria-label: What to do
-title: Start listening
-aria-label: Microphone
-data-chip: Talk · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-export the report
-Stopped
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: Stopped
+- title: Dismiss: Closes this. A finished task stays in History.
+- aria-label: Dismiss
+- data-chip: Dismiss
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ placeholder: Type a task, like “list my windows”
++ aria-label: What to do
++ title: Start listening
++ aria-label: Microphone
++ data-chip: Talk · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ export the report
++ Stopped
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## stopped with cloud voice
 title: Stopped. Cloud voice is off
 Stopped. Cloud voice is off
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Resume: Goes on from where it was.
 aria-label: Resume
 data-chip: Resume
@@ -2245,6 +2647,11 @@ data-chip: Expand · K1
 ## answered, folded
 title: saved
 Answered
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
 aria-label: Expand
 data-chip: Expand · K1
@@ -2257,43 +2664,47 @@ data-chip: Expand · K1
 + Stopped
 
 ## a request that was changed
-Stopped
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Listening… say or type a follow-up
-aria-label: What to do
-title: Stop listening
-aria-label: Microphone
-data-chip: Stop listening · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: Runs when you stop talking
-Runs when you stop talking
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Listening
-export the report
-Stopped
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: Stopped
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ title: export the report
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Listening… say or type a follow-up
++ aria-label: What to do
++ title: Stop listening
++ aria-label: Microphone
++ data-chip: Stop listening · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: Runs when you stop talking
++ Runs when you stop talking
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Listening
++ export the report
++ Stopped
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## follow up
 (as before, but)
@@ -2301,6 +2712,11 @@ data-chip: Collapse · K1
 ## stopped, a plan run for real
 title: Stopped
 Stopped
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Resume in Act: Goes on from where it was.
 aria-label: Resume in Act
 data-chip: Resume in Act
@@ -2320,6 +2736,11 @@ aria-label: Resume
 data-chip: Resume
 title: Goes on from this task. It remembers what was asked.
 ↪ Follow up
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Listening… try “list my windows”
 aria-label: What to do
 title: Stop listening
@@ -2396,6 +2817,11 @@ title: E1
 E1
 title: why
 why
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Retry: Runs the same request again.
 aria-label: Retry
 data-chip: Retry
@@ -2407,49 +2833,53 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## failed, panel
-Failed
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Follow up
-aria-label: What to do
-title: Start listening
-aria-label: Microphone
-data-chip: Talk · K2
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Not listening. Click the mic or press K1 to talk.
-title: export the report
-export the report
-0:00
-step 1
-step 2
-E1
-why
-title: Retry: Runs the same request again.
-aria-label: Retry
-data-chip: Retry
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- title: E1
+- title: why
+- title: Dismiss: Closes this. A finished task stays in History.
+- aria-label: Dismiss
+- data-chip: Dismiss
+- title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
+- aria-label: Expand
+- data-chip: Expand · K1
++ Failed
++ title: export the report
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Follow up
++ aria-label: What to do
++ title: Start listening
++ aria-label: Microphone
++ data-chip: Talk · K2
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Not listening. Click the mic or press K1 to talk.
++ title: export the report
++ export the report
++ 0:00
++ step 1
++ step 2
++ title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
++ aria-label: Collapse
++ data-chip: Collapse · K1
 
 ## failed on the model
 (as before, but)
@@ -2482,6 +2912,11 @@ data-chip: Collapse · K1
 ## change being sent
 Working
 Act
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Change course: type and press Enter
 aria-label: What to do
 Not listening while the task runs.
@@ -2540,46 +2975,48 @@ data-chip: Collapse · K1
 + The agent didn't take this change: it can't change course while it works, or it was finishing. Your words are back in the box: stop the task and run them, or send them once it ends.
 
 ## change after the end
-Done
-title: export the report
-↳ export the report
-title: Starts fresh. The last task is not passed on.
-New task
-placeholder: Follow up
-aria-label: What to do
-title: It clicks and types for you, with the app in front.
-aria-label: Run
-data-chip: Run · Enter
-aria-label: Mode
-title: It clicks and types for you, with the app in front.
-data-chip: Act
-Act
-title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
-data-chip: Background
-Background
-title: It plans every step and shows them, but touches nothing.
-data-chip: Dry run
-Dry run
-title: It points at where to click, and you do the clicking.
-data-chip: Guide
-Guide
-title: History: Your finished tasks. Open one to see it or run it again.
-aria-label: History
-data-chip: History
-title: Settings: Models, voice, privacy and shortcuts.
-aria-label: Settings
-data-chip: Settings
-Not listening while the box has text you typed.
-The task ended before your change reached it. Press Enter to send it as a follow-up.
-title: export the report
-export the report
-0:00
-step 1
-step 2
-saved
-title: Collapse: Puts the bar away. A task that runs stays on screen as the small bar.
-aria-label: Collapse
-data-chip: Collapse · K1
+(as before, but)
+- Working
+- placeholder: Change course: type and press Enter
+- title: Gives the running task your change.
+- aria-label: Change
+- data-chip: Change · Enter
+- Not listening while the task runs.
+- The agent didn't take this change: it can't change course while it works, or it was finishing. Your words are back in the box: stop the task and run them, or send them once it ends.
+- Esc Esc to stop
+- title: Stop: Ends the task at once. Its key works in any app.
+- aria-label: Stop
+- data-chip: Stop
++ Done
++ ↳ export the report
++ title: Starts fresh. The last task is not passed on.
++ New task
++ placeholder: Follow up
++ title: It clicks and types for you, with the app in front.
++ aria-label: Run
++ data-chip: Run · Enter
++ aria-label: Mode
++ title: It clicks and types for you, with the app in front.
++ data-chip: Act
++ title: It clicks and types for you, without bringing the app to the front. Your mouse and keyboard pause it only during a step that takes them over.
++ data-chip: Background
++ Background
++ title: It plans every step and shows them, but touches nothing.
++ data-chip: Dry run
++ Dry run
++ title: It points at where to click, and you do the clicking.
++ data-chip: Guide
++ Guide
++ title: History: Your finished tasks. Open one to see it or run it again.
++ aria-label: History
++ data-chip: History
++ title: Settings: Models, voice, privacy and shortcuts.
++ aria-label: Settings
++ data-chip: Settings
++ Not listening while the box has text you typed.
++ The task ended before your change reached it. Press Enter to send it as a follow-up.
++ title: export the report
++ saved
 
 ## cloud voice opening
 (as before, but)
@@ -2667,6 +3104,11 @@ Listening
 title: step 2
 step 2
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -2705,6 +3147,11 @@ Hearing you
 title: step 2
 step 2
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -2743,6 +3190,11 @@ Waiting for Qwen…
 title: step 2
 step 2
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -2781,6 +3233,11 @@ Speaking
 title: step 2
 step 2
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -2819,6 +3276,11 @@ Waiting for a reply…
 title: step 2
 step 2
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -2827,6 +3289,11 @@ aria-label: Expand
 data-chip: Expand · K1
 
 ## cloud voice connecting
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Wait for the microphone or type
 aria-label: What to do
 title: Stop listening
@@ -2986,6 +3453,11 @@ data-chip: Collapse · K1
 ## a change that was lost
 Paused
 Act
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Wait for the microphone or type
 aria-label: What to do
 title: Stop listening
@@ -3023,6 +3495,11 @@ Cloud voice on
 title: step 2
 step 2
 Esc Esc to stop
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -3066,6 +3543,11 @@ title: Paused
 Paused
 title: Request queued. Open the panel for options.
 Request queued. Open the panel for options.
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Resume: Goes on from where it was.
 aria-label: Resume
 data-chip: Resume
@@ -3115,6 +3597,11 @@ title: Cloud voice on
 Cloud voice on
 title: I heard 1500. Is that right?
 I heard 1500. Is that right?
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Yes, that is right
 Yes, that is right
 title: No, that is wrong
@@ -3164,6 +3651,11 @@ title: I heard 129312, 1231. Is that right?
 I heard 129312, 1231. Is that right?
 title: Nothing was sent. Press a button, or say the number again
 Nothing was sent. Press a button, or say the number again
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Yes, that is right
 Yes, that is right
 title: No, that is wrong
@@ -3251,6 +3743,11 @@ title: I heard “open the report from last week and copy the total of every mon
 I heard “open the report from last week and copy the total of every month into the table that I sent to Anna”. Is that right?
 title: Nothing was sent. Press a button, or say the number again
 Nothing was sent. Press a button, or say the number again
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Yes, that is right
 Yes, that is right
 title: No, that is wrong
@@ -3332,6 +3829,11 @@ title: Cloud voice on
 Listening
 title: Paused. Repeat your change, or Resume
 Paused. Repeat your change, or Resume
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Resume: Goes on from where it was.
 aria-label: Resume
 data-chip: Resume
@@ -3361,6 +3863,11 @@ data-chip: Expand · K1
 + Paused. Say “continue” or press Resume
 
 ## dictation, held
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Listening… try “list my windows”
 aria-label: What to do
 title: Stop listening
@@ -3429,6 +3936,11 @@ data-chip: Collapse · K1
 ## voice picked, task runs
 Working
 Act
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Change course: type and press Enter
 aria-label: What to do
 title: export the report
@@ -3509,6 +4021,11 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Follow up
 aria-label: What to do
 title: Start listening
@@ -3963,6 +4480,11 @@ title: The agent stopped unexpectedly
 The agent stopped unexpectedly
 title: Something may have changed; check the app
 Something may have changed; check the app
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Retry: Runs the same request again.
 aria-label: Retry
 data-chip: Retry
@@ -4532,6 +5054,11 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Follow up
 aria-label: What to do
 title: Start listening
@@ -4837,6 +5364,11 @@ title: Cloud voice on
 Cloud voice on
 title: allowed
 allowed
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
 data-chip: Stop
@@ -5433,6 +5965,11 @@ data-chip: Expand · K1
 + E1: “E1”
 
 ## voice did not do it, in the bridge's words
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Wait for the microphone or type
 aria-label: What to do
 title: Stop listening
@@ -5470,6 +6007,11 @@ data-chip: Collapse · K1
 ## ask.question, panel
 Waiting for you
 Act
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Change course: type and press Enter
 aria-label: What to do
 Not listening while the task runs.
@@ -5923,6 +6465,11 @@ E1?
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 title: send
 send
 title: Skip
@@ -6695,18 +7242,20 @@ data-chip: Expand · K1
 (as before, but)
 
 ## step.working
-title: Working
-Working
-Esc Esc to stop
-title: Not listening while this task runs. Show the steps to type a change.
-aria-label: Not listening
-data-chip: Not listening
-title: Stop: Ends the task at once. Its key works in any app.
-aria-label: Stop
-data-chip: Stop
-title: Expand: Opens the bar: the steps, the result, and a box for what you ask next.
-aria-label: Expand
-data-chip: Expand · K1
+(as before, but)
+- title: Needs your OK
+- Needs your OK
+- title: You asked: export the report
+- You asked: export the report
+- title: Review: Shows the whole question. You can allow it there.
+- Review
+- title: Skip
+- Skip
++ title: Working
++ Working
++ title: Not listening while this task runs. Show the steps to type a change.
++ aria-label: Not listening
++ data-chip: Not listening
 
 ## step.onOtherScreen
 (as before, but)
@@ -7568,6 +8117,11 @@ title: export the report
 ↳ export the report
 title: Starts fresh. The last task is not passed on.
 New task
+title: Confirmation level: No confirmations. Click to change.
+aria-label: Confirmation level: No confirmations. Click to change.
+data-chip: Confirmation level: No confirmations. Click to change.
+Off
+Off
 placeholder: Follow up
 aria-label: What to do
 title: Start listening
