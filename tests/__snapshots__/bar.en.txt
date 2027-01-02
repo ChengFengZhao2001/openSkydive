@@ -38,6 +38,7 @@ data-chip: Collapse · K1
 ## confirmation level choices
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -236,7 +237,7 @@ data-chip: Collapse · K1
 + placeholder: Speak or type. Speaking interrupts.
 + title: Stop listening
 + data-chip: Stop listening · K2
-+ title: Cloud voice on
++ title: Cloud voice on · Listening
 + Listening
 + Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 + title: Mute spoken replies
@@ -249,7 +250,7 @@ data-chip: Collapse · K1
 - title: Stop listening
 - aria-label: Microphone
 - data-chip: Stop listening · K2
-- title: Cloud voice on
+- title: Cloud voice on · Listening
 - Listening
 - Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 - title: Mute spoken replies
@@ -317,7 +318,7 @@ data-chip: Collapse · K1
 + data-chip: Run · Enter
 + You are saying: “open the notes”
 + title: It clicks and types for you, with the app in front.
-+ title: Cloud voice on
++ title: Cloud voice on · Hearing you
 + Hearing you
 + Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 + title: Mute spoken replies
@@ -331,7 +332,7 @@ data-chip: Collapse · K1
 - aria-label: Microphone
 - data-chip: Stop listening · K2
 - You are saying: “open the notes”
-- title: Cloud voice on
+- title: Cloud voice on · Hearing you
 - Hearing you
 - Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 - title: Mute spoken replies
@@ -608,6 +609,7 @@ Not listening while the task runs.
 title: export the report
 export the report
 0:00
+title: Esc Esc to stop
 Esc Esc to stop
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
@@ -658,6 +660,7 @@ data-chip: Collapse · K1
 ## paused where the mouse pauses nothing
 title: Paused
 Paused
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -707,6 +710,7 @@ data-chip: Expand · K1
 ## paused over a click nobody was asked about
 title: Paused: a step may have clicked 'E1' (text on the screen), which you were not asked about. Look at the app, then resume or stop.
 Paused: a step may have clicked 'E1' (text on the screen), which you were not asked about. Look at the app, then resume or stop.
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -793,6 +797,7 @@ The agent has your change.
 title: export the report
 export the report
 0:00
+title: Esc Esc to stop
 Esc Esc to stop
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
@@ -1223,6 +1228,7 @@ data-chip: Expand · K1
 ## the bar stays unclickable
 title: openSkydive could not be made clickable again: the bar may not take clicks (HTTP 401); Esc may still be held (HTTP 401). Restart it if it stays so.
 openSkydive could not be made clickable again: the bar may not take clicks (HTTP 401); Esc may still be held (HTTP 401). Restart it if it stays so.
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -1581,6 +1587,7 @@ data-chip: Collapse · K1
 ## thinking, pill
 title: Thinking: export the report
 Thinking: export the report
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -1622,6 +1629,7 @@ data-chip: Expand · K1
 ## working, pill
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -1663,6 +1671,7 @@ data-chip: Expand · K1
 ## working without a step, pill
 title: Working
 Working
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -1704,6 +1713,7 @@ title: Dry run
 Dry run
 title: step 1
 step 1
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -1812,6 +1822,7 @@ title: Sharing: A1
 Sharing: A1
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -1855,6 +1866,7 @@ title: Sharing: Microsoft PowerPoint
 Sharing: Microsoft PowerPoint
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -1898,6 +1910,7 @@ title: Sharing: Microsoft PowerPoint
 Sharing: Microsoft PowerPoint
 title: send it?
 send it?
+title: Esc Esc to stop
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
@@ -1941,7 +1954,7 @@ data-chip: Expand · K1
 + data-chip: Collapse · K1
 
 ## question while sharing, with cloud voice, pill
-title: Cloud voice on
+title: Cloud voice on · Starting voice…
 Starting voice…
 title: Sharing: Microsoft PowerPoint
 Sharing: Microsoft PowerPoint
@@ -1987,6 +2000,7 @@ data-chip: Expand · K1
 + title: export the report
 + export the report
 + 0:00
++ title: Esc Esc to stop
 + Esc Esc to stop
 + step 2
 + Show all 2 steps
@@ -1998,6 +2012,7 @@ data-chip: Expand · K1
 ## configured model, pill
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -2041,6 +2056,7 @@ data-chip: Expand · K1
 ## realtime model, pill
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -2084,6 +2100,7 @@ data-chip: Expand · K1
 ## Qwen model, pill
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Not listening while this task runs. Show the steps to type a change.
 aria-label: Not listening
@@ -2127,6 +2144,7 @@ data-chip: Expand · K1
 ## guiding, pill
 title: mark 1
 mark 1
+title: Esc Esc to stop
 Esc Esc to stop
 title: Guide · 1 of 2
 Guide · 1 of 2
@@ -2168,6 +2186,7 @@ data-chip: Expand · K1
 ## last guide, pill
 title: mark 1
 mark 1
+title: Esc Esc to stop
 Esc Esc to stop
 title: Guide · Step 1
 Guide · Step 1
@@ -2272,6 +2291,7 @@ data-chip: Collapse · K1
 ## paused, pill
 title: Paused
 Paused
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -2311,6 +2331,7 @@ data-chip: Expand · K1
 ## question, pill
 title: send it?
 send it?
+title: Esc Esc to stop
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
@@ -2356,6 +2377,7 @@ data-chip: Expand · K1
 ## question collapsed
 title: Needs your OK
 Needs your OK
+title: Esc Esc to stop
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report
@@ -2492,6 +2514,7 @@ data-chip: Expand · K1
 - data-chip: Resume
 + title: R1
 + R1
++ title: Esc Esc to stop
 + Esc Esc to stop
 + title: Not listening while this task runs. Show the steps to type a change.
 + aria-label: Not listening
@@ -2924,6 +2947,7 @@ Sending your change…
 title: export the report
 export the report
 0:00
+title: Esc Esc to stop
 Esc Esc to stop
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
@@ -2983,6 +3007,7 @@ data-chip: Collapse · K1
 - data-chip: Change · Enter
 - Not listening while the task runs.
 - The agent didn't take this change: it can't change course while it works, or it was finishing. Your words are back in the box: stop the task and run them, or send them once it ends.
+- title: Esc Esc to stop
 - Esc Esc to stop
 - title: Stop: Ends the task at once. Its key works in any app.
 - aria-label: Stop
@@ -3057,7 +3082,7 @@ data-chip: Collapse · K1
 - Starting cloud voice with Qwen.
 - Listening
 + placeholder: Wait for GPT-Live to connect or type
-+ title: Cloud voice on
++ title: Cloud voice on · Starting voice…
 + Starting voice…
 + Starting cloud voice with OpenAI.
 
@@ -3071,12 +3096,14 @@ data-chip: Collapse · K1
 ## cloud voice muted
 (as before, but)
 - placeholder: Wait for the microphone or type
+- title: Cloud voice on · Starting voice…
 - Starting voice…
 - Please wait for microphone access. Allow it in System Settings if prompted. Speech goes to Qwen.
 - title: Mute spoken replies
 - aria-label: Mute spoken replies
 - data-chip: Mute spoken replies
 + placeholder: Speak or type. Replies are muted.
++ title: Cloud voice on · Listening
 + Listening
 + Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 + title: Turn spoken replies on
@@ -3086,12 +3113,14 @@ data-chip: Collapse · K1
 ## cloud voice, pictures
 (as before, but)
 - placeholder: Speak or type. Replies are muted.
+- title: Cloud voice on · Listening
 - Listening
 - Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 - title: Turn spoken replies on
 - aria-label: Turn spoken replies on
 - data-chip: Turn spoken replies on
 + placeholder: Wait for the microphone or type
++ title: Cloud voice on
 + Cloud voice on
 + Speech goes to Qwen, billed to your DashScope key, $0.25 so far. Pictures of the task's window and your whole screen while no task runs go too.
 + title: Mute spoken replies
@@ -3099,10 +3128,11 @@ data-chip: Collapse · K1
 + data-chip: Mute spoken replies
 
 ## cloud voice listening, pill
-title: Cloud voice on
+title: Cloud voice on · Listening
 Listening
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -3142,10 +3172,11 @@ data-chip: Expand · K1
 + data-chip: Collapse · K1
 
 ## cloud voice hearing, pill
-title: Cloud voice on
+title: Cloud voice on · Hearing you
 Hearing you
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -3185,10 +3216,11 @@ data-chip: Expand · K1
 + data-chip: Collapse · K1
 
 ## cloud voice thinking, pill
-title: Cloud voice on
+title: Cloud voice on · Waiting for Qwen…
 Waiting for Qwen…
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -3228,10 +3260,11 @@ data-chip: Expand · K1
 + data-chip: Collapse · K1
 
 ## cloud voice speaking, pill
-title: Cloud voice on
+title: Cloud voice on · Speaking
 Speaking
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -3271,10 +3304,11 @@ data-chip: Expand · K1
 + data-chip: Collapse · K1
 
 ## local voice thinking
-title: Cloud voice on
+title: Cloud voice on · Waiting for a reply…
 Waiting for a reply…
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -3318,7 +3352,7 @@ data-chip: History
 title: Settings: Models, voice, privacy and shortcuts.
 aria-label: Settings
 data-chip: Settings
-title: Your microphone is on. Qwen is not connected.
+title: Your microphone is on. Qwen is not connected. · Connecting…
 Connecting…
 Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 title: Mute spoken replies
@@ -3330,13 +3364,15 @@ data-chip: Collapse · K1
 
 ## cloud voice reconnecting
 (as before, but)
+- title: Your microphone is on. Qwen is not connected. · Connecting…
 - Connecting…
++ title: Your microphone is on. Qwen is not connected. · Reconnecting…
 + Reconnecting…
 
 ## cloud voice offline
 (as before, but)
 - placeholder: Wait for the microphone or type
-- title: Your microphone is on. Qwen is not connected.
+- title: Your microphone is on. Qwen is not connected. · Reconnecting…
 - Reconnecting…
 - Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 + placeholder: Type, or speak to try the voice again
@@ -3373,7 +3409,7 @@ data-chip: Collapse · K1
 - Cloud voice could not connect, so it is off.
 - Listening
 + placeholder: Wait for the microphone or type
-+ title: Cloud voice on
++ title: Cloud voice on · Starting voice…
 + Starting voice…
 + GPT-Live · Waiting for microphone access. $0.25 reserved in your voice budget.
 + title: Mute spoken replies
@@ -3383,9 +3419,11 @@ data-chip: Collapse · K1
 ## GPT-Live connecting
 (as before, but)
 - placeholder: Wait for the microphone or type
+- title: Cloud voice on · Starting voice…
 - Starting voice…
 - GPT-Live · Waiting for microphone access. $0.25 reserved in your voice budget.
 + placeholder: Wait for GPT-Live to connect
++ title: Cloud voice on · OpenAI · live mic
 + OpenAI · live mic
 + GPT-Live · Microphone on. Connecting to OpenAI… $0.25 reserved in your voice budget.
 
@@ -3404,9 +3442,11 @@ data-chip: Collapse · K1
 ## voice did a thing
 (as before, but)
 - placeholder: Talk to GPT-Live. Type to control the desktop.
+- title: Cloud voice on · OpenAI · live mic
 - OpenAI · live mic
 - GPT-Live · Turning off cloud voice for Private mode. $0.25 reserved in your voice budget.
 + placeholder: Wait for the microphone or type
++ title: Cloud voice on
 + Cloud voice on
 + Speech goes to Qwen, billed to your DashScope key, $0.25 so far. Heard "sort it": new task "sort it"
 
@@ -3475,6 +3515,7 @@ data-chip: Mute spoken replies
 title: export the report
 export the report
 0:00
+title: Esc Esc to stop
 Esc Esc to stop
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
@@ -3494,6 +3535,7 @@ title: Cloud voice on
 Cloud voice on
 title: step 2
 step 2
+title: Esc Esc to stop
 Esc Esc to stop
 title: Confirmation level: No confirmations. Click to change.
 aria-label: Confirmation level: No confirmations. Click to change.
@@ -3584,6 +3626,7 @@ data-chip: Expand · K1
 + title: export the report
 + export the report
 + 0:00
++ title: Esc Esc to stop
 + Esc Esc to stop
 + step 1
 + step 2
@@ -3633,6 +3676,7 @@ data-chip: Expand · K1
 + title: export the report
 + export the report
 + 0:00
++ title: Esc Esc to stop
 + Esc Esc to stop
 + step 1
 + step 2
@@ -3688,6 +3732,7 @@ data-chip: Expand · K1
 + title: export the report
 + export the report
 + 0:00
++ title: Esc Esc to stop
 + Esc Esc to stop
 + step 1
 + step 2
@@ -3706,6 +3751,7 @@ data-chip: Expand · K1
 - title: export the report
 - export the report
 - 0:00
+- title: Esc Esc to stop
 - Esc Esc to stop
 - title: Stop: Ends the task at once. Its key works in any app.
 - aria-label: Stop
@@ -3794,6 +3840,7 @@ data-chip: Expand · K1
 + title: export the report
 + export the report
 + 0:00
++ title: Esc Esc to stop
 + Esc Esc to stop
 + step 1
 + step 2
@@ -3825,7 +3872,7 @@ data-chip: Expand · K1
 + Skip
 
 ## paused by voice
-title: Cloud voice on
+title: Cloud voice on · Listening
 Listening
 title: Paused. Repeat your change, or Resume
 Paused. Repeat your change, or Resume
@@ -3846,18 +3893,22 @@ data-chip: Expand · K1
 
 ## paused by voice, a change is said
 (as before, but)
+- title: Cloud voice on · Listening
 - Listening
 - title: Paused. Repeat your change, or Resume
 - Paused. Repeat your change, or Resume
++ title: Cloud voice on · Hearing you
 + Hearing you
 + title: “open the report from last week and copy the total of every month into the table that I sent to Anna”
 + “open the report from last week and copy the total of every month into the table that I sent to Anna”
 
 ## paused by voice, may go on
 (as before, but)
+- title: Cloud voice on · Hearing you
 - Hearing you
 - title: “open the report from last week and copy the total of every month into the table that I sent to Anna”
 - “open the report from last week and copy the total of every month into the table that I sent to Anna”
++ title: Cloud voice on · Listening
 + Listening
 + title: Paused. Say “continue” or press Resume
 + Paused. Say “continue” or press Resume
@@ -3946,6 +3997,7 @@ aria-label: What to do
 title: export the report
 export the report
 0:00
+title: Esc Esc to stop
 Esc Esc to stop
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
@@ -3960,6 +4012,7 @@ data-chip: Collapse · K1
 (as before, but)
 - Working
 - placeholder: Change course: type and press Enter
+- title: Esc Esc to stop
 - Esc Esc to stop
 - title: Stop: Ends the task at once. Its key works in any app.
 - aria-label: Stop
@@ -5240,7 +5293,7 @@ data-chip: Collapse · K1
 - Voice offline
 - Voice connection failed. E1 Settings → Models → Check setup. Mic on. Speak to retry. Speech goes to Qwen, billed to your DashScope key, $0.25 so far.
 + placeholder: Wait for the microphone or type
-+ title: Your microphone is on. Qwen is not connected.
++ title: Your microphone is on. Qwen is not connected. · Reconnecting…
 + Reconnecting…
 + Speech goes to Qwen, billed to your DashScope key, $0.25 so far. Check your voice settings.
 
@@ -6018,6 +6071,7 @@ Not listening while the task runs.
 title: export the report
 export the report
 0:00
+title: Esc Esc to stop
 Esc Esc to stop
 title: Stop: Ends the task at once. Its key works in any app.
 aria-label: Stop
@@ -6462,6 +6516,7 @@ data-chip: Collapse · K1
 ## ask.question, pill
 title: E1?
 E1?
+title: Esc Esc to stop
 Esc Esc to stop
 title: You asked: export the report
 You asked: export the report

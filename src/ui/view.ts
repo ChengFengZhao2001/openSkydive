@@ -911,10 +911,15 @@ function badgeOf(state: OverlayState): Badge {
   return { text: doing(provider, activity.state, state), title: text.on, voice: activity.state };
 }
 
+/** A badge cut for room still has all its words on hover: its own state, then what it is doing. */
+function badgeTitle(title: string, text: string): string {
+  return title === text || text === "" ? title : `${title} · ${text}`;
+}
+
 function updateBadge(badge: HTMLElement, state: OverlayState): void {
   const { liveVoice, phase } = state;
   const { text, title, voice } = badgeOf(state);
-  setAttr(badge, "title", title);
+  setAttr(badge, "title", liveVoice.failure === undefined ? badgeTitle(title, text) : title);
   setAttr(badge, "data-voice", voice);
   // The microphone picks up speech, whether or not the provider gets it yet.
   setAttr(badge, "data-sound", (voice === "hearing" || voice === "connecting") && liveVoice.activity?.state === "hearing" ? "" : null);
@@ -1285,7 +1290,9 @@ class Pill {
     setAttr(this.title, "title", line.hover || line.title);
     this.tag.update(line.tag);
     setAttr(this.tag.node, "title", line.tag);
-    this.keys.update(pillStopKey(state));
+    const stopKey = pillStopKey(state);
+    this.keys.update(stopKey);
+    setAttr(this.keys.node, "title", stopKey || null);
     this.meta.update(line.meta);
     setAttr(this.meta.node, "title", line.meta || null);
     const asked = askedLine(state);
@@ -2269,7 +2276,9 @@ class Panel {
     setShown(this.model, model.text !== "");
     const controls = running ? [...(state.phase === "paused" || guideFinished(state) ? [] : pauseWith(own(state, "pause"))), own(state, "stop")] : [];
     this.nowButtons.update(controls, labels);
-    setText(this.keys, stopKey(state));
+    const stopKeyText = stopKey(state);
+    setText(this.keys, stopKeyText);
+    setAttr(this.keys, "title", stopKeyText || null);
     this.updateSteps(state);
     this.updateAsk(state, labels);
     this.updateResult(state, labels);

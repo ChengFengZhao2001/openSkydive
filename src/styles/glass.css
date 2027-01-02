@@ -91,7 +91,7 @@ body {
 .pill[data-full] .pill-row { flex-wrap: wrap; align-items: flex-start; gap: 4px 8px; height: auto; min-height: 46px; padding-block: 7px 10px; }
 .pill[data-full] .deaf { order: 1; margin-top: 9px; }
 .pill[data-full] .keys { order: 2; flex: none; align-self: flex-start; line-height: 32px; }
-.pill[data-full] .confirm-level { align-self: flex-start; margin-top: 6px; }
+.pill[data-full] .confirm-level { order: 1; align-self: flex-start; margin-top: 6px; }
 /* A line of its own, however short it is. */
 .pill[data-full] .tag { order: 5; margin-left: 31px; }
 .pill[data-full] .pill-row:has(.tag)::before { content: ""; order: 4; flex: 0 0 100%; margin-top: -4px; }
@@ -106,7 +106,7 @@ body {
 .pill:not([data-full]):has(.keys) .tag { box-sizing: border-box; max-width: 110px; }
 /* Beside a long note the title keeps room for a word such as "Paused", and the buttons stay whole. The note is whole on hover. */
 .pill:not([data-size="chip"], [data-full]) .title { min-width: 4em; }
-.pill .meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pill .meta { min-width: 2.5em; overflow: hidden; text-overflow: ellipsis; }
 .pill[data-full] .meta { max-height: 9em; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* One line, up to under the arrow. */
 .pill[data-full] .asked { margin-right: -82px; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -116,10 +116,10 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex: none;
   height: 28px;
-  padding: 0 10px;
+  padding: 0 6px;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.1);
@@ -414,8 +414,13 @@ button[data-missed] { outline: 2px solid var(--amber); outline-offset: 1px; anim
 .panel-head .btn.icon { width: 26px; }
 .panel-head .btn.icon .glyph { width: 12px; height: 12px; }
 .panel-head .confirm-level { margin-left: auto; }
+.panel[data-running] > .panel-head { padding-right: 168px; }
 .panel-confirm { display: flex; justify-content: flex-end; align-items: center; box-sizing: border-box; height: 32px; margin: 0 50px 4px 0; padding-left: 10px; }
 .panel > .confirm-sheet { margin: -2px 0 6px; padding: 8px 10px 10px; }
+@media (max-width: 420px) {
+  .panel[data-running] > .panel-head { padding-right: 44px; }
+  .panel[data-running] .controls .keys { display: none; }
+}
 .field:disabled { opacity: 0.55; }
 
 .panel-body {
@@ -1048,7 +1053,7 @@ button[data-missed] { outline: 2px solid var(--amber); outline-offset: 1px; anim
 
 /* The always-on notice is information, not an error: the orange badge already says cloud voice is on. */
 .cloud-note[data-on="true"] { color: var(--meta); font-size: 12px; }
-.cloud-badge { flex: none; font-size: 12px; font-weight: 700; color: #fff; background: #c2410c; border-radius: 999px; padding: 2px 8px; }
+.cloud-badge { flex: 0 1 auto; min-width: 2.5em; max-width: 100%; font-size: 12px; font-weight: 700; color: #fff; background: #c2410c; border-radius: 999px; padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cloud-badge[data-voice="hearing"] { background: #15803d; }
 .cloud-badge[data-voice="connecting"] { background: #475569; }
 /* Three bars that move: the microphone picks up speech. */

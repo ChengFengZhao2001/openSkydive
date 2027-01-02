@@ -2645,7 +2645,7 @@ describe("what cloud voice does now", () => {
       expect(badge()).toBe(words);
       show(state([...working, activity(now)]));
       expect([badge(), title()]).toEqual([words, "Typing"]);
-      expect(part("cloud-badge").title).toBe("Cloud voice on");
+      expect(part("cloud-badge").title).toBe(`Cloud voice on · ${words}`);
     });
 
   describe("while its connection is not open", () => {
@@ -2658,7 +2658,7 @@ describe("what cloud voice does now", () => {
     it("says that it connects, also while the person speaks", () => {
       show(state([...running, link(false), listens]));
       expect(look()).toEqual(["Connecting…", "connecting", undefined]);
-      expect(part("cloud-badge").title).toBe("Your microphone is on. Qwen is not connected.");
+      expect(part("cloud-badge").title).toBe("Your microphone is on. Qwen is not connected. · Connecting…");
       show(state([...running, link(false), listens, activity("hearing", "open the calc")]));
       expect(look()).toEqual(["Connecting…", "connecting", ""]);
       show(state([{ type: "ui/open" }, link(false), listens, activity("hearing")]));
@@ -2668,7 +2668,7 @@ describe("what cloud voice does now", () => {
     it("says that it hears once the connection is open", () => {
       show(state([...running, link(false), listens, activity("hearing"), link(true)]));
       expect(look()).toEqual(["Hearing you", "hearing", ""]);
-      expect(part("cloud-badge").title).toBe("Cloud voice on");
+      expect(part("cloud-badge").title).toBe("Cloud voice on · Hearing you");
     });
 
     it.each(["listening", "hearing", "thinking", "speaking"] as const)("says that it connects again when the line drops while %s", (now) => {
@@ -2732,7 +2732,7 @@ describe("what cloud voice does now", () => {
       expect(said(link(true), listens, activity("hearing"))).toBe("听到你说话");
       expect(said(link(true), listens, activity("thinking"))).toBe("等待 Qwen 回复…");
       expect(said(link(true), listens, link(false))).toBe("正在重新连接…");
-      expect(part("cloud-badge").title).toBe("麦克风已开启，Qwen 未连接。");
+      expect(part("cloud-badge").title).toBe("麦克风已开启，Qwen 未连接。 · 正在重新连接…");
       expect(said(link(true), listens, link(false, "Voice connection failed. x"))).toBe("语音离线");
       show({ ...state([{ type: "ui/open" }, link(true), listens, activity("listening")]), uiLocale: "zh-CN" });
       expect(badge()).toBe("正在听");
