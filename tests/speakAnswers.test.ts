@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { AgentCommand, AgentEvent } from "../src/core/protocol";
+import type { AgentCommand, AgentEvent, VoiceProvider } from "../src/core/protocol";
 import { takesDictation, type Preferences } from "../src/core/overlayState";
 import { Controller } from "../src/ui/controller";
 import { detectLanguage, localVoice, systemSpeaker, type AnswerSpeaker, type SpeechUtterance, type SpeechVoice } from "../src/ui/speak";
@@ -39,7 +39,7 @@ class RecordingSpeaker implements AnswerSpeaker {
   }
 }
 
-function bar(preferences: Preferences = {}, extra: { speakLanguage?: () => string | undefined } = {}) {
+function bar(preferences: Preferences = {}, extra: { speakLanguage?: () => string | undefined; voiceOnOpen?: () => Promise<VoiceProvider | null> } = {}) {
   let now = 1_000;
   const transport = new RecordingTransport();
   const speaker = new RecordingSpeaker();
@@ -342,6 +342,25 @@ describe("the system speaker", () => {
     for (const listener of listeners) listener();
     expect(calls.filter((call) => call.startsWith("speak"))).toEqual([]);
   });
+
+  it("stops an earlier reading when asked to speak empty text", () => {
+    const calls: string[] = [];
+    let said: SpeechUtterance | null = null;
+    const speaker = systemSpeaker(
+      {
+        speak: (utterance) => { said = utterance; calls.push(`speak ${utterance.text}`); },
+        cancel: () => calls.push("cancel"),
+        getVoices: () => [voice("en", true)],
+      },
+      utterance,
+    );
+    let ended = 0;
+    expect(speaker.speak("First.", "en", () => { ended++; })).toBe(true);
+    expect(said).not.toBeNull();
+    expect(speaker.speak("   ", "en", () => {})).toBe(false);
+    expect(calls).toEqual(["cancel", "speak First.", "cancel"]);
+    expect(ended).toBe(1);
+  });
 });
 
 describe("language detection for speak answers", () => {
@@ -353,6 +372,11 @@ describe("language detection for speak answers", () => {
 
   it("still detects Portuguese without the short words", () => {
     expect(detectLanguage("O relatório foi concluído", "en")).toBe("pt");
+  });
+
+  it("reads short English answers as English under a Chinese interface", () => {
+    expect(detectLanguage("Saved the report", "zh-CN")).toBe("en");
+    expect(detectLanguage("Done.", "zh-CN")).toBe("en");
   });
 });
 
@@ -374,5 +398,21 @@ describe("speak answers with Cloud voice", () => {
     expect(controller.current.liveVoice.opening).toBe("gemini");
     transport.deliver(done);
     expect(speaker.said.length).toBe(1);
+  });
+
+  it("stops a reading and starts the bar's Cloud voice when the panel opens during it", async () => {
+    let starts = 0;
+    const { transport, speaker, controller } = bar(
+      { speakAnswers: true, talkRead: true },
+      { voiceOnOpen: async () => (starts++ === 0 ? null : "gemini") },
+    );
+    await Promise.resolve();
+    transport.deliver(done);
+    expect(controller.current.speaking).toBe(true);
+    controller.handle({ type: "open" });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(speaker.stops).toBe(1);
+    expect(controller.current.speaking).toBe(false);
+    expect(controller.current.liveVoice.opening).toBe("gemini");
   });
 });
