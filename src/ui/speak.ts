@@ -55,10 +55,13 @@ export function detectLanguage(text: string, fallback: string): string {
     tr: ["bir","ve","rapor","tamamlandı"],
     id: ["yang","dan","laporan","selesai"],
   };
-  let best = fallback, score = 1;
+  // Latin text with a non-Latin interface language still has a Latin base (English) when no word matches.
+  const latin = /[a-zà-ÿ]/i.test(text);
+  const base = latin && /^(zh|ja|ko|ru|ar)/i.test(fallback) ? "en" : fallback;
+  let best = base, score = 0;
   for (const [lang, list] of Object.entries(common)) {
     const hits = list.filter((w) => words.has(w)).length;
-    if (hits > score) { best = lang; score = hits; }
+    if (hits > 0 && (hits > score || (hits === score && lang === base))) { best = lang; score = hits; }
   }
   return best;
 }
@@ -124,9 +127,10 @@ export function systemSpeaker(
   };
   return {
     speak(text, lang, onEnd) {
-      const words = text.trim();
-      if (synth === undefined || words === "") return false;
+      if (synth === undefined) return false;
       stopCurrent();
+      const words = text.trim();
+      if (words === "") return false;
       refresh();
       if (voices.length > 0) return start(words, lang, onEnd);
       if (synth.addEventListener === undefined) return false;
